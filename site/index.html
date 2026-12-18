@@ -497,7 +497,7 @@ body.modo-impressao { background: #fff; color: #11191D; font: 10.5pt/1.55 "Plus 
 .g-save i { width: 8px; height: 8px; border-radius: 50%; background: #7ef0b8; display: inline-block; }
 
 /* Cargos (abas com anel de progresso) */
-.g-cargos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 14px; }
+.g-cargos { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0 14px; }
 @media (max-width: 640px) { .g-cargos { grid-template-columns: 1fr; } }
 .g-cargo { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--g-shadow); min-width: 0; }
 .g-cargo[data-c="a"] { --k: var(--a); --k-soft: var(--a-soft); --k-ink: var(--a-ink); }
@@ -831,6 +831,43 @@ b.mt-num { font-size: 15px; color: var(--ink); }
 .hj-it small { font-size: 11.5px; color: var(--mute); }
 .hj-it:hover { border-color: var(--a); }
 @media (max-width: 860px) { .hj-card { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sim-modos { grid-template-columns: 1fr; } }
+
+/* Incidência Fapec, O que a Fapec cobra e Reta final */
+.inc { display: inline-flex; margin-left: 8px; padding: 1px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; white-space: nowrap; vertical-align: 1px; text-decoration: none; }
+.inc-a { background: #fde2e2; color: #b42318; } .inc-m { background: #fff1d6; color: #9a5b00; } .inc-b { background: #e0edff; color: #1d4ed8; } .inc-z { background: var(--track); color: var(--mute); }
+:root[data-theme="dark"] .inc-a { background: #4a1616; color: #fda4a4; } :root[data-theme="dark"] .inc-m { background: #42300c; color: #fcd34d; } :root[data-theme="dark"] .inc-b { background: #172b52; color: #93c5fd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .inc-a { background: #4a1616; color: #fda4a4; } :root:not([data-theme="light"]) .inc-m { background: #42300c; color: #fcd34d; } :root:not([data-theme="light"]) .inc-b { background: #172b52; color: #93c5fd; } }
+.g-done .inc { text-decoration: none; }
+.fc-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; padding: 10px 16px; }
+@media (max-width: 860px) { .fc-grid { grid-template-columns: 1fr; } }
+.fc-barras { display: grid; gap: 6px; margin-top: 6px; }
+.fc-b { display: grid; grid-template-columns: minmax(120px, 1fr) 1.2fr 28px; gap: 8px; align-items: center; font-size: 12.5px; }
+.fc-b i { height: 10px; border-radius: 99px; background: var(--t); display: block; }
+.fc-b.fc-g i { background: var(--g, #10b981); }
+.fc-b b { text-align: right; font-variant-numeric: tabular-nums; }
+.fc-top { margin-top: 6px; padding-left: 22px; display: grid; gap: 5px; font-size: 13px; }
+.fc-mais { margin: 0 16px 8px; font-size: 13px; }
+.fc-mais summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.fc-mais ul { padding-left: 22px; display: grid; gap: 3px; color: var(--mute); }
+.rf { --k: var(--t); --k-soft: var(--t-soft); --k-ink: var(--t-ink); margin-bottom: 14px; }
+.rf-dias { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 4px 12px 14px; }
+.rf-dia { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.rf-dia > summary { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; list-style: none; font-size: 13.5px; }
+.rf-dia > summary::-webkit-details-marker { display: none; }
+.rf-dia > summary b { flex: none; min-width: 74px; }
+.rf-tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mute); }
+.rf-n { flex: none; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--mute); }
+.rf-hoje { border-color: var(--t); box-shadow: 0 0 0 2px var(--t-soft); }
+.rf-passado:not([open]) { opacity: .7; }
+.rf-ok .rf-n { color: var(--ok); }
+.rf-bloco { margin: 0 10px 10px; padding: 8px 6px 4px; border-left: 4px solid var(--t); border-radius: 8px; background: color-mix(in srgb, var(--t-soft) 35%, transparent); }
+.rf-sim, .rf-rev { border-left-color: #8b5cf6; } .rf-pt { border-left-color: #f59e0b; } .rf-leg { border-left-color: #10b981; } .rf-rl { border-left-color: #f97316; } .rf-en { border-left-color: #ec4899; }
+.rf-bh { font-size: 13px; padding: 0 8px 4px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.rf-bh small { color: var(--mute); }
+.rf-mat { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.rf-meta { display: block; font-size: 11.5px; color: var(--mute); margin-top: 2px; }
+.rf-meta .inc:first-child { margin-left: 6px; }
+.rf-nota { display: block; font-size: 12px; color: var(--mute); padding: 2px 12px 6px; }
 </style>
 
 <div class="app">
@@ -892,7 +929,6 @@ const TI = [];
 const ANALISTA = [];
 const IFG_GERAIS = [];
 const IFG_TI = [];
-const IFG_ANALISTA = [];
 const QUESTOES = {};
 const MATERIAL = {};
 // Língua Portuguesa — resumos de estudo escritos para a plataforma, organizados pelos tópicos da apostila.
@@ -3596,6 +3632,14 @@ const IFG_GRADE_IGUAIS = [
   ["a.18.2", ["t.7.16"]],           // backup
 ];
 
+/* Incidência da banca Fapec por tópico do edital UFMS 2026 (trazido do plano-estudos-tecnico-ti).
+   Análise de 224 questões de provas Fapec (UFMS 2022: Infra e Redes, Segurança, Analista Dev e prova geral; UFGD 2025),
+   ligadas aos tópicos do Anexo V por classificação aproximada feita a partir dos enunciados.
+   TOPICOS["chave da grade"] = [questões ligadas, pontuação de incidência, faixa (a alta, m média, b baixa, z sem registro), referências].
+   RETA_FINAL: cronograma dia a dia de 17/12/2026 a 16/01/2027 (Técnico em TI), com simulados em 19/12 e 09/01. */
+const FAPEC_INC = {"topicos": {"g.pt.1": [1, 1, "b", ["UFGD25 geral: Q1"]], "g.pt.2": [2, 2, "m", ["UFMS22 geral: Q8", "UFGD25 geral: Q4"]], "g.pt.3": [0, 0, "z", []], "g.pt.4": [7, 7, "a", ["UFMS22 geral: Q1, Q4, Q7, Q10, Q13", "UFGD25 geral: Q2, Q5"]], "g.pt.5": [2, 2, "m", ["UFMS22 geral: Q1, Q13"]], "g.pt.6": [1, 1, "b", ["UFGD25 geral: Q6"]], "g.pt.7": [2, 2, "m", ["UFGD25 geral: Q5, Q7"]], "g.pt.8": [1, 1, "b", ["UFMS22 geral: Q2"]], "g.pt.9": [4, 4, "a", ["UFMS22 geral: Q3, Q6", "UFGD25 geral: Q3, Q7"]], "g.pt.10": [0, 0, "z", []], "g.pt.11": [0, 0, "z", []], "g.pt.12": [0, 0, "z", []], "g.pt.13": [4, 4, "a", ["UFMS22 geral: Q3, Q5, Q11, Q13"]], "g.pt.14": [0, 0, "z", []], "g.pt.15": [4, 4, "a", ["UFMS22 geral: Q1, Q7, Q12", "UFGD25 geral: Q5"]], "g.pt.16": [2, 2, "m", ["UFMS22 geral: Q7", "UFGD25 geral: Q5"]], "g.pt.17": [4, 4, "a", ["UFMS22 geral: Q1, Q7, Q13", "UFGD25 geral: Q5"]], "g.pt.18": [1, 1, "b", ["UFMS22 geral: Q15"]], "g.pt.19": [0, 0, "z", []], "g.pt.20": [3, 3, "m", ["UFMS22 geral: Q9, Q14", "UFGD25 geral: Q1"]], "g.en.1": [2, 2, "m", ["UFMS22 geral: Q26, Q30"]], "g.en.2": [3, 3, "a", ["UFMS22 geral: Q27, Q28, Q29"]], "g.leg.1": [0, 0, "z", []], "g.leg.2": [7, 7, "a", ["UFMS22 geral: Q16, Q17, Q18, Q19, Q20", "UFGD25 geral: Q11, Q12"]], "g.leg.3": [1, 1, "b", ["UFGD25 geral: Q13"]], "g.leg.4": [0, 0, "z", []], "g.leg.5": [0, 0, "z", []], "g.leg.6": [2, 2, "m", ["UFMS22 geral: Q24, Q25"]], "g.leg.7": [5, 5, "a", ["UFMS22 geral: Q22, Q23", "UFGD25 geral: Q8, Q9, Q10"]], "g.rl.1": [2, 2, "a", ["UFMS22 geral: Q31, Q37"]], "g.rl.2": [0, 0, "z", []], "g.rl.3": [1, 1, "m", ["UFMS22 geral: Q40"]], "g.rl.4": [0, 0, "z", []], "g.rl.5": [0, 0, "z", []], "g.rl.6": [0, 0, "z", []], "g.rl.7": [0, 0, "z", []], "g.rl.8": [0, 0, "z", []], "g.rl.9": [0, 0, "z", []], "g.rl.10": [3, 3, "a", ["UFMS22 geral: Q32, Q34, Q39"]], "g.rl.11": [1, 1, "m", ["UFMS22 geral: Q36"]], "g.rl.12": [2, 2, "a", ["UFMS22 geral: Q35, Q38"]], "g.rl.13": [2, 2, "a", ["UFMS22 geral: Q33, Q38"]], "t.1.1": [1, 3, "m", ["UFGD25 (comum às 3 provas)"]], "t.1.2": [0, 0, "z", []], "t.1.3": [4, 10, "a", ["UFGD25 geral: Q18", "UFGD25 (comum às 3 provas)"]], "t.1.4": [1, 3, "m", ["UFGD25 (comum às 3 provas)"]], "t.1.5": [1, 3, "m", ["UFGD25 Técnico: Q49"]], "t.1.6": [0, 0, "z", []], "t.2.1": [2, 6, "a", ["UFGD25 (comum às 3 provas)", "UFGD25 Técnico: Q40"]], "t.2.2": [5, 11, "a", ["UFMS22 Infra e Redes: Q41, Q47", "UFMS22 Segurança: Q41", "UFGD25 (comum às 3 provas)", "UFGD25 Analista Dev: Q29"]], "t.2.3": [1, 2, "b", ["UFMS22 Infra e Redes: Q50"]], "t.2.4": [2, 6, "a", ["UFGD25 Técnico: Q33, Q35"]], "t.2.5": [1, 2, "b", ["UFMS22 Infra e Redes: Q41"]], "t.2.6": [2, 4, "m", ["UFMS22 Infra e Redes: Q55", "UFMS22 Segurança: Q60"]], "t.2.7": [2, 4, "m", ["UFMS22 Infra e Redes: Q57", "UFMS22 Segurança: Q42"]], "t.3.1": [2, 4, "m", ["UFMS22 Segurança: Q47, Q48"]], "t.3.2": [1, 2, "b", ["UFMS22 Segurança: Q47"]], "t.3.3": [4, 8, "a", ["UFMS22 Infra e Redes: Q42, Q51, Q60", "UFMS22 Segurança: Q50"]], "t.3.4": [2, 4, "m", ["UFMS22 Infra e Redes: Q54, Q58"]], "t.3.5": [1, 2, "b", ["UFMS22 Infra e Redes: Q48"]], "t.3.6": [0, 0, "z", []], "t.3.7": [2, 4, "m", ["UFMS22 Segurança: Q50, Q51"]], "t.4.1": [3, 5, "m", ["UFMS22 Infra e Redes: Q55, Q56", "UFGD25 geral: Q15"]], "t.4.2": [0, 0, "z", []], "t.4.3": [0, 0, "z", []], "t.4.4": [2, 4, "m", ["UFMS22 Infra e Redes: Q49", "UFMS22 Segurança: Q49"]], "t.5.1": [1, 3, "m", ["UFGD25 Técnico: Q32"]], "t.5.2": [4, 10, "a", ["UFGD25 Analista Dev: Q41, Q47", "UFGD25 Técnico: Q36, Q37"]], "t.5.3": [0, 0, "z", []], "t.5.4": [0, 0, "z", []], "t.5.5": [2, 4, "m", ["UFGD25 Analista Dev: Q37, Q42"]], "t.5.6": [3, 7, "a", ["UFMS22 Infra e Redes: Q43", "UFMS22 Segurança: Q46", "UFGD25 Técnico: Q30"]], "t.5.7": [0, 0, "z", []], "t.6.1": [0, 0, "z", []], "t.6.2": [1, 1, "b", ["UFGD25 Ciência de Dados: Q38"]], "t.6.3": [0, 0, "z", []], "t.6.4": [2, 2, "b", ["UFMS22 Analista Dev: Q58", "UFGD25 Ciência de Dados: Q26"]], "t.6.5": [0, 0, "z", []], "t.6.6": [1, 1, "b", ["UFGD25 Ciência de Dados: Q39"]], "t.6.7": [0, 0, "z", []], "t.7.1": [0, 0, "z", []], "t.7.2": [7, 14, "a", ["UFMS22 Infra e Redes: Q45, Q60", "UFMS22 Segurança: Q53, Q54, Q57", "UFGD25 geral: Q19", "UFGD25 Técnico: Q31"]], "t.7.3": [2, 4, "m", ["UFMS22 Infra e Redes: Q53", "UFMS22 Segurança: Q58"]], "t.7.4": [0, 0, "z", []], "t.7.5": [1, 2, "b", ["UFMS22 Infra e Redes: Q46"]], "t.7.6": [3, 5, "m", ["UFMS22 Analista Dev: Q59", "UFMS22 Infra e Redes: Q44", "UFMS22 Segurança: Q45"]], "t.7.7": [2, 4, "m", ["UFMS22 Segurança: Q49, Q52"]], "t.7.8": [0, 0, "z", []], "t.8.1": [0, 0, "z", []], "t.8.2": [1, 3, "m", ["UFGD25 Técnico: Q29"]], "t.8.3": [0, 0, "z", []], "t.8.4": [0, 0, "z", []], "t.8.5": [0, 0, "z", []], "t.8.6": [1, 2, "b", ["UFMS22 Infra e Redes: Q59"]]}, "stats": {"nq": 224, "nq22": 140, "nq25": 84, "nfora": 42, "FORA": [{"x": "Gestão de projetos, processos e governança de TI (PMBOK, BPMN, MPS.BR, PMO, IN 31, PDTIC…)", "n": 19}, {"x": "Legislação e conteúdos de outra instituição (LAI, Lei 8.429, LDB, SINAES, PNE, UFGD, Dourados)", "n": 8}, {"x": "Design gráfico e web legado (Photoshop, Corel, GIMP, formatos de imagem, jQuery, navegadores)", "n": 8}, {"x": "Outros (web scraping, governança de dados, formatos de dados, código Python)", "n": 5}, {"x": "Informática de escritório (Excel)", "n": 2}], "areaT": [{"i": 1, "t": "Organização e Arquitetura de Computadores e Hardware", "n": 7, "s": 19, "k": 6}, {"i": 2, "t": "Sistemas Operacionais e Administração Básica", "n": 15, "s": 35, "k": 7}, {"i": 3, "t": "Redes de Computadores e Conectividade", "n": 12, "s": 24, "k": 7}, {"i": 4, "t": "Serviços de Rede", "n": 5, "s": 9, "k": 4}, {"i": 5, "t": "Algoritmos, Programação e Automação", "n": 10, "s": 24, "k": 7}, {"i": 6, "t": "Bancos de Dados", "n": 4, "s": 4, "k": 7}, {"i": 7, "t": "Segurança da Informação e Proteção de Dados", "n": 15, "s": 29, "k": 8}, {"i": 8, "t": "Suporte Técnico e Organização dos Serviços de TI", "n": 2, "s": 5, "k": 6}], "ger": {"pt": 38, "en": 5, "leg": 15, "rl": 11}}};
+const RETA_FINAL = {"meta": {"exam": "2027-01-17", "start": "2026-12-17", "theory_end": "2027-01-07", "cargo": "t"}, "dias": [{"d": "2026-12-17", "w": "Qui", "n": 1, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Segurança da informação, ameaças e LGPD", "min": 120, "tk": [{"k": ["t.7.2"], "x": "Ameaças, vulnerabilidades, códigos maliciosos, phishing e engenharia social", "m": 80, "c": "g", "codes": ["T7.2"], "f": {"t": "a", "n": 7}, "r": ["UFMS22 Infra e Redes: Q45, Q60", "UFMS22 Segurança: Q53, Q54, Q57", "UFGD25 geral: Q19", "UFGD25 Técnico: Q31"]}, {"k": ["t.7.6"], "x": "Cópias de segurança: tipos, periodicidade, armazenamento e testes de restauração", "m": 40, "c": "g", "codes": ["T7.6"], "f": {"t": "m", "n": 3}, "r": ["UFMS22 Analista Dev: Q59", "UFMS22 Infra e Redes: Q44", "UFMS22 Segurança: Q45"]}]}, {"s": "pt", "tm": "09:30–11:30", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.4"], "x": "Coesão e coerência textual", "m": 60, "c": "g", "codes": ["PT4"], "f": {"t": "a", "n": 7}, "r": ["UFMS22 geral: Q1, Q4, Q7, Q10, Q13", "UFGD25 geral: Q2, Q5"]}, {"k": ["g.pt.5"], "x": "Significação de palavras e expressões", "m": 30, "c": "g", "codes": ["PT5"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 geral: Q1, Q13"]}, {"k": ["g.pt.6"], "x": "Sentido próprio e figurado das palavras", "m": 30, "c": "g", "codes": ["PT6"], "f": {"t": "b", "n": 1}, "r": ["UFGD25 geral: Q6"]}]}, {"s": "esp", "tm": "15:20–16:40", "ti": "Segurança da informação, ameaças e LGPD", "min": 80, "tk": [{"k": ["t.7.3"], "x": "Atualizações de segurança, antivírus, firewall e proteção de dispositivos", "m": 40, "c": "g", "codes": ["T7.3"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Infra e Redes: Q53", "UFMS22 Segurança: Q58"]}, {"k": ["t.7.7"], "x": "Identificação, registro e encaminhamento de incidentes de segurança", "m": 40, "c": "g", "codes": ["T7.7"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Segurança: Q49, Q52"]}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-18", "w": "Sex", "n": 2, "blocks": [{"s": "rl", "tm": "07:00–09:00", "ti": "Raciocínio Lógico", "min": 120, "tk": [{"k": ["g.rl.1"], "x": "Lógica proposicional", "m": 50, "c": "g", "codes": ["RL1"], "f": {"t": "a", "n": 2}, "r": ["UFMS22 geral: Q31, Q37"]}, {"k": ["g.rl.2"], "x": "Negação de proposições", "m": 30, "c": "g", "codes": ["RL2"], "f": {"t": "z", "n": 0}}, {"k": ["g.rl.3"], "x": "Equivalências e implicações lógicas", "m": 40, "c": "g", "codes": ["RL3"], "f": {"t": "m", "n": 1}, "r": ["UFMS22 geral: Q40"]}]}, {"s": "leg", "tm": "09:30–11:30", "ti": "Legislação", "min": 120, "tk": [{"k": ["p.1218.1"], "x": "Lei 8.112/1990 · parte 1: provimento, vacância, remoção, redistribuição, direitos e vantagens (Títulos I a III)", "m": 90, "c": "g", "note": "Leia os artigos de forma esquematizada (prazos, hipóteses, exceções). Faça 10 questões da Lei 8.112 em seguida."}, {"k": ["p.1218.2"], "x": "Questões da Lei 8.112 (parte 1)", "m": 30, "c": "g", "r": ["UFMS22 geral: Q16–Q20", "UFGD25 geral: Q11–Q12"]}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-19", "w": "Sáb", "n": 3, "blocks": [{"s": "sim", "tm": "08:00–12:00", "ti": "Simulado Fapec", "min": 240, "tk": [{"k": ["p.1219.1"], "x": "Resolver o simulado cronometrado em 4h, no cartão-resposta, sem consulta. Sugestão: UFMS 2022 · Infra e Redes (60 questões, mesmo formato da prova de 2026; específicas mais próximas do Técnico)", "m": 240, "c": "g", "note": "Antes de resolver, evite olhar as questões dessa prova nas listas de treino. Se já a fez, use outra prova Fapec ainda não resolvida."}]}, {"s": "rev", "tm": "14:00–16:00", "ti": "Correção e caderno de erros", "min": 120, "tk": [{"k": ["p.1219.2"], "x": "Corrigir pelo gabarito e classificar cada erro pelo tópico do edital (código do tópico, não só a matéria)", "m": 60, "c": "g"}, {"k": ["p.1219.3"], "x": "Anotar a nota por área: meta ≥ 75% em Específicas e Legislação e ≥ 70% nas demais; mínimo de 50 pontos e nenhuma área zerada", "m": 30, "c": "g"}, {"k": ["p.1219.4"], "x": "Escolher as 5 maiores lacunas e encaixá-las nos próximos blocos", "m": 30, "c": "g"}]}], "ms": "Simulado Fapec", "ph": "Teoria", "kind": "sim", "ti": "Simulado Fapec de 19/12 · 4h cronometradas"}, {"d": "2026-12-20", "w": "Dom", "n": 4, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Segurança da informação, ameaças e LGPD", "min": 120, "tk": [{"k": ["t.7.5"], "x": "Noções de criptografia, certificados digitais e conexões seguras", "m": 25, "c": "g", "codes": ["T7.5"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 Infra e Redes: Q46"]}, {"k": ["t.7.1"], "x": "Confidencialidade, integridade, disponibilidade e autenticidade", "m": 15, "c": "g", "codes": ["T7.1"], "f": {"t": "z", "n": 0}}, {"k": ["t.7.4"], "x": "Autenticação multifator, gestão de senhas, controle de acesso e menor privilégio", "m": 30, "c": "g", "codes": ["T7.4"], "f": {"t": "z", "n": 0}}, {"k": ["t.7.8"], "x": "LGPD: Lei nº 13.709/2018", "m": 50, "c": "g", "codes": ["T7.8"], "f": {"t": "z", "n": 0}}]}, {"s": "pt", "tm": "16:00–18:00", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.15"], "x": "Concordância verbal e nominal", "m": 60, "c": "g", "codes": ["PT15"], "f": {"t": "a", "n": 4}, "r": ["UFMS22 geral: Q1, Q7, Q12", "UFGD25 geral: Q5"]}, {"k": ["g.pt.16"], "x": "Regência verbal e nominal", "m": 60, "c": "g", "codes": ["PT16"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 geral: Q7", "UFGD25 geral: Q5"]}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-21", "w": "Seg", "n": 5, "blocks": [], "ms": null, "ph": "Teoria", "kind": "off", "ti": "Segunda · sem concurso (aulas)", "note": "Dia sem estudo para o concurso, como na sua rotina."}, {"d": "2026-12-22", "w": "Ter", "n": 6, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Sistemas operacionais Windows e Linux", "min": 120, "tk": [{"k": ["t.2.2"], "x": "Instalação e configuração de Windows e Linux (estações e servidores)", "m": 60, "c": "g", "codes": ["T2.2"], "f": {"t": "a", "n": 5}, "r": ["UFMS22 Infra e Redes: Q41, Q47", "UFMS22 Segurança: Q41", "UFGD25 (comum às 3 provas)", "UFGD25 Analista Dev: Q29"]}, {"k": ["t.2.1"], "x": "Conceitos de SO: processos, memória, dispositivos e sistemas de arquivos", "m": 60, "c": "g", "codes": ["T2.1"], "f": {"t": "a", "n": 2}, "r": ["UFGD25 (comum às 3 provas)", "UFGD25 Técnico: Q40"]}]}, {"s": "rl", "tm": "16:00–16:40 + 17:40–19:00", "ti": "Raciocínio Lógico", "min": 120, "tk": [{"k": ["g.rl.4"], "x": "Argumentação lógica: validade de argumentos, inferências e conclusões", "m": 45, "c": "g", "codes": ["RL4"], "f": {"t": "z", "n": 0}}, {"k": ["g.rl.5"], "x": "Diagramas lógicos e operações com conjuntos", "m": 35, "c": "g", "codes": ["RL5"], "f": {"t": "z", "n": 0}}, {"k": ["g.rl.8"], "x": "Problemas com relações entre pessoas, objetos, lugares e situações hipotéticas", "m": 40, "c": "g", "codes": ["RL8"], "f": {"t": "z", "n": 0}}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-23", "w": "Qua", "n": 7, "blocks": [{"s": "leg", "tm": "14:00–16:00", "ti": "Legislação", "min": 120, "tk": [{"k": ["g.leg.2"], "x": "Lei 8.112/1990 · parte 2: deveres, proibições, acumulação, responsabilidade, PAD e seguridade", "m": 70, "c": "g", "codes": ["LG2"], "f": {"t": "a", "n": 7}, "r": ["UFMS22 geral: Q16, Q17, Q18, Q19, Q20", "UFGD25 geral: Q11, Q12"], "note": "Ao concluir, marque o tópico completo: parte 1 e parte 2 já estudadas."}, {"k": ["p.1223.1"], "x": "Bateria de questões da Lei 8.112 (15 questões) + caderno de erros", "m": 50, "c": "g", "r": ["UFMS22 geral: Q16–Q20", "UFGD25 geral: Q11–Q12"]}]}, {"s": "esp", "tm": "16:00–16:40", "ti": "Questões Fapec dos temas da semana", "min": 40, "tk": [{"k": ["p.1223.2"], "x": "10 questões Fapec dos tópicos estudados nos últimos dias; cronometrar 4 min por questão e anotar os erros", "m": 40, "c": "g", "r": ["UFMS22 Infra e Redes: Q45, Q60", "UFMS22 Segurança: Q53, Q54, Q57", "UFMS22 Infra e Redes: Q41, Q47", "UFMS22 Segurança: Q41", "UFGD25 (comum às 3 provas)", "UFGD25 Técnico: Q40", "UFMS22 Analista Dev: Q59"], "codes": ["T7.2", "T2.2", "T2.1", "T7.6", "T7.3", "T7.7"], "f": {"t": "a", "n": 21}}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-24", "w": "Qui", "n": 8, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Sistemas operacionais Windows e Linux", "min": 120, "tk": [{"k": ["t.2.4"], "x": "Administração de usuários, grupos, permissões e compartilhamentos", "m": 120, "c": "g", "codes": ["T2.4"], "f": {"t": "a", "n": 2}, "r": ["UFGD25 Técnico: Q33, Q35"]}]}, {"s": "pt", "tm": "09:30–11:30", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.17"], "x": "Emprego do sinal indicativo de crase", "m": 45, "c": "g", "codes": ["PT17"], "f": {"t": "a", "n": 4}, "r": ["UFMS22 geral: Q1, Q7, Q13", "UFGD25 geral: Q5"]}, {"k": ["g.pt.20"], "x": "Pontuação", "m": 45, "c": "g", "codes": ["PT20"], "f": {"t": "m", "n": 3}, "r": ["UFMS22 geral: Q9, Q14", "UFGD25 geral: Q1"]}, {"k": ["g.pt.19"], "x": "Colocação pronominal", "m": 30, "c": "g", "codes": ["PT19"], "f": {"t": "z", "n": 0}}]}, {"s": "esp", "tm": "15:20–16:40", "ti": "Sistemas operacionais Windows e Linux", "min": 80, "tk": [{"k": ["t.2.6"], "x": "Domínio, serviços de diretório, autenticação centralizada, políticas de acesso e acesso rem…", "m": 35, "c": "g", "codes": ["T2.6"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Infra e Redes: Q55", "UFMS22 Segurança: Q60"]}, {"k": ["t.2.7"], "x": "Virtualização e computação em nuvem: IaaS, PaaS e SaaS", "m": 30, "c": "g", "codes": ["T2.7"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Infra e Redes: Q57", "UFMS22 Segurança: Q42"]}, {"k": ["t.2.3"], "x": "Particionamento, formatação e gerenciamento de armazenamento", "m": 15, "c": "g", "codes": ["T2.3"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 Infra e Redes: Q50"]}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-25", "w": "Sex", "n": 9, "blocks": [], "ms": null, "ph": "Teoria", "kind": "folga", "ti": "Folga · Natal", "note": "Dia de descanso, como no seu plano. Sem tarefas obrigatórias; se quiser, 20 minutos de revisão leve dos cartões de erros."}, {"d": "2026-12-26", "w": "Sáb", "n": 10, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Sistemas operacionais Windows e Linux · Redes: modelos, endereçamento e equipamentos", "min": 120, "tk": [{"k": ["t.2.5"], "x": "Instalação e atualização de programas; serviços e análise de registros de eventos", "m": 25, "c": "g", "codes": ["T2.5"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 Infra e Redes: Q41"]}, {"k": ["t.3.3"], "x": "Modelos OSI e TCP/IP, protocolos e funções das camadas", "m": 95, "c": "g", "codes": ["T3.3"], "f": {"t": "a", "n": 4}, "r": ["UFMS22 Infra e Redes: Q42, Q51, Q60", "UFMS22 Segurança: Q50"]}]}, {"s": "en", "tm": "09:30–11:30", "ti": "Inglês", "min": 120, "tk": [{"k": ["g.en.1"], "x": "Compreensão e interpretação de texto", "m": 60, "c": "g", "codes": ["EN1"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 geral: Q26, Q30"], "note": "Cognatos e falsos cognatos, ideia central, localização de informações; leia 2 textos curtos e responda em inglês-chave."}, {"k": ["p.1226.1"], "x": "Inglês · questões Fapec de interpretação (UFMS22 Q26–Q30)", "m": 30, "c": "g", "r": ["UFMS22 geral: Q26–Q30"]}, {"k": ["p.1226.2"], "x": "Vocabulário funcional: 30 palavras de alta frequência em provas", "m": 30, "c": "g"}]}, {"s": "rev", "tm": "15:30–16:10", "ti": "Revisão dos erros", "min": 40, "tk": [{"k": ["p.1226.3"], "x": "Rever os erros do simulado e das baterias de questões (30 a 40 min, no horário livre)", "m": 40, "c": "g"}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-27", "w": "Dom", "n": 11, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Redes: modelos, endereçamento e equipamentos", "min": 120, "tk": [{"k": ["t.3.1"], "x": "Tipos e topologias de redes; meios de transmissão; cabeamento metálico e óptico", "m": 35, "c": "g", "codes": ["T3.1"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Segurança: Q47, Q48"]}, {"k": ["t.3.4"], "x": "Endereçamento IPv4 e IPv6; máscaras, prefixos e cálculo de sub-redes IPv4", "m": 35, "c": "g", "codes": ["T3.4"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Infra e Redes: Q54, Q58"]}, {"k": ["t.3.7"], "x": "Ferramentas e procedimentos de diagnóstico de conectividade", "m": 35, "c": "g", "codes": ["T3.7"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Segurança: Q50, Q51"]}, {"k": ["t.3.2"], "x": "Equipamentos: switches, roteadores e pontos de acesso sem fio", "m": 15, "c": "g", "codes": ["T3.2"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 Segurança: Q47"]}]}, {"s": "pt", "tm": "16:00–18:00", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.13"], "x": "Período composto por coordenação e subordinação", "m": 60, "c": "g", "codes": ["PT13"], "f": {"t": "a", "n": 4}, "r": ["UFMS22 geral: Q3, Q5, Q11, Q13"]}, {"k": ["g.pt.11"], "x": "Sintaxe da oração e do período", "m": 20, "c": "g", "codes": ["PT11"], "f": {"t": "z", "n": 0}}, {"k": ["g.pt.12"], "x": "Termos essenciais, integrantes e acessórios da oração", "m": 20, "c": "g", "codes": ["PT12"], "f": {"t": "z", "n": 0}}, {"k": ["g.pt.14"], "x": "Orações reduzidas", "m": 20, "c": "g", "codes": ["PT14"], "f": {"t": "z", "n": 0}}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-28", "w": "Seg", "n": 12, "blocks": [], "ms": null, "ph": "Teoria", "kind": "off", "ti": "Segunda · sem concurso (aulas)", "note": "Dia sem estudo para o concurso, como na sua rotina."}, {"d": "2026-12-29", "w": "Ter", "n": 13, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Redes: modelos, endereçamento e equipamentos · Algoritmos, programação e scripts", "min": 120, "tk": [{"k": ["t.3.5"], "x": "Noções de roteamento, VLAN, NAT e VPN", "m": 20, "c": "g", "codes": ["T3.5"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 Infra e Redes: Q48"]}, {"k": ["t.3.6"], "x": "Redes sem fio: padrões IEEE 802.11, configuração e segurança WPA2/WPA3", "m": 15, "c": "g", "codes": ["T3.6"], "f": {"t": "z", "n": 0}}, {"k": ["t.5.2"], "x": "Tipos de dados, variáveis, operadores, estruturas condicionais e de repetição", "m": 85, "c": "g", "codes": ["T5.2"], "f": {"t": "a", "n": 4}, "r": ["UFGD25 Analista Dev: Q41, Q47", "UFGD25 Técnico: Q36, Q37"]}]}, {"s": "rl", "tm": "16:00–16:40 + 17:40–19:00", "ti": "Raciocínio Lógico", "min": 120, "tk": [{"k": ["g.rl.9"], "x": "Princípio fundamental da contagem", "m": 25, "c": "g", "codes": ["RL9"], "f": {"t": "z", "n": 0}}, {"k": ["g.rl.10"], "x": "Análise combinatória: arranjos, permutações e combinações", "m": 60, "c": "g", "codes": ["RL10"], "f": {"t": "a", "n": 3}, "r": ["UFMS22 geral: Q32, Q34, Q39"]}, {"k": ["g.rl.11"], "x": "Probabilidade", "m": 35, "c": "g", "codes": ["RL11"], "f": {"t": "m", "n": 1}, "r": ["UFMS22 geral: Q36"]}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-30", "w": "Qua", "n": 14, "blocks": [{"s": "leg", "tm": "14:00–16:00", "ti": "Legislação", "min": 120, "tk": [{"k": ["g.leg.7"], "x": "Código de Ética Profissional dos Servidores da UFMS (Res. 426/2026)", "m": 60, "c": "g", "codes": ["LG7"], "f": {"t": "a", "n": 5}, "r": ["UFMS22 geral: Q22, Q23", "UFGD25 geral: Q8, Q9, Q10"], "note": "Norma nova (abr/2026): leia o texto inteiro, é curto. As provas 2022 cobraram a versão anterior; confirme as mudanças."}, {"k": ["g.leg.6"], "x": "Regimento Geral da UFMS (Res. 137/2021)", "m": 60, "c": "g", "codes": ["LG6"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 geral: Q24, Q25"]}]}, {"s": "esp", "tm": "16:00–16:40", "ti": "Questões Fapec dos temas da semana", "min": 40, "tk": [{"k": ["p.1230.1"], "x": "10 questões Fapec dos tópicos estudados nos últimos dias; cronometrar 4 min por questão e anotar os erros", "m": 40, "c": "g", "r": ["UFGD25 Analista Dev: Q41, Q47", "UFGD25 Técnico: Q36, Q37", "UFMS22 Infra e Redes: Q42, Q51, Q60", "UFMS22 Segurança: Q50", "UFGD25 Técnico: Q33, Q35", "UFMS22 Infra e Redes: Q55", "UFMS22 Segurança: Q60"], "codes": ["T5.2", "T3.3", "T2.4", "T2.6", "T3.1", "T3.7"], "f": {"t": "a", "n": 16}}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2026-12-31", "w": "Qui", "n": 15, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Algoritmos, programação e scripts", "min": 120, "tk": [{"k": ["t.5.6"], "x": "Scripts em Bash e PowerShell: variáveis, estruturas, funções, arquivos e comandos", "m": 80, "c": "g", "codes": ["T5.6"], "f": {"t": "a", "n": 3}, "r": ["UFMS22 Infra e Redes: Q43", "UFMS22 Segurança: Q46", "UFGD25 Técnico: Q30"]}, {"k": ["t.5.5"], "x": "Orientação a objetos", "m": 40, "c": "g", "codes": ["T5.5"], "f": {"t": "m", "n": 2}, "r": ["UFGD25 Analista Dev: Q37, Q42"]}]}, {"s": "pt", "tm": "09:30–11:30", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.9"], "x": "Classes de palavras: identificação, classificação, flexão e emprego", "m": 50, "c": "g", "codes": ["PT9"], "f": {"t": "a", "n": 4}, "r": ["UFMS22 geral: Q3, Q6", "UFGD25 geral: Q3, Q7"]}, {"k": ["g.pt.10"], "x": "Estrutura e formação de palavras", "m": 25, "c": "g", "codes": ["PT10"], "f": {"t": "z", "n": 0}}, {"k": ["g.pt.18"], "x": "Emprego dos tempos e modos verbais", "m": 25, "c": "g", "codes": ["PT18"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 geral: Q15"]}, {"k": ["g.pt.3"], "x": "Funções da linguagem", "m": 20, "c": "g", "codes": ["PT3"], "f": {"t": "z", "n": 0}}]}, {"s": "esp", "tm": "15:20–16:40", "ti": "Algoritmos, programação e scripts", "min": 80, "tk": [{"k": ["t.5.1"], "x": "Lógica de programação; algoritmos, pseudocódigo e fluxogramas", "m": 35, "c": "g", "codes": ["T5.1"], "f": {"t": "m", "n": 1}, "r": ["UFGD25 Técnico: Q32"]}, {"k": ["t.5.3"], "x": "Vetores, matrizes, listas, pilhas e filas", "m": 15, "c": "g", "codes": ["T5.3"], "f": {"t": "z", "n": 0}}, {"k": ["t.5.4"], "x": "Programação estruturada em C", "m": 15, "c": "g", "codes": ["T5.4"], "f": {"t": "z", "n": 0}}, {"k": ["t.5.7"], "x": "Princípios da automação de tarefas de administração de usuários e serviços", "m": 15, "c": "g", "codes": ["T5.7"], "f": {"t": "z", "n": 0}}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2027-01-01", "w": "Sex", "n": 16, "blocks": [], "ms": null, "ph": "Teoria", "kind": "folga", "ti": "Folga · Confraternização Universal", "note": "Dia de descanso, como no seu plano. Sem tarefas obrigatórias; se quiser, 20 minutos de revisão leve dos cartões de erros."}, {"d": "2027-01-02", "w": "Sáb", "n": 17, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Hardware e arquitetura de computadores", "min": 120, "tk": [{"k": ["t.1.3"], "x": "Componentes: processadores, memórias, placas-mãe, barramentos, interfaces, E/S e armazename…", "m": 80, "c": "g", "codes": ["T1.3"], "f": {"t": "a", "n": 4}, "r": ["UFGD25 geral: Q18", "UFGD25 (comum às 3 provas)"]}, {"k": ["t.1.1"], "x": "Sistemas de numeração e conversão entre bases; representação e codificação de dados", "m": 40, "c": "g", "codes": ["T1.1"], "f": {"t": "m", "n": 1}, "r": ["UFGD25 (comum às 3 provas)"]}]}, {"s": "en", "tm": "09:30–11:30", "ti": "Inglês", "min": 120, "tk": [{"k": ["g.en.2"], "x": "Vocabulário fundamental e aspectos gramaticais em nível funcional", "m": 70, "c": "g", "codes": ["EN2"], "f": {"t": "a", "n": 3}, "r": ["UFMS22 geral: Q27, Q28, Q29"], "note": "Tempos verbais, conjunções, pronomes, preposições e classes gramaticais, em nível funcional."}, {"k": ["p.0102.1"], "x": "Bateria de questões de inglês e correção", "m": 50, "c": "g", "r": ["UFMS22 geral: Q26–Q30"]}]}, {"s": "rev", "tm": "15:30–16:10", "ti": "Revisão dos erros", "min": 40, "tk": [{"k": ["p.0102.2"], "x": "Rever os erros do simulado e das baterias de questões (30 a 40 min, no horário livre)", "m": 40, "c": "g"}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2027-01-03", "w": "Dom", "n": 18, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Hardware e arquitetura de computadores", "min": 120, "tk": [{"k": ["t.1.4"], "x": "Processadores: núcleos, frequência, memória cache e arquiteturas de 32 e 64 bits", "m": 45, "c": "g", "codes": ["T1.4"], "f": {"t": "m", "n": 1}, "r": ["UFGD25 (comum às 3 provas)"]}, {"k": ["t.1.5"], "x": "Instalação, montagem, configuração e manutenção preventiva e corretiva", "m": 45, "c": "g", "codes": ["T1.5"], "f": {"t": "m", "n": 1}, "r": ["UFGD25 Técnico: Q49"]}, {"k": ["t.1.2"], "x": "Operações binárias, inteiros com sinal e noções de overflow", "m": 15, "c": "g", "codes": ["T1.2"], "f": {"t": "z", "n": 0}}, {"k": ["t.1.6"], "x": "Drivers e firmware; eletricidade estática e segurança na manutenção", "m": 15, "c": "g", "codes": ["T1.6"], "f": {"t": "z", "n": 0}}]}, {"s": "pt", "tm": "16:00–18:00", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.7"], "x": "Ortografia oficial: letras, hífen, maiúsculas e minúsculas (Acordo Ortográfico)", "m": 45, "c": "g", "codes": ["PT7"], "f": {"t": "m", "n": 2}, "r": ["UFGD25 geral: Q5, Q7"]}, {"k": ["g.pt.8"], "x": "Acentuação gráfica", "m": 35, "c": "g", "codes": ["PT8"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 geral: Q2"]}, {"k": ["g.pt.2"], "x": "Gêneros e tipos textuais", "m": 40, "c": "g", "codes": ["PT2"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 geral: Q8", "UFGD25 geral: Q4"]}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2027-01-04", "w": "Seg", "n": 19, "blocks": [], "ms": null, "ph": "Teoria", "kind": "off", "ti": "Segunda · sem concurso (aulas)", "note": "Dia sem estudo para o concurso, como na sua rotina."}, {"d": "2027-01-05", "w": "Ter", "n": 20, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Serviços de rede · Bancos de dados e SQL", "min": 120, "tk": [{"k": ["t.4.1"], "x": "DNS, DHCP, HTTP/HTTPS, correio eletrônico, SSH, FTP e SFTP", "m": 35, "c": "g", "codes": ["T4.1"], "f": {"t": "m", "n": 3}, "r": ["UFMS22 Infra e Redes: Q55, Q56", "UFGD25 geral: Q15"]}, {"k": ["t.4.4"], "x": "Noções de monitoramento da disponibilidade de serviços", "m": 35, "c": "g", "codes": ["T4.4"], "f": {"t": "m", "n": 2}, "r": ["UFMS22 Infra e Redes: Q49", "UFMS22 Segurança: Q49"]}, {"k": ["t.4.2"], "x": "Protocolos SMTP, POP3 e IMAP", "m": 15, "c": "g", "codes": ["T4.2"], "f": {"t": "z", "n": 0}}, {"k": ["t.4.3"], "x": "Compartilhamento de arquivos e impressoras; controle de acesso a recursos de rede", "m": 15, "c": "g", "codes": ["T4.3"], "f": {"t": "z", "n": 0}}, {"k": ["t.6.4"], "x": "Modelagem conceitual e lógica; diagramas entidade-relacionamento", "m": 20, "c": "g", "codes": ["T6.4"], "f": {"t": "b", "n": 2}, "r": ["UFMS22 Analista Dev: Q58", "UFGD25 Ciência de Dados: Q26"]}]}, {"s": "rl", "tm": "16:00–16:40 + 17:40–19:00", "ti": "Raciocínio Lógico", "min": 120, "tk": [{"k": ["g.rl.12"], "x": "Razões, proporções e porcentagem", "m": 50, "c": "g", "codes": ["RL12"], "f": {"t": "a", "n": 2}, "r": ["UFMS22 geral: Q35, Q38"]}, {"k": ["g.rl.13"], "x": "Problemas lógico-matemáticos e processos dedutivos", "m": 40, "c": "g", "codes": ["RL13"], "f": {"t": "a", "n": 2}, "r": ["UFMS22 geral: Q33, Q38"]}, {"k": ["g.rl.6"], "x": "Raciocínio sequencial: sequências numéricas, alfabéticas e figurais", "m": 30, "c": "g", "codes": ["RL6"], "f": {"t": "z", "n": 0}}]}], "ms": null, "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2027-01-06", "w": "Qua", "n": 21, "blocks": [{"s": "leg", "tm": "14:00–16:00", "ti": "Legislação", "min": 120, "tk": [{"k": ["g.leg.5"], "x": "Estatuto da UFMS (Res. 93/2021)", "m": 40, "c": "g", "codes": ["LG5"], "f": {"t": "z", "n": 0}}, {"k": ["g.leg.3"], "x": "Lei 9.784/1999 · processo administrativo federal", "m": 40, "c": "g", "codes": ["LG3"], "f": {"t": "b", "n": 1}, "r": ["UFGD25 geral: Q13"]}, {"k": ["g.leg.1"], "x": "Constituição Federal · Administração Pública (arts. 37 a 41)", "m": 40, "c": "g", "codes": ["LG1"], "f": {"t": "z", "n": 0}}]}, {"s": "esp", "tm": "16:00–16:40", "ti": "Questões Fapec dos temas da semana", "min": 40, "tk": [{"k": ["p.0106.1"], "x": "10 questões Fapec dos tópicos estudados nos últimos dias; cronometrar 4 min por questão e anotar os erros", "m": 40, "c": "g", "r": ["UFGD25 geral: Q18", "UFGD25 (comum às 3 provas)", "UFMS22 Infra e Redes: Q43", "UFMS22 Segurança: Q46", "UFMS22 Infra e Redes: Q55, Q56", "UFGD25 geral: Q15", "UFGD25 Analista Dev: Q37, Q42"], "codes": ["T1.3", "T5.6", "T4.1", "T5.5", "T4.4", "T5.1"], "f": {"t": "a", "n": 15}}]}], "ms": "Homologação das inscrições", "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2027-01-07", "w": "Qui", "n": 22, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Bancos de dados e SQL · Suporte técnico e ITIL", "min": 120, "tk": [{"k": ["t.6.2"], "x": "Entidades, atributos, relacionamentos, chaves primárias e estrangeiras", "m": 20, "c": "g", "codes": ["T6.2"], "f": {"t": "b", "n": 1}, "r": ["UFGD25 Ciência de Dados: Q38"]}, {"k": ["t.6.6"], "x": "Consultas com filtros, ordenação, agrupamento, funções de agregação e junções", "m": 20, "c": "g", "codes": ["T6.6"], "f": {"t": "b", "n": 1}, "r": ["UFGD25 Ciência de Dados: Q39"]}, {"k": ["t.6.1"], "x": "Conceitos de bancos de dados e SGBD; modelo relacional", "m": 10, "c": "g", "codes": ["T6.1"], "f": {"t": "z", "n": 0}}, {"k": ["t.6.3"], "x": "Normalização: 1ª, 2ª e 3ª formas normais", "m": 10, "c": "g", "codes": ["T6.3"], "f": {"t": "z", "n": 0}}, {"k": ["t.6.5"], "x": "SQL: criação e alteração de tabelas, inserção, atualização e exclusão", "m": 10, "c": "g", "codes": ["T6.5"], "f": {"t": "z", "n": 0}}, {"k": ["t.6.7"], "x": "Noções de transações, controle de acesso, cópia de segurança e restauração", "m": 10, "c": "g", "codes": ["T6.7"], "f": {"t": "z", "n": 0}}, {"k": ["t.8.2"], "x": "Incidente e requisição", "m": 40, "c": "g", "codes": ["T8.2"], "f": {"t": "m", "n": 1}, "r": ["UFGD25 Técnico: Q29"]}]}, {"s": "pt", "tm": "09:30–11:30", "ti": "Português", "min": 120, "tk": [{"k": ["g.pt.1"], "x": "Compreensão e interpretação de textos", "m": 30, "c": "g", "codes": ["PT1"], "f": {"t": "b", "n": 1}, "r": ["UFGD25 geral: Q1"], "note": "Estratégia de leitura: ler as perguntas antes, marcar conectivos, eliminar extremos."}, {"k": ["p.0107.1"], "x": "Bateria de Português: 22 questões Fapec (UFMS22 Q1–Q15 e UFGD25 Q1–Q7) em 35 minutos", "m": 45, "c": "g", "r": ["UFMS22 geral: Q1–Q15", "UFGD25 geral: Q1–Q7"]}, {"k": ["p.0107.2"], "x": "Transformar cada erro em regra (caderno de erros de Português)", "m": 45, "c": "g"}]}, {"s": "esp", "tm": "15:20–16:40", "ti": "Suporte técnico e ITIL", "min": 80, "tk": [{"k": ["t.8.6"], "x": "Gestão de problemas, mudanças e níveis de serviço", "m": 20, "c": "g", "codes": ["T8.6"], "f": {"t": "b", "n": 1}, "r": ["UFMS22 Infra e Redes: Q59"]}, {"k": ["t.8.1"], "x": "Fundamentos do atendimento ao usuário, comunicação e orientação técnica", "m": 15, "c": "g", "codes": ["T8.1"], "f": {"t": "z", "n": 0}}, {"k": ["t.8.3"], "x": "Ferramentas de suporte e acesso remoto; diagnóstico de hardware, software e conectividade", "m": 15, "c": "g", "codes": ["T8.3"], "f": {"t": "z", "n": 0}}, {"k": ["t.8.4"], "x": "Inventário de equipamentos e programas; controle de licenças de software", "m": 15, "c": "g", "codes": ["T8.4"], "f": {"t": "z", "n": 0}}, {"k": ["t.8.5"], "x": "Documentação técnica e bases de conhecimento", "m": 15, "c": "g", "codes": ["T8.5"], "f": {"t": "z", "n": 0}}]}], "ms": "Fim da teoria", "ph": "Teoria", "kind": "estudo", "ti": ""}, {"d": "2027-01-08", "w": "Sex", "n": 23, "blocks": [{"s": "rl", "tm": "07:00–09:00", "ti": "Raciocínio Lógico", "min": 120, "tk": [{"k": ["g.rl.7"], "x": "Orientação espacial e temporal", "m": 20, "c": "g", "codes": ["RL7"], "f": {"t": "z", "n": 0}}, {"k": ["p.0108.1"], "x": "Lista mista cronometrada de RL: UFMS22 Q31–Q40 em 40 minutos", "m": 40, "c": "g", "r": ["UFMS22 geral: Q31–Q40"]}, {"k": ["p.0108.2"], "x": "Refazer os erros e escrever a fórmula ou o método de cada tipo de questão", "m": 60, "c": "g"}]}, {"s": "leg", "tm": "09:30–11:30", "ti": "Legislação", "min": 120, "tk": [{"k": ["g.leg.4"], "x": "Decreto 9.283/2018 · Marco Legal de CT&I", "m": 40, "c": "g", "codes": ["LG4"], "f": {"t": "z", "n": 0}}, {"k": ["p.0108.3"], "x": "Bateria de questões de Legislação (UFMS22 Q16–Q25, UFGD25 Q8–Q13) + erros", "m": 80, "c": "g", "r": ["UFMS22 geral: Q16–Q25", "UFGD25 geral: Q8–Q13"]}]}, {"s": "rev", "tm": "15:30–16:10", "ti": "Revisão dos erros", "min": 40, "tk": [{"k": ["p.0108.4"], "x": "Rever o caderno de erros (30 a 40 min, no horário livre)", "m": 40, "c": "g"}]}], "ms": null, "ph": "Revisão dirigida", "kind": "estudo", "ti": ""}, {"d": "2027-01-09", "w": "Sáb", "n": 24, "blocks": [{"s": "sim", "tm": "08:00–12:00", "ti": "Simulado Fapec", "min": 240, "tk": [{"k": ["p.0109.1"], "x": "Resolver o simulado cronometrado em 4h, no cartão-resposta, sem consulta. Sugestão: UFGD 2025 · Técnico Dev e Sustentação (50 questões) ou UFMS 2022 · Segurança (60 questões, mesmo formato)", "m": 240, "c": "g", "note": "Antes de resolver, evite olhar as questões dessa prova nas listas de treino. Se já a fez, use outra prova Fapec ainda não resolvida."}]}, {"s": "rev", "tm": "14:00–16:00", "ti": "Correção e caderno de erros", "min": 120, "tk": [{"k": ["p.0109.2"], "x": "Corrigir pelo gabarito e classificar cada erro pelo tópico do edital (código do tópico, não só a matéria)", "m": 60, "c": "g"}, {"k": ["p.0109.3"], "x": "Anotar a nota por área: meta ≥ 75% em Específicas e Legislação e ≥ 70% nas demais; mínimo de 50 pontos e nenhuma área zerada", "m": 30, "c": "g"}, {"k": ["p.0109.4"], "x": "Escolher as 5 maiores lacunas e encaixá-las nos próximos blocos", "m": 30, "c": "g"}]}], "ms": "Último simulado", "ph": "Revisão dirigida", "kind": "sim", "ti": "Simulado Fapec final · 4h cronometradas"}, {"d": "2027-01-10", "w": "Dom", "n": 25, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Revisão dirigida · Específicas (Técnico)", "min": 120, "tk": [{"k": ["p.0110.1"], "x": "Técnico · revisão dirigida dos tópicos de ALTA incidência: ameaças e malware, Windows/Linux, hardware e memórias, lógica/pseudocódigo, OSI/TCP-IP, scripts", "m": 60, "c": "g", "note": "Resolva as questões da UFGD25 Técnico e as de Infra e Segurança da UFMS22.", "r": ["UFGD25 Técnico: Q26–Q40, Q49", "UFMS22 Infra e Redes: Q41–Q60", "UFMS22 Segurança: Q41–Q60"], "codes": ["T7.2", "T2.2", "T1.3", "T5.2", "T3.3", "T5.6"], "f": {"t": "a", "n": 27}}, {"k": ["p.0110.2"], "x": "Técnico · permissões Linux, grupos, sub-redes IPv4/IPv6, DNS/DHCP/SSH e backup: 15 questões", "m": 40, "c": "g", "codes": ["T2.4", "T3.4", "T4.1", "T7.6"], "f": {"t": "a", "n": 10}}, {"k": ["p.0110.3"], "x": "Técnico · virtualização, AD/LDAP, RAID, VLAN, ITIL: revisão rápida", "m": 20, "c": "g", "codes": ["T2.7", "T2.6", "T2.3", "T3.5", "T8.2"], "f": {"t": "m", "n": 7}}]}, {"s": "pt", "tm": "16:00–18:00", "ti": "Português · revisão dirigida", "min": 120, "tk": [{"k": ["p.0110.4"], "x": "PT4, PT9, PT13, PT15 e PT17 (alta incidência): resumo das regras + 20 questões Fapec", "m": 60, "c": "g", "r": ["UFMS22 geral: Q1–Q15", "UFGD25 geral: Q1–Q7"], "codes": ["PT4", "PT9", "PT13", "PT15", "PT17"], "f": {"t": "a", "n": 23}}, {"k": ["p.0110.5"], "x": "PT20, PT2, PT5, PT7 e PT16 (média incidência): 15 questões Fapec e erros", "m": 60, "c": "g", "r": ["UFMS22 geral: Q1–Q15", "UFGD25 geral: Q1–Q7"], "codes": ["PT20", "PT2", "PT5", "PT7", "PT16"], "f": {"t": "m", "n": 11}}]}], "ms": null, "ph": "Revisão dirigida", "kind": "estudo", "ti": ""}, {"d": "2027-01-11", "w": "Seg", "n": 26, "blocks": [{"s": "rev", "tm": "quando sair", "ti": "Logística da prova", "min": 10, "tk": [{"k": ["p.0111.1"], "x": "Conferir no portal da Fapec o local, a sala e o horário; planejar o trajeto e o horário de saída", "m": 10, "c": "g"}]}], "ms": "Ensalamento: confira local e sala", "ph": "Revisão dirigida", "kind": "off", "ti": "Segunda · sem concurso (aulas)", "note": "Hoje a Fapec divulga o ensalamento: confira local, sala e horário da prova (portões fecham às 14h)."}, {"d": "2027-01-12", "w": "Ter", "n": 27, "blocks": [{"s": "esp", "tm": "14:00–16:00", "ti": "Bateria Fapec · Específicas (Técnico)", "min": 120, "tk": [{"k": ["p.0112.1"], "x": "Técnico · bateria Fapec de Específicas: 20 questões cronometradas em 70 minutos (4 min por questão, com folga para revisar)", "m": 70, "c": "g", "note": "Use as questões da prova que você NÃO usou nos simulados de 19/12 e 09/01.", "r": ["UFGD25 Técnico: Q26–Q40, Q49", "UFMS22 Infra e Redes: Q41–Q60", "UFMS22 Segurança: Q41–Q60"], "codes": ["T7.2", "T2.2", "T1.3", "T5.2", "T3.3", "T5.6"], "f": {"t": "a", "n": 27}}, {"k": ["p.0112.2"], "x": "Corrigir e classificar cada erro pelo código do tópico do edital", "m": 30, "c": "g"}, {"k": ["p.0112.3"], "x": "Reescrever em 5 linhas cada tópico em que errou mais de uma questão", "m": 20, "c": "g"}]}, {"s": "rl", "tm": "16:00–16:40 + 17:40–19:00", "ti": "Raciocínio Lógico · revisão dirigida", "min": 120, "tk": [{"k": ["p.0112.4"], "x": "Análise combinatória e probabilidade (RL9, RL10, RL11): 15 questões", "m": 60, "c": "g", "r": ["UFMS22 geral: Q31–Q40"], "codes": ["RL9", "RL10", "RL11"], "f": {"t": "a", "n": 4}}, {"k": ["p.0112.5"], "x": "Lógica proposicional, negação e equivalências (RL1 a RL3): 15 questões", "m": 60, "c": "g", "r": ["UFMS22 geral: Q31–Q40"], "codes": ["RL1", "RL2", "RL3"], "f": {"t": "a", "n": 3}}]}], "ms": null, "ph": "Revisão dirigida", "kind": "estudo", "ti": ""}, {"d": "2027-01-13", "w": "Qua", "n": 28, "blocks": [{"s": "leg", "tm": "14:00–16:00", "ti": "Legislação · revisão dirigida", "min": 120, "tk": [{"k": ["p.0113.1"], "x": "Lei 8.112 e Código de Ética da UFMS (LG2 e LG7): resumo de artigos-chave + 20 questões", "m": 60, "c": "g", "r": ["UFMS22 geral: Q16–Q25", "UFGD25 geral: Q8–Q13"], "codes": ["LG2", "LG7"], "f": {"t": "a", "n": 12}}, {"k": ["p.0113.2"], "x": "Regimento Geral, Estatuto, Lei 9.784 e CF arts. 37 a 41: resumo de uma página", "m": 60, "c": "g", "codes": ["LG6", "LG5", "LG3", "LG1"], "f": {"t": "m", "n": 3}}]}, {"s": "esp", "tm": "16:00–16:40", "ti": "Caderno de erros · Específicas", "min": 40, "tk": [{"k": ["p.0113.3"], "x": "Rever os erros de Específicas dos simulados e dos blocos de questões", "m": 40, "c": "g"}]}], "ms": null, "ph": "Revisão dirigida", "kind": "estudo", "ti": ""}, {"d": "2027-01-14", "w": "Qui", "n": 29, "blocks": [{"s": "esp", "tm": "07:00–09:00", "ti": "Específicas · itens sem questão nas provas anteriores (Técnico)", "min": 120, "tk": [{"k": ["p.0114.1"], "x": "Leitura dirigida dos itens do Técnico sem questão registrada: operações binárias, drivers e firmware, Wi-Fi WPA2/WPA3, SMTP/POP3/IMAP, compartilhamentos, pilhas e filas, programação estruturada, CIA, MFA, LGPD, conceitos de BD, normalização, SQL, transações, ITIL, inventário e documentação", "m": 90, "c": "g", "note": "Cada item só precisa de definição, para que serve e uma diferença-chave. Não aprofunde.", "codes": ["T1.2", "T1.6", "T3.6", "T4.2", "T4.3", "T5.3", "T5.4", "T5.7", "T6.1", "T6.3", "T6.5", "T6.7", "T7.1", "T7.4", "T7.8", "T8.1", "T8.3", "T8.4", "T8.5"], "f": {"t": "z", "n": 0}}, {"k": ["p.0114.2"], "x": "Simulado relâmpago: 10 questões do Técnico por tema, sem consulta", "m": 30, "c": "g"}]}, {"s": "pt", "tm": "09:30–11:30", "ti": "Português · caderno de erros", "min": 120, "tk": [{"k": ["p.0114.3"], "x": "Refazer todos os erros de Português dos simulados e das baterias", "m": 60, "c": "g"}, {"k": ["p.0114.4"], "x": "Bateria final de Português: 20 questões Fapec cronometradas", "m": 60, "c": "g", "r": ["UFMS22 geral: Q1–Q15", "UFGD25 geral: Q1–Q7"]}]}, {"s": "esp", "tm": "15:20–16:40", "ti": "Específicas · tópicos de média incidência (Técnico)", "min": 80, "tk": [{"k": ["p.0114.5"], "x": "Releitura do resumo dos tópicos de média incidência e 20 questões Fapec com correção", "m": 80, "c": "g", "r": ["UFGD25 Técnico: Q26–Q40, Q49", "UFMS22 Infra e Redes: Q41–Q60"], "codes": ["T1.1", "T1.4", "T1.5", "T2.6", "T2.7", "T3.1", "T3.4", "T3.7", "T4.1", "T4.4", "T5.1", "T5.5"], "f": {"t": "m", "n": 21}}]}], "ms": null, "ph": "Revisão dirigida", "kind": "estudo", "ti": ""}, {"d": "2027-01-15", "w": "Sex", "n": 30, "blocks": [{"s": "rl", "tm": "07:00–09:00", "ti": "Raciocínio Lógico · bateria final", "min": 120, "tk": [{"k": ["p.0115.1"], "x": "Bateria final de RL: 15 questões Fapec cronometradas (UFMS22 Q31–Q40) + refazer os erros", "m": 90, "c": "g", "r": ["UFMS22 geral: Q31–Q40"]}, {"k": ["p.0115.2"], "x": "Folha única com fórmulas e métodos (combinatória, probabilidade, tabelas-verdade, razão e proporção)", "m": 30, "c": "g"}]}, {"s": "leg", "tm": "09:30–11:30", "ti": "Legislação · bateria final", "min": 120, "tk": [{"k": ["p.0115.3"], "x": "Bateria final de Legislação: 20 questões Fapec e correção dos erros", "m": 80, "c": "g", "r": ["UFMS22 geral: Q16–Q25", "UFGD25 geral: Q8–Q13"]}, {"k": ["p.0115.4"], "x": "Revisão relâmpago dos prazos e hipóteses mais cobrados da Lei 8.112", "m": 40, "c": "g", "codes": ["LG2"], "f": {"t": "a", "n": 7}}]}, {"s": "rev", "tm": "15:30–16:10", "ti": "Revisão dos erros", "min": 40, "tk": [{"k": ["p.0115.5"], "x": "Rever o caderno de erros geral (30 a 40 min, no horário livre)", "m": 40, "c": "g"}]}], "ms": null, "ph": "Revisão dirigida", "kind": "estudo", "ti": ""}, {"d": "2027-01-16", "w": "Sáb", "n": 31, "blocks": [{"s": "rev", "tm": "07:00–09:00", "ti": "Revisão leve", "min": 120, "tk": [{"k": ["p.0116.1"], "x": "Reler as folhas de uma página: fórmulas de RL, regras de crase e concordância, artigos-chave da Lei 8.112, comandos Git/Linux/SQL, portas e protocolos", "m": 80, "c": "g"}, {"k": ["p.0116.2"], "x": "Reler o caderno de erros apenas por títulos (sem refazer questões)", "m": 40, "c": "g"}]}, {"s": "rev", "tm": "09:30–11:30", "ti": "Logística e descanso", "min": 40, "tk": [{"k": ["p.0116.3"], "x": "Separar documento ORIGINAL com foto (ou CNH/e-Título/CIN no app oficial) e caneta esferográfica azul ou preta de corpo transparente", "m": 15, "c": "g"}, {"k": ["p.0116.4"], "x": "Conferir local, sala, trajeto, horário de saída e a chegada 30 minutos antes do fechamento dos portões (portões às 14h)", "m": 15, "c": "g"}, {"k": ["p.0116.5"], "x": "Preparar garrafa transparente de água e lanche; deixar celular desligado e sem bateria; dormir cedo", "m": 10, "c": "g"}]}], "ms": "Véspera leve", "ph": "Véspera leve", "kind": "leve", "ti": "Véspera leve · sem simulado e sem matéria nova"}, {"d": "2027-01-17", "w": "Dom", "n": 32, "ph": "Prova", "kind": "prova", "ti": "Prova objetiva · 60 questões · 4 horas", "ms": "PROVA", "blocks": [{"s": "sim", "tm": "tarde", "ti": "Técnico em TI · cargo 319 · portões fecham às 14h", "min": 15, "tk": [{"k": ["p.0117.1"], "x": "Almoço leve, água e saída com folga; chegar com 30+ minutos de antecedência, documento original com foto e caneta esferográfica azul ou preta transparente", "m": 5, "c": "g"}, {"k": ["p.0117.2"], "x": "Conferir se o caderno corresponde ao cargo, seu nome e a inscrição no cartão-resposta; assinar o cartão (sem assinatura, eliminação)", "m": 5, "c": "g"}, {"k": ["p.0117.3"], "x": "Ritmo: 4 minutos por questão no total; deixar 20 minutos para passar ao cartão-resposta; marcar o cartão com caneta, sem rasura", "m": 5, "c": "g", "note": "Nota mínima: 50 pontos; nota zero em qualquer das 5 áreas elimina. Não saia antes de 2 horas de prova."}]}]}]};
+
 // Concurso IFG 2026 — Conhecimentos Gerais (todos os cargos), na ordem do Anexo III do Edital IFG nº 001/2026.
 // Formato da aula: [código, título, resumo, [pontos-chave], dica para a prova] — igual aos cursos da UFMS.
 // REF(código, "curso:código", título?) reaproveita uma aula já escrita para a UFMS sobre o mesmo assunto: o resumo, o
@@ -4102,405 +4146,6 @@ REF("9.4", "analista:10.4", "Riscos e boas práticas no uso de IA generativa"),
   "Cuidados: informar ao cidadão que ele fala com uma máquina, oferecer canal humano, não inserir dados pessoais ou sigilosos em ferramentas sem contrato e registrar as interações.",
   "Avaliação contínua: medir acertos, revisar respostas sensíveis e atualizar a base de conhecimento."],
  "Para respostas confiáveis em órgão público, a técnica citada é a RAG: o chatbot responde a partir dos documentos oficiais, e não só do que o modelo “lembra”."],
-]]);
-
-// Concurso IFG 2026 — Analista de Tecnologia da Informação (cargo 401): Conhecimentos Específicos do Anexo III,
-// um módulo por item do edital. REF(...) reaproveita a aula da UFMS sobre o mesmo assunto (ver ifg_gerais.js).
-IFG_ANALISTA.push(["A1", "Conceitos Básicos de Hardware", [
-REF("1.1", "ti:1.5"),
-REF("1.2", "ti:1.8", "Placa-mãe, chipset e barramentos"),
-REF("1.3", "ti:1.7"),
-REF("1.4", "ti:1.6"),
-REF("1.5", "ti:1.9", "Periféricos de computadores"),
-]]);
-
-IFG_ANALISTA.push(["A2", "Engenharia de Software", [
-REF("2.1", "analista:1.6"),
-["2.2", "Operação e manutenção de software",
- "A maior parte do custo de um software está depois da entrega: corrigir, adaptar e evoluir. O edital pede a engenharia de software como processo sistemático, incluindo a operação e a manutenção.",
- ["Manutenção corretiva: corrige defeitos encontrados em uso.",
-  "Manutenção adaptativa: ajusta o software a mudanças no ambiente (novo sistema operacional, nova lei, nova versão do banco).",
-  "Manutenção perfectiva (evolutiva): acrescenta funções ou melhora desempenho a pedido dos usuários; costuma ser a maior fatia do esforço.",
-  "Manutenção preventiva: melhora a manutenibilidade futura (refatoração, documentação) antes que surjam falhas.",
-  "Leis de Lehman: um sistema em uso precisa mudar continuamente, e sua complexidade aumenta se nada for feito para reduzi-la.",
-  "Débito técnico: atalhos de projeto que aceleram a entrega mas encarecem mudanças futuras.",
-  "Reengenharia e engenharia reversa: recuperar o projeto de um sistema legado para documentá-lo ou reconstruí-lo.",
-  "Operação: implantação, monitoramento, gestão de configuração e de mudanças, suporte ao usuário."],
- "Adaptar o sistema a uma nova legislação é manutenção ADAPTATIVA; acrescentar um relatório pedido pelo usuário é PERFECTIVA. A banca troca as duas."],
-]]);
-
-IFG_ANALISTA.push(["A3", "Padrões de Projeto e Processo de Desenvolvimento", [
-REF("3.1", "analista:4.3"),
-REF("3.2", "analista:4.4", "Arquiteturas multicamadas e cliente-servidor"),
-["3.3", "Arquitetura de microsserviços",
- "Microsserviços dividem a aplicação em serviços pequenos, independentes e implantáveis separadamente, cada um responsável por uma capacidade de negócio e com seus próprios dados. Ganha-se escalabilidade e autonomia das equipes ao custo de mais complexidade operacional.",
- ["Monólito: uma única aplicação implantada de uma vez; simples no começo, difícil de escalar partes isoladas.",
-  "Microsserviço: pequeno, com fronteira bem definida (contexto delimitado do DDD), implantação independente e banco de dados próprio.",
-  "Comunicação síncrona (REST, gRPC) ou assíncrona (mensageria e eventos); a assíncrona reduz o acoplamento.",
-  "API Gateway: ponto único de entrada que roteia, autentica e agrega chamadas aos serviços.",
-  "Service discovery: os serviços se encontram por um registro (ex.: Consul, DNS do Kubernetes).",
-  "Circuit breaker: interrompe chamadas a um serviço que está falhando para não derrubar os demais.",
-  "Saga: coordena transações distribuídas por uma sequência de transações locais com ações de compensação.",
-  "Observabilidade: logs centralizados, métricas e rastreamento distribuído."],
- "Em microsserviços, cada serviço deve ter seu próprio banco; compartilhar o mesmo banco entre serviços é apontado como antipadrão."],
-["3.4", "CMMI-DEV e MPS.BR SW",
- "CMMI-DEV e MPS.BR são modelos de maturidade de processos de desenvolvimento de software. O MPS.BR é o modelo brasileiro (Softex), compatível com o CMMI e pensado para pequenas e médias empresas, com mais níveis e degraus menores.",
- ["CMMI: representação por estágios (níveis de maturidade 1 a 5) ou contínua (níveis de capacidade por área de processo).",
-  "Níveis de maturidade do CMMI: 1 Inicial, 2 Gerenciado, 3 Definido, 4 Gerenciado quantitativamente, 5 Em otimização.",
-  "Nível 2 (Gerenciado): processos planejados e controlados no projeto; nível 3 (Definido): processos padronizados para a organização.",
-  "MPS.BR SW: sete níveis de maturidade, de G (parcialmente gerenciado, o mais baixo) a A (em otimização, o mais alto): G, F, E, D, C, B, A.",
-  "Equivalência aproximada: MPS F ≈ CMMI 2; MPS C ≈ CMMI 3; MPS A ≈ CMMI 5.",
-  "Avaliação: CMMI pelo método SCAMPI; MPS.BR pelo MA-MPS, com validade das avaliações definida pela Softex."],
- "No MPS.BR a escala é invertida em relação à intuição: G é o nível mais baixo e A o mais alto. E o CMMI tem 5 níveis; o MPS.BR tem 7."],
-REF("3.5", "analista:7.3", "DevOps: cultura, CI/CD e automação"),
-["3.6", "DevSecOps",
- "DevSecOps integra a segurança em todo o ciclo DevOps, em vez de deixá-la para o fim. A ideia central é “shift left”: encontrar falhas de segurança o mais cedo possível, de forma automatizada no pipeline.",
- ["Shift left: atividades de segurança desde o planejamento e a codificação, quando corrigir é mais barato.",
-  "SAST (teste estático): analisa o código-fonte sem executar (ex.: SonarQube, Semgrep).",
-  "DAST (teste dinâmico): ataca a aplicação em execução, de fora (ex.: OWASP ZAP).",
-  "SCA (análise de composição): verifica vulnerabilidades e licenças das bibliotecas de terceiros (dependências).",
-  "Varredura de contêineres e de infraestrutura como código; gestão de segredos fora do repositório (cofres de senhas).",
-  "Modelagem de ameaças no projeto; revisão de código com foco em segurança.",
-  "Segurança é responsabilidade compartilhada entre desenvolvimento, operação e segurança, com feedback rápido no pipeline."],
- "SAST olha o código sem executar; DAST testa a aplicação rodando. Questões costumam descrever um dos dois e pedir o nome."],
-REF("3.7", "analista:4.2", "UML 2.5: diagramas e notação"),
-REF("3.8", "analista:2.1"),
-REF("3.9", "analista:2.2"),
-REF("3.10", "analista:2.3"),
-REF("3.11", "analista:2.4"),
-REF("3.12", "analista:2.5"),
-REF("3.13", "analista:4.1"),
-]]);
-
-IFG_ANALISTA.push(["A4", "Engenharia de Requisitos", [
-REF("4.1", "analista:1.1"),
-REF("4.2", "analista:1.2", "Levantamento de requisitos: técnicas"),
-REF("4.3", "analista:1.3", "Registro, verificação, validação e gerenciamento de requisitos"),
-REF("4.4", "analista:1.4"),
-REF("4.5", "analista:1.5"),
-]]);
-
-IFG_ANALISTA.push(["A5", "Metodologias de Testes", [
-REF("5.1", "analista:3.3"),
-REF("5.2", "analista:3.5", "Refatoração, Clean Code e análise estática"),
-REF("5.3", "analista:3.1", "Tipos e estratégias de testes"),
-REF("5.4", "analista:3.2"),
-REF("5.5", "analista:3.4"),
-]]);
-
-IFG_ANALISTA.push(["A6", "Mensageria", [
-["6.1", "Mensageria e message brokers",
- "Mensageria é a comunicação assíncrona entre sistemas por meio de mensagens guardadas num intermediário, o message broker. O remetente não precisa esperar o destinatário estar disponível, o que reduz o acoplamento e absorve picos de carga.",
- ["Message broker: software que recebe, guarda e entrega mensagens (RabbitMQ, Apache Kafka, ActiveMQ, Amazon SQS).",
-  "Ponto a ponto (fila): cada mensagem é consumida por um único consumidor; vários consumidores dividem o trabalho.",
-  "Publicação/assinatura (pub/sub): a mensagem publicada num tópico chega a todos os assinantes.",
-  "Desacoplamento: no tempo (o consumidor pode estar fora do ar), no espaço (não precisa saber o endereço) e na sincronização.",
-  "Garantias de entrega: at-most-once (no máximo uma vez), at-least-once (pelo menos uma vez, pode duplicar) e exactly-once.",
-  "Idempotência: processar a mesma mensagem duas vezes deve dar o mesmo resultado — essencial com at-least-once.",
-  "Fila de mensagens mortas (dead letter queue): guarda as mensagens que falharam repetidamente para análise."],
- "Fila = um consumidor por mensagem; tópico (pub/sub) = todos os assinantes recebem. Com entrega “pelo menos uma vez”, o consumidor precisa ser idempotente."],
-["6.2", "RabbitMQ",
- "RabbitMQ é um message broker de código aberto que implementa o protocolo AMQP 0-9-1. O produtor publica numa exchange, que roteia a mensagem para filas conforme regras de ligação (bindings); os consumidores leem das filas.",
- ["Produtor publica em uma exchange, nunca direto numa fila (a exchange padrão, sem nome, roteia pelo nome da fila).",
-  "Exchange direct: entrega à fila cuja binding key é igual à routing key da mensagem.",
-  "Exchange fanout: copia a mensagem para todas as filas ligadas, ignorando a routing key (broadcast).",
-  "Exchange topic: roteamento por padrões na routing key com curingas (* uma palavra, # zero ou mais palavras), ex.: pedido.*.criado.",
-  "Exchange headers: roteia pelos cabeçalhos da mensagem.",
-  "Confirmação (ack): o consumidor confirma o processamento; sem ack, a mensagem volta para a fila.",
-  "Durabilidade: fila durável e mensagem persistente sobrevivem à reinicialização do broker.",
-  "Prefetch (QoS) limita quantas mensagens um consumidor recebe sem confirmar; protocolos extras por plugins (MQTT, STOMP)."],
- "Decore os tipos de exchange: direct (chave exata), fanout (todas as filas), topic (padrão com * e #) e headers (cabeçalhos)."],
-["6.3", "Evento negocial, webhooks e APIs reversas",
- "Evento negocial é um fato relevante para o negócio que já aconteceu (matrícula realizada, pagamento confirmado) e é publicado para que outros sistemas reajam. Webhook é a forma mais simples de avisar outro sistema: em vez de ele perguntar repetidamente, o provedor chama uma URL dele quando o evento ocorre.",
- ["Evento negocial: nome no passado (PedidoAprovado), com os dados necessários e um identificador; quem publica não sabe quem vai consumir.",
-  "Arquitetura orientada a eventos: serviços reagem a eventos publicados num broker, com baixo acoplamento.",
-  "Polling: o cliente pergunta periodicamente se há novidade — gasta recursos e atrasa a informação.",
-  "Webhook: o sistema de origem faz uma requisição HTTP (em geral POST com JSON) para a URL cadastrada pelo interessado quando o evento acontece.",
-  "API reversa: é o nome dado ao webhook porque o fluxo se inverte — o provedor chama a API do cliente.",
-  "Segurança do webhook: HTTPS, assinatura HMAC no cabeçalho para provar a origem, segredo compartilhado e verificação de carimbo de tempo.",
-  "Confiabilidade: o receptor responde rápido (2xx) e processa depois; o emissor faz novas tentativas, então o receptor deve ser idempotente."],
- "Webhook = “não me chame, eu chamo você”: é push por HTTP, o contrário do polling. Para garantir a origem, verifica-se a assinatura HMAC."],
-]]);
-
-IFG_ANALISTA.push(["A7", "Versionamento com Git", [
-REF("7.1", "analista:7.1"),
-REF("7.2", "analista:7.2"),
-]]);
-
-IFG_ANALISTA.push(["A8", "Ambiente de Contêineres", [
-REF("8.1", "analista:7.4"),
-["8.2", "Kubernetes",
- "Kubernetes (K8s) é a plataforma de orquestração de contêineres mais usada: distribui os contêineres pelos nós do cluster, mantém o número desejado de réplicas, reinicia o que falha, faz balanceamento e atualizações graduais. Tudo é descrito de forma declarativa em arquivos YAML.",
- ["Cluster: plano de controle (API server, etcd, scheduler, controller manager) e nós de trabalho (kubelet, kube-proxy, runtime de contêiner).",
-  "Pod: menor unidade implantável; um ou mais contêineres que compartilham rede e volumes.",
-  "Deployment: mantém um número de réplicas de pods (via ReplicaSet) e faz rolling update e rollback.",
-  "Service: endereço estável para um conjunto de pods; tipos ClusterIP (interno), NodePort e LoadBalancer.",
-  "Ingress: regras de entrada HTTP/HTTPS por domínio e caminho para os Services.",
-  "ConfigMap guarda configurações; Secret guarda dados sensíveis; Namespace separa ambientes e equipes.",
-  "StatefulSet para aplicações com estado (bancos); DaemonSet roda um pod em cada nó; PersistentVolume/PersistentVolumeClaim para armazenamento.",
-  "kubectl é o cliente de linha de comando (kubectl apply -f arquivo.yaml, kubectl get pods)."],
- "Pod é a menor unidade do Kubernetes, não o contêiner. E quem garante o número de réplicas e as atualizações graduais é o Deployment."],
-["8.3", "Rancher",
- "Rancher é uma plataforma de código aberto (SUSE) para gerenciar vários clusters Kubernetes em um só lugar, com interface web, controle de acesso centralizado e catálogo de aplicações. Ele não substitui o Kubernetes: administra clusters Kubernetes.",
- ["Gerência multicluster: clusters locais, em nuvem (EKS, AKS, GKE) ou de borda vistos num único painel.",
-  "Provisiona clusters com as distribuições RKE2 (foco em segurança) e K3s (leve, para borda e IoT).",
-  "Autenticação centralizada (LDAP, Active Directory, SAML) e RBAC aplicado a vários clusters.",
-  "Projetos: agrupam namespaces para dar permissões e cotas a uma equipe.",
-  "Catálogo de aplicações baseado em Helm charts; monitoramento integrado com Prometheus e Grafana.",
-  "Fleet: GitOps para implantar a partir de repositórios Git em muitos clusters."],
- "Se a questão fala em administrar vários clusters Kubernetes por uma interface única, com autenticação centralizada, a resposta é Rancher."],
-]]);
-
-IFG_ANALISTA.push(["A9", "Desenvolvimento de Aplicações Web e Mobile", [
-REF("9.1", "analista:6.5"),
-REF("9.2", "analista:6.6"),
-REF("9.3", "analista:4.5"),
-REF("9.4", "analista:6.4", "Desenvolvimento mobile multiplataforma: Flutter"),
-REF("9.5", "analista:5.4"),
-REF("9.6", "analista:6.7"),
-]]);
-
-IFG_ANALISTA.push(["A10", "Linguagens de Programação: PHP, Java e Python", [
-REF("10.1", "analista:6.3"),
-REF("10.2", "analista:6.1"),
-REF("10.3", "analista:6.2"),
-["10.4", "Python",
- "Python é uma linguagem interpretada, de tipagem dinâmica e forte, com sintaxe baseada em indentação. É muito usada em automação, ciência de dados, IA e desenvolvimento web (Django, Flask, FastAPI).",
- ["Indentação define os blocos (não há chaves); comentários com #.",
-  "Tipagem dinâmica e forte: a variável não declara tipo, mas \"1\" + 1 gera erro (TypeError).",
-  "Tipos: int, float, str, bool, None; coleções list (mutável, [ ]), tuple (imutável, ( )), dict (chave-valor, { }) e set (sem repetição).",
-  "Fatiamento: s[início:fim:passo]; o fim não entra; s[::-1] inverte; índices negativos contam do final.",
-  "Compreensão de lista: [x * 2 for x in range(5) if x % 2 == 0] → [0, 4, 8].",
-  "range(5) gera 0 a 4; // é divisão inteira; ** é potência; and/or/not são os operadores lógicos.",
-  "Funções com def, parâmetros padrão, *args e **kwargs; lambda para funções anônimas curtas.",
-  "Orientação a objetos: class, __init__ como construtor e self como referência ao objeto; herança múltipla permitida.",
-  "Exceções com try/except/else/finally; with abre e fecha recursos (arquivos) automaticamente; pip instala pacotes."],
- "Treine saídas de código: fatiamento (s[1:3] pega os índices 1 e 2), range que não inclui o fim e a diferença entre / (sempre float) e // (divisão inteira)."],
-]]);
-
-IFG_ANALISTA.push(["A11", "XML e JSON", [
-["11.1", "XML e XML Schema",
- "XML (Extensible Markup Language) é uma linguagem de marcação para representar dados estruturados de forma legível e independente de plataforma. O XML Schema (XSD) descreve a estrutura que um documento deve seguir, com tipos de dados.",
- ["Documento bem formado: um único elemento raiz, toda tag aberta é fechada, aninhamento correto, sensível a maiúsculas, atributos entre aspas.",
-  "Documento válido: além de bem formado, obedece a um DTD ou XML Schema.",
-  "Elementos (<nome>Ana</nome>) e atributos (<aluno id=\"10\">); declaração opcional <?xml version=\"1.0\" encoding=\"UTF-8\"?>.",
-  "Namespaces evitam conflito de nomes: xmlns:pref=\"URI\".",
-  "XSD é escrito em XML e define elementos, atributos, tipos simples e complexos (xs:string, xs:integer, xs:date), sequências e cardinalidade (minOccurs, maxOccurs).",
-  "DTD é mais antigo, não é XML e não tem tipos de dados ricos.",
-  "Tecnologias associadas: XPath (navegar e selecionar nós), XSLT (transformar XML), DOM (árvore em memória) e SAX (leitura por eventos)."],
- "Bem formado ≠ válido: bem formado obedece à sintaxe do XML; válido obedece também ao esquema (DTD ou XSD). Todo documento válido é bem formado, não o contrário."],
-["11.2", "JSON",
- "JSON (JavaScript Object Notation) é um formato de texto leve para troca de dados, padrão nas APIs REST. Representa objetos (pares chave-valor) e arrays, com poucos tipos de dados.",
- ["Objeto: { \"nome\": \"Ana\", \"idade\": 30 } — chaves sempre entre aspas DUPLAS.",
-  "Array: [1, 2, 3]; valores podem ser string, número, booleano (true/false), null, objeto ou array.",
-  "Não aceita comentários, aspas simples, vírgula no final nem os valores undefined e funções.",
-  "Não tem tipo de data: datas são enviadas como texto, em geral no formato ISO 8601 (\"2027-02-14\").",
-  "Tipo MIME: application/json.",
-  "JSON Schema descreve e valida a estrutura de documentos JSON, papel semelhante ao XSD.",
-  "Em relação ao XML: mais compacto e simples de ler por programas; o XML tem atributos, namespaces e validação mais madura."],
- "Pegadinha clássica: JSON com aspas simples ou com comentário é inválido. As chaves precisam estar entre aspas duplas."],
-]]);
-
-IFG_ANALISTA.push(["A12", "Inteligência Artificial e Aprendizado de Máquina", [
-REF("12.1", "analista:10.1"),
-["12.2", "Pré-processamento de dados estruturados e não estruturados",
- "Antes de treinar um modelo, os dados precisam ser limpos e transformados. Dados estruturados (tabelas) e não estruturados (textos, imagens) têm técnicas próprias, e a qualidade dessa etapa pesa mais no resultado do que a escolha do algoritmo.",
- ["Limpeza: tratar valores ausentes (remover linhas, imputar média, mediana ou moda), duplicados e erros de digitação.",
-  "Outliers: valores extremos detectados por desvio padrão, intervalo interquartil (IQR) ou gráficos boxplot.",
-  "Normalização (min-max, para 0 a 1) e padronização (z-score: média 0 e desvio 1) deixam as variáveis na mesma escala.",
-  "Codificação de categorias: one-hot encoding (uma coluna por categoria) e label encoding (um número por categoria).",
-  "Seleção e redução de atributos: remover colunas irrelevantes; PCA reduz a dimensionalidade.",
-  "Texto: tokenização, minúsculas, remoção de stopwords, stemming/lematização e representação por bag of words, TF-IDF ou embeddings.",
-  "Imagens: redimensionamento, normalização dos pixels e aumento de dados (rotação, espelhamento).",
-  "Divisão em treino, validação e teste; vazamento de dados (data leakage) ocorre quando informação do teste influencia o treino."],
- "Normalização min-max leva a [0,1]; padronização z-score leva a média 0 e desvio 1. E o ajuste dessas escalas deve usar só os dados de treino, para não vazar informação do teste."],
-["12.3", "Modelos preditivos (supervisionados) e descritivos (não supervisionados)",
- "No aprendizado supervisionado, o modelo aprende com exemplos rotulados para prever um alvo (preditivo). No não supervisionado, não há rótulo: o modelo descobre padrões e grupos nos dados (descritivo).",
- ["Classificação (supervisionado): prevê categoria — árvore de decisão, random forest, regressão logística, SVM, k-NN, Naive Bayes, redes neurais.",
-  "Regressão (supervisionado): prevê valor numérico — regressão linear, árvores de regressão.",
-  "Agrupamento (não supervisionado): k-means (k grupos definidos antes), agrupamento hierárquico, DBSCAN (por densidade).",
-  "Regras de associação (não supervisionado): Apriori, com suporte, confiança e lift (ex.: quem compra X compra Y).",
-  "Métricas de classificação: acurácia, precisão (dos que previ positivos, quantos eram), revocação/recall (dos positivos reais, quantos achei) e F1.",
-  "Matriz de confusão: verdadeiros e falsos positivos e negativos.",
-  "Overfitting: modelo decora o treino e generaliza mal; underfitting: modelo simples demais. Validação cruzada ajuda a detectar.",
-  "Métricas de regressão: MAE, MSE, RMSE e R²."],
- "Se há rótulo/alvo conhecido, é supervisionado (preditivo); se o objetivo é descobrir grupos sem rótulo, é não supervisionado (descritivo). k-means é agrupamento; k-NN é classificação — não confunda."],
-REF("12.4", "analista:10.5"),
-]]);
-
-IFG_ANALISTA.push(["A13", "Bancos de Dados", [
-REF("13.1", "analista:8.3", "Linguagem e comandos SQL"),
-REF("13.2", "analista:8.4", "Processamento de transações e álgebra relacional"),
-["13.3", "Controle de concorrência e recuperação",
- "Quando várias transações acessam os mesmos dados ao mesmo tempo, o SGBD precisa garantir o isolamento; quando há falha, precisa garantir atomicidade e durabilidade. O controle de concorrência e a recuperação são os mecanismos por trás do I e do D das propriedades ACID.",
- ["Problemas de concorrência: atualização perdida, leitura suja (dado não confirmado), leitura não repetível e leitura fantasma.",
-  "Níveis de isolamento (SQL): READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ e SERIALIZABLE, do mais permissivo ao mais rígido.",
-  "Bloqueios: compartilhado (leitura) e exclusivo (escrita); bloqueio em duas fases (2PL) — fase de crescimento e de encolhimento — garante serializabilidade.",
-  "Deadlock: duas transações esperam uma pela outra; o SGBD detecta e aborta uma delas (vítima).",
-  "MVCC (controle por múltiplas versões, usado no PostgreSQL): leitores não bloqueiam escritores, pois cada transação vê uma versão consistente.",
-  "Escalonamento serializável: execução concorrente equivalente a alguma execução em série.",
-  "Recuperação: log de transações com escrita antecipada (WAL — o log é gravado antes dos dados), checkpoints, operações de UNDO e REDO.",
-  "Após a falha: refaz (REDO) as transações confirmadas e desfaz (UNDO) as não confirmadas."],
- "Leitura suja só é permitida em READ UNCOMMITTED; SERIALIZABLE impede inclusive a leitura fantasma. E no WAL o log vai para o disco antes dos dados."],
-REF("13.4", "analista:8.5", "Arquitetura de SGBD, otimização e modelo cliente/servidor"),
-REF("13.5", "analista:9.1"),
-REF("13.6", "analista:9.2"),
-["13.7", "MySQL: fundamentos",
- "MySQL é um SGBD relacional de código aberto (Oracle), muito usado em aplicações web, com o MariaDB como derivado comunitário. Sua característica marcante é a arquitetura de mecanismos de armazenamento (storage engines) intercambiáveis.",
- ["InnoDB: mecanismo padrão; transações ACID, chaves estrangeiras, bloqueio por linha e MVCC.",
-  "MyISAM: antigo; sem transações nem chaves estrangeiras, bloqueio por tabela.",
-  "Porta padrão 3306; cliente de linha de comando mysql; mysqldump faz backup lógico.",
-  "AUTO_INCREMENT gera chaves sequenciais; LIMIT limita linhas; SHOW DATABASES, SHOW TABLES e DESCRIBE exploram a estrutura.",
-  "Usuários são identificados por nome e máquina ('usuario'@'host'); permissões com GRANT e REVOKE.",
-  "Replicação baseada no log binário (binlog), em topologia origem-réplica.",
-  "Comparação com PostgreSQL: o PostgreSQL usa porta 5432, SERIAL/IDENTITY, tipos avançados (JSONB, arrays) e é sempre transacional."],
- "Para transações e integridade referencial no MySQL, o mecanismo é o InnoDB; MyISAM não suporta transações nem chaves estrangeiras."],
-REF("13.8", "analista:8.6"),
-["13.9", "OLAP e ETL",
- "Data warehouse guarda dados históricos integrados para análise. O ETL é o processo que alimenta o DW, e o OLAP é a forma de consultar esses dados de modo multidimensional.",
- ["ETL: extrair (das fontes), transformar (limpar, padronizar, integrar, calcular) e carregar (no DW); no ELT a transformação ocorre dentro do destino.",
-  "Staging area: área intermediária onde os dados são preparados antes da carga.",
-  "OLTP × OLAP: OLTP é o transacional do dia a dia (muitas operações curtas, normalizado); OLAP é analítico (consultas grandes, histórico, desnormalizado).",
-  "Modelo dimensional: tabela fato (medidas numéricas, ex.: valor da venda) e tabelas dimensão (contexto: tempo, produto, local).",
-  "Esquema estrela: fato ligado diretamente às dimensões desnormalizadas; floco de neve: dimensões normalizadas em subtabelas.",
-  "Operações OLAP: drill-down (mais detalhe), roll-up (agregar), slice (fixar uma dimensão), dice (subcubo com várias) e pivot (girar eixos).",
-  "Variações: ROLAP (sobre banco relacional), MOLAP (cubos multidimensionais) e HOLAP (híbrido).",
-  "Data mart: recorte do DW voltado a uma área ou departamento."],
- "Drill-down desce para mais detalhe (ano → mês); roll-up sobe agregando (mês → ano). Slice fixa uma dimensão; dice seleciona várias."],
-]]);
-
-IFG_ANALISTA.push(["A14", "Sistemas Operacionais", [
-REF("14.1", "ti:2.1"),
-REF("14.2", "ti:2.2", "Gerenciamento de processos e do processador"),
-REF("14.3", "ti:2.3"),
-REF("14.4", "ti:2.4", "Gerenciamento de entrada/saída"),
-REF("14.5", "ti:2.5"),
-["14.6", "Windows Server e Active Directory",
- "Windows Server é o sistema operacional de servidor da Microsoft; seu serviço mais cobrado é o Active Directory Domain Services (AD DS), o diretório que centraliza usuários, computadores, grupos e políticas da organização.",
- ["Funções (roles) e recursos (features) são instalados pelo Gerenciador do Servidor ou PowerShell (Install-WindowsFeature): AD DS, DNS, DHCP, IIS, Serviços de Arquivo.",
-  "Controlador de domínio (DC): servidor que hospeda o AD DS e autentica usuários (Kerberos por padrão).",
-  "Estrutura lógica: domínio (limite de administração e replicação), árvore (domínios com namespace DNS contíguo), floresta (conjunto de árvores; limite de segurança) e unidades organizacionais (OUs) para organizar objetos e delegar administração.",
-  "Estrutura física: sites representam locais de rede bem conectados e controlam a replicação e a autenticação pelo local mais próximo.",
-  "Grupos: de segurança (dão permissões) e de distribuição (e-mail); escopos domínio local, global e universal.",
-  "Diretiva de Grupo (GPO): aplica configurações a usuários e computadores; ordem LSDOU — local, site, domínio, OU (a última aplicada prevalece).",
-  "Funções FSMO: cinco mestres de operações (esquema e nomeação de domínio por floresta; RID, PDC e infraestrutura por domínio).",
-  "Relações de confiança permitem que usuários de um domínio acessem recursos de outro; o AD depende do DNS."],
- "Floresta é o limite de segurança do AD; domínio é limite de replicação e administração; OU serve para organizar e aplicar GPO. GPO segue LSDOU — a da OU, aplicada por último, vence."],
-REF("14.7", "ti:2.11", "Serviços de diretório e autenticação centralizada"),
-REF("14.8", "ti:2.8", "Usuários, grupos e permissões"),
-["14.9", "Linux: usuários, sistemas de arquivos e gerenciamento de pacotes",
- "A administração de Linux cobrada para Analista envolve contas de usuário, permissões, a hierarquia de diretórios, montagem de sistemas de arquivos e os gerenciadores de pacotes das famílias Debian e Red Hat.",
- ["Usuários: useradd/adduser, usermod, userdel, passwd; dados em /etc/passwd e senhas (hash) em /etc/shadow; grupos em /etc/group.",
-  "Permissões rwx para dono, grupo e outros; chmod 750 = rwx r-x ---; chown altera dono; umask define o padrão; sudo dá privilégio controlado.",
-  "Hierarquia (FHS): /etc configurações, /var dados variáveis e logs, /home usuários, /usr programas, /tmp temporários, /dev dispositivos, /proc informações do kernel.",
-  "Sistemas de arquivos: ext4 (padrão em muitas distribuições), XFS (padrão no RHEL), Btrfs; montagem com mount e permanente em /etc/fstab; df e du mostram uso de espaço.",
-  "Debian/Ubuntu: pacotes .deb; dpkg (baixo nível) e apt (resolve dependências): apt update, apt install, apt remove, apt upgrade.",
-  "Red Hat/Rocky/Fedora: pacotes .rpm; rpm (baixo nível) e dnf/yum: dnf install, dnf update.",
-  "Serviços com systemd: systemctl start|stop|enable|status nome; logs com journalctl.",
-  "LVM permite redimensionar volumes lógicos; links simbólicos com ln -s."],
- "Associe: apt/dpkg/.deb à família Debian; dnf/yum/rpm à família Red Hat. E chmod em octal: r=4, w=2, x=1."],
-]]);
-
-IFG_ANALISTA.push(["A15", "Clusterização, Orquestração e Automação", [
-["15.1", "Balanceamento de carga, tolerância a falhas e alta disponibilidade",
- "Clusterizar é fazer vários servidores trabalharem como um só, para dividir a carga e continuar funcionando quando um deles falha. Alta disponibilidade se mede em percentual de tempo no ar e depende de eliminar pontos únicos de falha.",
- ["Balanceador de carga distribui as requisições entre servidores; pode atuar na camada 4 (TCP/UDP) ou 7 (HTTP). Exemplos: HAProxy, NGINX, F5.",
-  "Algoritmos: round robin, round robin ponderado, menos conexões (least connections) e hash de IP (mantém o cliente no mesmo servidor).",
-  "Sessão persistente (sticky session) prende o usuário a um servidor; o ideal é a aplicação sem estado (stateless) com sessão em armazenamento compartilhado.",
-  "Health check: o balanceador testa os servidores e retira os que não respondem.",
-  "Cluster ativo-ativo: todos os nós atendem; ativo-passivo: um nó fica de reserva e assume em caso de falha (failover).",
-  "Ponto único de falha (SPOF): componente cuja falha derruba tudo; redundância elimina SPOFs.",
-  "Disponibilidade: 99,9% ≈ 8,8 h paradas por ano; 99,99% ≈ 53 min; 99,999% ≈ 5 min.",
-  "Escalabilidade vertical (máquina maior) × horizontal (mais máquinas); split-brain ocorre quando nós isolados acham que cada um é o ativo."],
- "Ativo-passivo usa failover para o nó reserva; ativo-ativo divide a carga. E cada “9” a mais de disponibilidade reduz o tempo parado em dez vezes."],
-["15.2", "Ansible",
- "Ansible é uma ferramenta de código aberto (Red Hat) para automação e gerência de configuração de servidores. É agentless — conecta por SSH (ou WinRM no Windows) — e descreve o estado desejado em playbooks YAML.",
- ["Sem agente: basta SSH e Python nas máquinas gerenciadas; o nó de controle executa as tarefas.",
-  "Inventário: lista de hosts e grupos (arquivo INI ou YAML, ou dinâmico a partir da nuvem).",
-  "Playbook: arquivo YAML com uma ou mais plays; cada play aplica tarefas (tasks) a um grupo de hosts.",
-  "Módulos executam as tarefas: apt/yum/dnf (pacotes), copy, template (Jinja2), service, user, file, command/shell.",
-  "Idempotência: rodar o playbook várias vezes leva ao mesmo estado, sem repetir mudanças desnecessárias.",
-  "Handlers: tarefas executadas só quando notificadas por uma mudança (ex.: reiniciar o serviço após alterar a configuração).",
-  "Roles organizam tarefas, variáveis, templates e handlers reutilizáveis; Ansible Galaxy compartilha roles; Ansible Vault criptografa segredos.",
-  "Comandos: ansible (ad hoc, ex.: ansible all -m ping) e ansible-playbook site.yml."],
- "Ansible não precisa de agente (usa SSH) e é idempotente — diferente de Puppet e Chef, que tradicionalmente usam agentes instalados nos servidores."],
-]]);
-
-IFG_ANALISTA.push(["A16", "Servidores de Aplicação", [
-["16.1", "Apache HTTP Server",
- "O Apache HTTP Server é um servidor web de código aberto, modular e configurado por arquivos de texto. Atende páginas estáticas, executa aplicações por módulos (ex.: PHP) e funciona como proxy reverso.",
- ["Configuração principal: httpd.conf (Red Hat) ou apache2.conf (Debian); diretórios sites-available/sites-enabled e mods-enabled no Debian.",
-  "Módulos ativados conforme a necessidade: mod_ssl (HTTPS), mod_rewrite (reescrita de URLs), mod_proxy (proxy reverso), mod_headers.",
-  "Virtual hosts: vários sites no mesmo servidor, por nome (ServerName) ou por IP/porta (<VirtualHost *:80>).",
-  "MPMs (módulos de multiprocessamento): prefork (um processo por conexão), worker (threads) e event (padrão atual, melhor para conexões keep-alive).",
-  ".htaccess permite configuração por diretório sem reiniciar o servidor, ao custo de desempenho (AllowOverride controla o uso).",
-  "DocumentRoot define a pasta pública; Directory controla permissões; Require all granted/denied libera ou nega acesso.",
-  "Comandos: apachectl configtest (testa a configuração), a2ensite/a2enmod (Debian), systemctl reload apache2/httpd.",
-  "Logs: access_log e error_log."],
- "Depois de editar a configuração, teste com apachectl configtest antes de recarregar. E lembre: .htaccess só vale se AllowOverride permitir."],
-["16.2", "NGINX",
- "NGINX é um servidor web de alto desempenho com arquitetura orientada a eventos (assíncrona), muito usado como proxy reverso, balanceador de carga e servidor de conteúdo estático na frente de aplicações.",
- ["Arquitetura: um processo master e poucos workers, cada um atendendo milhares de conexões de forma não bloqueante.",
-  "Configuração em /etc/nginx/nginx.conf com blocos (contextos): http, server (equivale ao virtual host) e location (regras por caminho).",
-  "Proxy reverso: location / { proxy_pass http://127.0.0.1:8080; }; repassa cabeçalhos com proxy_set_header.",
-  "Balanceamento: bloco upstream com vários servidores; métodos round robin (padrão), least_conn e ip_hash.",
-  "Não executa PHP diretamente: usa PHP-FPM via fastcgi_pass.",
-  "HTTPS com listen 443 ssl, ssl_certificate e ssl_certificate_key; também faz cache e compressão gzip.",
-  "Não tem .htaccess: toda configuração fica centralizada, o que favorece o desempenho.",
-  "Comandos: nginx -t (testa a configuração) e nginx -s reload (recarrega sem derrubar conexões)."],
- "Diferenças cobradas: NGINX é orientado a eventos e não usa .htaccess; Apache é baseado em processos/threads (MPMs) e aceita .htaccess. No NGINX, o teste de configuração é nginx -t."],
-]]);
-
-IFG_ANALISTA.push(["A17", "Computação em Nuvem", [
-REF("17.1", "ti:2.14", "Fundamentos e modelos de serviço (IaaS, PaaS e SaaS)"),
-["17.2", "Modelos de implantação de nuvem",
- "Além dos modelos de serviço (IaaS, PaaS e SaaS), o NIST define modelos de implantação, que dizem quem usa e onde fica a infraestrutura da nuvem.",
- ["Nuvem pública: infraestrutura do provedor compartilhada por vários clientes (AWS, Azure, Google Cloud); paga-se pelo uso.",
-  "Nuvem privada: infraestrutura de uso exclusivo de uma organização, no próprio data center ou num provedor.",
-  "Nuvem comunitária: compartilhada por organizações com interesses comuns (ex.: órgãos de governo ou instituições de ensino).",
-  "Nuvem híbrida: combina duas ou mais nuvens distintas ligadas por tecnologia que permite portar dados e aplicações (ex.: picos de demanda vão para a pública — cloud bursting).",
-  "Multinuvem: uso de mais de um provedor público, para evitar dependência (lock-in).",
-  "Características essenciais (NIST): autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida e serviço medido.",
-  "Responsabilidade compartilhada: o provedor cuida da segurança DA nuvem; o cliente, da segurança NA nuvem (dados, acessos, configurações)."],
- "Decore as cinco características essenciais do NIST e os quatro modelos de implantação (pública, privada, comunitária e híbrida)."],
-]]);
-
-IFG_ANALISTA.push(["A18", "Armazenamento e Virtualização", [
-["18.1", "Storage: DAS, NAS, SAN e SDS",
- "As arquiteturas de armazenamento diferem em como o disco chega ao servidor: ligado direto, como compartilhamento de arquivos pela rede ou como blocos por uma rede dedicada. O edital pede também o armazenamento definido por software.",
- ["DAS (Direct Attached Storage): disco ligado diretamente ao servidor (interno ou gaveta externa por SAS/USB); simples, mas não compartilhado.",
-  "NAS (Network Attached Storage): equipamento que compartilha ARQUIVOS pela rede local com protocolos NFS (Linux) e SMB/CIFS (Windows).",
-  "SAN (Storage Area Network): rede dedicada que entrega BLOCOS aos servidores, que os veem como discos locais; protocolos Fibre Channel, iSCSI e FCoE.",
-  "LUN: unidade lógica (volume) apresentada pela SAN a um servidor.",
-  "SDS (Software Defined Storage): o software abstrai e gerencia o armazenamento sobre hardware comum, com recursos como replicação e deduplicação (ex.: Ceph, vSAN).",
-  "Armazenamento de objetos: dados como objetos com metadados, acessados por API HTTP (ex.: Amazon S3, MinIO).",
-  "RAID: 0 (distribuição, sem redundância), 1 (espelhamento), 5 (paridade distribuída, tolera 1 disco), 6 (dupla paridade, tolera 2) e 10 (espelhamento + distribuição)."],
- "NAS = arquivos (NFS/SMB); SAN = blocos (Fibre Channel/iSCSI). Essa diferença é a questão mais frequente de storage."],
-REF("18.2", "ti:7.9", "Políticas e tipos de backup (completo, incremental e diferencial)"),
-REF("18.3", "ti:2.13", "Fundamentos de virtualização"),
-["18.4", "VMware vSphere: administração e alta disponibilidade",
- "VMware vSphere é a plataforma de virtualização de servidores da VMware (Broadcom). É formada pelo hipervisor ESXi, instalado nos hosts físicos, e pelo vCenter Server, que administra os hosts de forma centralizada e habilita os recursos de cluster.",
- ["ESXi: hipervisor tipo 1 (bare metal), instalado direto no hardware.",
-  "vCenter Server: gerência centralizada de hosts e máquinas virtuais; necessário para vMotion, HA e DRS.",
-  "vMotion: migra uma VM ligada de um host para outro sem parada; Storage vMotion move os discos da VM entre datastores.",
-  "vSphere HA: se um host falha, as VMs são reiniciadas em outros hosts do cluster (há uma breve parada).",
-  "Fault Tolerance (FT): mantém uma cópia secundária da VM sincronizada, sem parada nem perda de dados na falha do host.",
-  "DRS: distribui as VMs entre os hosts conforme a carga, usando vMotion.",
-  "Datastores (VMFS, NFS, vSAN) guardam os arquivos das VMs (.vmx configuração, .vmdk disco).",
-  "Snapshot: estado da VM num momento, para voltar atrás; não é backup e não deve ser mantido por muito tempo.",
-  "Templates e clones agilizam a criação de VMs; VMware Tools melhora drivers e integração do sistema convidado."],
- "HA reinicia as VMs em outro host (há interrupção); FT mantém uma cópia viva (sem interrupção). vMotion move VM ligada; DRS decide para onde mover."],
-["18.5", "Remote Desktop Services (RDS)",
- "Remote Desktop Services é o conjunto de funções do Windows Server que permite a vários usuários acessar remotamente sessões de área de trabalho ou aplicativos publicados no servidor, pelo protocolo RDP.",
- ["RDP (Remote Desktop Protocol): porta padrão TCP/UDP 3389; cliente mstsc no Windows.",
-  "Session Host (RD Session Host): executa as sessões e os aplicativos dos usuários.",
-  "Connection Broker: distribui os usuários entre os servidores e reconecta sessões existentes.",
-  "Web Access: portal para acessar aplicativos e áreas de trabalho pelo navegador.",
-  "Gateway (RD Gateway): permite acesso pela Internet encapsulando o RDP em HTTPS (porta 443), sem expor a porta 3389.",
-  "Licensing: controla as licenças de acesso de cliente (RDS CALs), por usuário ou por dispositivo.",
-  "RemoteApp publica só o aplicativo, que aparece na máquina do usuário como se fosse local.",
-  "Segurança: autenticação no nível da rede (NLA), MFA e nunca expor o RDP diretamente na Internet."],
- "Para acesso externo seguro, a resposta é o RD Gateway (RDP sobre HTTPS na porta 443) — expor a porta 3389 na Internet é a má prática."],
 ]]);
 
 // Material de estudo completo, escrito para a plataforma. Conhecimentos Gerais — Língua Inglesa (ING.1 a ING.11).
@@ -13916,226 +13561,6 @@ QUESTOES["gerais:RL.23"] = [
 ];
 
 // Questões originais (5 alternativas, A–E), escritas para a plataforma, no estilo da banca Instituto AOCP.
-// Concurso IFG 2026 · Analista de TI (cargo 401) — tópicos que só aparecem no edital do IFG.
-// Formato: [enunciado, [A, B, C, D, E], índice da correta (0 = A), comentário da resolução]
-
-QUESTOES["ifg_analista:2.2"] = [
-["Alterar um sistema para atender a uma nova legislação é manutenção:", ["corretiva.", "adaptativa.", "perfectiva.", "preventiva.", "emergencial."], 1, "Adapta o software a mudanças no ambiente."],
-["Corrigir um defeito encontrado pelo usuário em produção é manutenção:", ["corretiva.", "adaptativa.", "perfectiva.", "preventiva.", "evolutiva."], 0, "Corretiva trata defeitos."],
-["Incluir um novo relatório pedido pelos usuários é manutenção:", ["corretiva.", "adaptativa.", "perfectiva.", "preventiva.", "reversa."], 2, "Perfectiva (evolutiva) acrescenta ou melhora funções."],
-["Refatorar o código para facilitar mudanças futuras, sem alterar o comportamento, é manutenção:", ["corretiva.", "adaptativa.", "perfectiva.", "preventiva.", "emergencial."], 3, "Preventiva melhora a manutenibilidade."],
-["Segundo as Leis de Lehman, um sistema em uso no mundo real:", ["deixa de precisar de mudanças após a entrega.", "precisa mudar continuamente, e sua complexidade tende a aumentar se nada for feito.", "fica mais simples com o tempo.", "não sofre manutenção.", "só muda quando há defeito."], 1, "Leis da mudança contínua e da complexidade crescente."],
-];
-
-QUESTOES["ifg_analista:3.3"] = [
-["Na arquitetura de microsserviços, é recomendado que cada serviço:", ["compartilhe o mesmo banco de dados com todos os demais.", "tenha implantação independente e seus próprios dados.", "seja implantado junto com todos os outros.", "use a mesma linguagem obrigatoriamente.", "não tenha API."], 1, "Banco compartilhado é considerado antipadrão."],
-["O componente que serve de ponto único de entrada, roteando e autenticando chamadas aos microsserviços, é o:", ["service mesh.", "API Gateway.", "message broker.", "load balancer de banco.", "ORM."], 1, "Também pode agregar respostas."],
-["O padrão que interrompe chamadas a um serviço que está falhando, evitando falhas em cascata, é o:", ["Saga.", "Circuit Breaker.", "Singleton.", "Observer.", "CQRS."], 1, "Abre o circuito após falhas seguidas."],
-["Para manter consistência em transações que envolvem vários microsserviços, usa-se o padrão:", ["Saga, com transações locais e ações de compensação.", "Two-tier.", "Singleton.", "MVC.", "Factory."], 0, "Evita transações distribuídas com bloqueio."],
-["Em comparação com o monólito, os microsserviços:", ["são mais simples de operar.", "permitem escalar partes isoladas, mas aumentam a complexidade operacional.", "dispensam monitoramento.", "exigem um único banco.", "eliminam a rede."], 1, "Exigem observabilidade, automação e gestão de falhas de rede."],
-];
-
-QUESTOES["ifg_analista:3.4"] = [
-["No CMMI, o nível de maturidade em que os processos são padronizados para toda a organização é o:", ["1 – Inicial.", "2 – Gerenciado.", "3 – Definido.", "4 – Gerenciado quantitativamente.", "5 – Em otimização."], 2, "No nível 2 os processos são gerenciados no projeto."],
-["O MPS.BR SW possui quantos níveis de maturidade?", ["3", "5", "6", "7", "10"], 3, "De G a A."],
-["No MPS.BR, o nível mais baixo e o mais alto são, respectivamente:", ["A e G.", "G e A.", "1 e 5.", "E e A.", "G e C."], 1, "G (parcialmente gerenciado) até A (em otimização)."],
-["O modelo MPS.BR foi criado pela Softex com o objetivo principal de:", ["substituir a ISO 27001.", "oferecer modelo de maturidade de processos acessível a pequenas e médias empresas brasileiras.", "certificar pessoas físicas.", "definir a arquitetura de microsserviços.", "regular licitações."], 1, "É compatível com o CMMI."],
-["O método oficial de avaliação do CMMI é o:", ["MA-MPS.", "SCAMPI.", "PDCA.", "COBIT.", "ITIL."], 1, "O MPS.BR usa o MA-MPS."],
-];
-
-QUESTOES["ifg_analista:3.6"] = [
-["O conceito de “shift left” em DevSecOps significa:", ["deixar a segurança para o fim do projeto.", "trazer as atividades de segurança para as etapas iniciais do ciclo de desenvolvimento.", "mover servidores para a nuvem.", "usar apenas testes manuais.", "terceirizar a segurança."], 1, "Corrigir cedo é mais barato."],
-["A ferramenta que analisa o código-fonte em busca de vulnerabilidades, sem executar a aplicação, realiza:", ["DAST.", "SAST.", "teste de carga.", "teste de aceitação.", "pentest manual externo."], 1, "SAST: Static Application Security Testing."],
-["O teste que ataca a aplicação em execução, de fora, como faz o OWASP ZAP, é o:", ["SAST.", "DAST.", "SCA.", "TDD.", "teste unitário."], 1, "DAST: Dynamic Application Security Testing."],
-["A análise que verifica vulnerabilidades e licenças das bibliotecas de terceiros usadas pelo projeto é a:", ["SCA (Software Composition Analysis).", "DAST.", "UML.", "ETL.", "OLAP."], 0, "Dependências são uma grande fonte de vulnerabilidades."],
-["Sobre segredos (senhas, chaves de API) em DevSecOps, a boa prática é:", ["guardá-los no repositório Git.", "mantê-los em cofre de segredos, fora do código.", "enviá-los por e-mail.", "colocá-los em comentários.", "deixá-los em variáveis públicas."], 1, "Ex.: HashiCorp Vault, secrets do CI."],
-];
-
-QUESTOES["ifg_analista:6.1"] = [
-["No modelo de mensageria ponto a ponto (fila):", ["cada mensagem é entregue a todos os assinantes.", "cada mensagem é consumida por um único consumidor.", "não há armazenamento de mensagens.", "o remetente espera a resposta de forma síncrona.", "só existe um produtor."], 1, "No pub/sub todos os assinantes recebem."],
-["Uma vantagem da comunicação assíncrona com message broker é:", ["maior acoplamento entre sistemas.", "o consumidor não precisa estar disponível no momento do envio.", "eliminar a rede.", "garantir resposta imediata.", "dispensar tratamento de erros."], 1, "Desacoplamento no tempo e absorção de picos."],
-["Com garantia de entrega “pelo menos uma vez” (at-least-once), o consumidor deve ser:", ["síncrono.", "idempotente.", "único.", "sem estado obrigatório.", "escrito em Java."], 1, "A mesma mensagem pode chegar duas vezes."],
-["A fila que guarda mensagens que falharam repetidamente no processamento é a:", ["fila de prioridade.", "dead letter queue.", "fila FIFO.", "fila circular.", "pilha."], 1, "Permite análise posterior."],
-["São exemplos de message brokers:", ["RabbitMQ, Apache Kafka e ActiveMQ.", "MySQL, PostgreSQL e Oracle.", "Apache, NGINX e IIS.", "Git, SVN e Mercurial.", "Docker, Podman e LXC."], 0, "Amazon SQS também."],
-];
-
-QUESTOES["ifg_analista:6.2"] = [
-["O protocolo implementado nativamente pelo RabbitMQ é o:", ["HTTP/3.", "AMQP 0-9-1.", "SNMP.", "LDAP.", "SMTP."], 1, "Outros protocolos (MQTT, STOMP) entram por plugins."],
-["No RabbitMQ, a exchange que entrega uma cópia da mensagem a todas as filas ligadas, ignorando a routing key, é a:", ["direct.", "fanout.", "topic.", "headers.", "default."], 1, "Broadcast."],
-["A exchange que roteia por padrões na routing key, usando os curingas * e #, é a:", ["direct.", "fanout.", "topic.", "headers.", "dead letter."], 2, "* casa uma palavra; # casa zero ou mais."],
-["No RabbitMQ, se o consumidor não enviar a confirmação (ack) de uma mensagem e a conexão cair:", ["a mensagem é perdida.", "a mensagem volta para a fila para ser reentregue.", "a fila é apagada.", "o produtor recebe erro.", "a exchange é removida."], 1, "Por isso o processamento deve ser idempotente."],
-["Para que mensagens sobrevivam à reinicialização do broker, devem ser usadas:", ["filas exclusivas e mensagens transitórias.", "filas duráveis e mensagens persistentes.", "exchanges fanout.", "routing keys longas.", "prefetch zero."], 1, "Ambos são necessários."],
-];
-
-QUESTOES["ifg_analista:6.3"] = [
-["Webhook é um mecanismo em que:", ["o cliente consulta o servidor repetidamente para saber se houve mudança.", "o sistema de origem faz uma requisição HTTP para uma URL cadastrada quando o evento ocorre.", "dois bancos replicam dados.", "o navegador guarda cookies.", "a aplicação lê um arquivo local."], 1, "É push por HTTP, o contrário do polling."],
-["Webhooks também são chamados de APIs reversas porque:", ["usam o protocolo reverso do TCP.", "o provedor é quem chama a API do cliente, invertendo o fluxo usual.", "só funcionam de trás para frente.", "dispensam HTTP.", "usam SQL."], 1, "O cliente expõe o endpoint."],
-["Para que o receptor de um webhook confirme que a requisição veio do emissor legítimo, usa-se comumente:", ["assinatura HMAC com segredo compartilhado.", "envio da senha do usuário na URL.", "HTTP sem criptografia.", "IP dinâmico.", "cookies de terceiros."], 0, "Junto com HTTPS e verificação de carimbo de tempo."],
-["Um evento negocial, em arquitetura orientada a eventos, é:", ["um comando para fazer algo no futuro.", "um fato relevante para o negócio que já aconteceu, como “MatriculaRealizada”.", "um erro de sistema.", "um log de depuração.", "uma tabela do banco."], 1, "Nomeado no passado; quem publica não conhece os consumidores."],
-["A desvantagem do polling em relação ao webhook é:", ["menor acoplamento.", "consumo de recursos com consultas repetidas e atraso na informação.", "dispensar o servidor.", "exigir assinatura HMAC.", "não usar HTTP."], 1, "O webhook avisa assim que o evento ocorre."],
-];
-
-QUESTOES["ifg_analista:8.2"] = [
-["No Kubernetes, a menor unidade implantável é o:", ["contêiner.", "pod.", "node.", "service.", "namespace."], 1, "Um pod pode ter um ou mais contêineres que compartilham rede e volumes."],
-["O objeto do Kubernetes que mantém um número desejado de réplicas e permite rolling update e rollback é o:", ["Service.", "Deployment.", "ConfigMap.", "Secret.", "Ingress."], 1, "Usa ReplicaSets internamente."],
-["O componente do plano de controle que armazena o estado do cluster é o:", ["kubelet.", "etcd.", "kube-proxy.", "Ingress.", "Helm."], 1, "Banco chave-valor distribuído."],
-["Para expor um conjunto de pods com endereço estável dentro do cluster, usa-se um:", ["Service do tipo ClusterIP.", "PersistentVolume.", "DaemonSet.", "Secret.", "Job."], 0, "NodePort e LoadBalancer expõem para fora."],
-["O objeto que garante um pod rodando em cada nó do cluster, como um agente de logs, é o:", ["StatefulSet.", "DaemonSet.", "Deployment.", "CronJob.", "ReplicaSet."], 1, "StatefulSet é para aplicações com estado."],
-];
-
-QUESTOES["ifg_analista:8.3"] = [
-["O Rancher é uma plataforma voltada a:", ["substituir o Kubernetes.", "gerenciar vários clusters Kubernetes em uma interface única.", "criar bancos de dados.", "editar imagens de contêiner.", "versionar código."], 1, "Gerência multicluster com autenticação centralizada."],
-["São distribuições Kubernetes associadas ao Rancher:", ["RKE2 e K3s.", "Debian e Ubuntu.", "MySQL e MariaDB.", "Apache e NGINX.", "Ansible e Puppet."], 0, "K3s é leve, voltado à borda e IoT."],
-["No Rancher, o recurso que agrupa namespaces para atribuir permissões e cotas a uma equipe é o:", ["Pod.", "Projeto.", "Chart.", "Volume.", "Ingress."], 1, "Projetos facilitam a administração por equipe."],
-["O recurso do Rancher para implantar aplicações em muitos clusters a partir de repositórios Git (GitOps) é o:", ["Fleet.", "Swarm.", "Compose.", "Vagrant.", "Terraform Cloud."], 0, "Fleet faz entrega contínua em escala."],
-["O catálogo de aplicações do Rancher é baseado em:", ["pacotes .deb.", "Helm charts.", "scripts BAT.", "arquivos WAR.", "imagens ISO."], 1, "Helm é o gerenciador de pacotes do Kubernetes."],
-];
-
-QUESTOES["ifg_analista:10.4"] = [
-["Em Python, considerando s = \"Goiania\", o resultado de s[1:4] é:", ["\"Goi\"", "\"oia\"", "\"oian\"", "\"Goia\"", "\"ian\""], 1, "Índices 1, 2 e 3; o fim não entra."],
-["O resultado de [x * 2 for x in range(4)] é:", ["[2, 4, 6, 8]", "[0, 2, 4, 6]", "[0, 1, 2, 3]", "[0, 2, 4, 6, 8]", "8"], 1, "range(4) gera 0, 1, 2, 3."],
-["Em Python 3, as expressões 7 / 2 e 7 // 2 resultam, respectivamente, em:", ["3 e 3.5", "3.5 e 3", "3.5 e 3.5", "3 e 3", "4 e 3"], 1, "/ sempre retorna float; // é divisão inteira."],
-["A estrutura de dados imutável do Python é:", ["list", "dict", "set", "tuple", "bytearray"], 3, "list, dict e set são mutáveis."],
-["A expressão \"1\" + 1 em Python:", ["resulta em \"11\".", "resulta em 2.", "gera TypeError, pois a tipagem é forte.", "resulta em None.", "converte automaticamente para float."], 2, "Python tem tipagem dinâmica e forte."],
-];
-
-QUESTOES["ifg_analista:11.1"] = [
-["Um documento XML bem formado deve ter:", ["vários elementos raiz.", "um único elemento raiz e todas as tags corretamente fechadas e aninhadas.", "obrigatoriamente um XSD associado.", "tags sem distinção entre maiúsculas e minúsculas.", "atributos sem aspas."], 1, "XML é sensível a maiúsculas."],
-["Um documento XML válido é aquele que:", ["só é bem formado.", "é bem formado e obedece a um DTD ou XML Schema.", "não tem atributos.", "tem extensão .xsd.", "usa JSON."], 1, "Todo documento válido é bem formado."],
-["O XML Schema (XSD), em relação ao DTD:", ["não é escrito em XML.", "é escrito em XML e oferece tipos de dados ricos.", "não permite definir cardinalidade.", "é mais antigo.", "só valida JSON."], 1, "Ex.: xs:integer, xs:date, minOccurs, maxOccurs."],
-["A linguagem usada para selecionar nós de um documento XML é a:", ["XSLT.", "XPath.", "SQL.", "CSS.", "DTD."], 1, "XSLT transforma documentos XML."],
-["Os namespaces em XML servem para:", ["compactar o documento.", "evitar conflito entre nomes de elementos de vocabulários diferentes.", "criptografar dados.", "definir a codificação.", "substituir o elemento raiz."], 1, "Declarados com xmlns."],
-];
-
-QUESTOES["ifg_analista:11.2"] = [
-["Assinale o JSON válido:", ["{nome: \"Ana\"}", "{'nome': 'Ana'}", "{\"nome\": \"Ana\", \"ativo\": true}", "{\"nome\": \"Ana\",}", "{\"nome\": \"Ana\" // comentário}"], 2, "Chaves com aspas duplas, sem vírgula final e sem comentários."],
-["Os tipos de valor permitidos em JSON são:", ["string, número, booleano, null, objeto e array.", "string, data, função e undefined.", "apenas strings.", "int, float, char e date.", "objeto e função."], 0, "Não há tipo data nem undefined."],
-["O tipo MIME padrão de JSON é:", ["text/json", "application/json", "application/xml", "text/plain", "application/js"], 1, "Usado em Content-Type nas APIs REST."],
-["Como JSON não tem tipo data, as datas são normalmente representadas como:", ["número de Avogadro.", "texto no formato ISO 8601, como \"2027-02-14\".", "objeto Date nativo.", "array de bytes.", "comentários."], 1, "Padrão adotado pela maioria das APIs."],
-["O equivalente ao XML Schema para descrever e validar documentos JSON é o:", ["JSON Schema.", "XPath.", "DTD.", "YAML.", "OpenSSL."], 0, "Define tipos, campos obrigatórios e formatos."],
-];
-
-QUESTOES["ifg_analista:12.2"] = [
-["A normalização min-max transforma os valores de uma variável para o intervalo:", ["[-1, 1] obrigatoriamente.", "[0, 1].", "média 0 e desvio padrão 1.", "[0, 100].", "inteiros positivos."], 1, "Padronização z-score leva a média 0 e desvio 1."],
-["A técnica que transforma uma variável categórica em várias colunas binárias, uma por categoria, é o:", ["label encoding.", "one-hot encoding.", "PCA.", "stemming.", "z-score."], 1, "Evita impor ordem falsa entre categorias."],
-["No pré-processamento de textos, remover palavras muito frequentes e pouco informativas, como “de” e “a”, é a remoção de:", ["outliers.", "stopwords.", "tokens numéricos obrigatórios.", "rótulos.", "duplicatas."], 1, "Etapa comum antes de TF-IDF ou bag of words."],
-["O vazamento de dados (data leakage) ocorre quando:", ["o modelo usa poucas variáveis.", "informações do conjunto de teste influenciam o treinamento.", "o banco de dados é invadido.", "o modelo é muito simples.", "os dados estão normalizados."], 1, "Gera desempenho ilusório."],
-["A técnica de redução de dimensionalidade que cria componentes não correlacionados a partir das variáveis originais é a:", ["PCA.", "k-means.", "Apriori.", "regressão logística.", "one-hot encoding."], 0, "Análise de componentes principais."],
-];
-
-QUESTOES["ifg_analista:12.3"] = [
-["Prever se um estudante vai evadir (sim/não) com base em dados históricos rotulados é um problema de:", ["agrupamento.", "classificação supervisionada.", "regras de associação.", "redução de dimensionalidade.", "aprendizado por reforço puro."], 1, "Há rótulo conhecido e categoria a prever."],
-["O algoritmo k-means é usado para:", ["classificação supervisionada.", "agrupamento não supervisionado.", "regressão linear.", "busca binária.", "criptografia."], 1, "Não confunda com k-NN, que classifica."],
-["A métrica que mede, entre os casos realmente positivos, quantos o modelo identificou é:", ["precisão.", "revocação (recall).", "acurácia.", "R².", "MAE."], 1, "Precisão mede, entre os previstos positivos, quantos eram positivos."],
-["O overfitting ocorre quando o modelo:", ["é simples demais.", "se ajusta demais aos dados de treino e generaliza mal.", "não foi treinado.", "usa validação cruzada.", "tem poucos parâmetros."], 1, "Validação cruzada ajuda a detectar."],
-["O algoritmo Apriori, com medidas de suporte e confiança, é usado em:", ["regras de associação.", "regressão.", "classificação de imagens.", "ordenação de vetores.", "compressão."], 0, "Ex.: quem compra X também compra Y."],
-];
-
-QUESTOES["ifg_analista:13.3"] = [
-["O nível de isolamento que permite a leitura suja (dados não confirmados) é o:", ["READ UNCOMMITTED.", "READ COMMITTED.", "REPEATABLE READ.", "SERIALIZABLE.", "SNAPSHOT."], 0, "É o mais permissivo."],
-["O nível de isolamento que impede inclusive a leitura fantasma é o:", ["READ UNCOMMITTED.", "READ COMMITTED.", "REPEATABLE READ.", "SERIALIZABLE.", "DIRTY READ."], 3, "O mais rígido."],
-["O protocolo de bloqueio em duas fases (2PL) garante:", ["ausência total de deadlocks.", "serializabilidade dos escalonamentos.", "leitura suja.", "replicação de dados.", "compressão do log."], 1, "Pode haver deadlock; o SGBD detecta e aborta uma transação."],
-["No WAL (Write-Ahead Logging):", ["os dados são gravados antes do log.", "o registro de log é gravado em disco antes das alterações nos dados.", "não há log.", "o log é apagado a cada transação.", "só há REDO."], 1, "Permite UNDO e REDO na recuperação."],
-["Após uma falha, na recuperação baseada em log, o SGBD:", ["desfaz as transações confirmadas.", "refaz (REDO) as confirmadas e desfaz (UNDO) as não confirmadas.", "apaga o banco.", "ignora o log.", "confirma todas as transações pendentes."], 1, "Garante atomicidade e durabilidade."],
-];
-
-QUESTOES["ifg_analista:13.7"] = [
-["O mecanismo de armazenamento padrão do MySQL, com suporte a transações e chaves estrangeiras, é o:", ["MyISAM.", "InnoDB.", "MEMORY.", "CSV.", "ARCHIVE."], 1, "MyISAM não suporta transações nem FKs."],
-["A porta padrão do MySQL é:", ["1433", "3306", "5432", "1521", "27017"], 1, "5432 é do PostgreSQL; 1433, do SQL Server."],
-["O utilitário de linha de comando para backup lógico no MySQL é o:", ["pg_dump", "mysqldump", "rman", "expdp", "bcp"], 1, "Gera arquivo com comandos SQL."],
-["No MySQL, a propriedade que gera valores sequenciais automaticamente para uma coluna é:", ["SERIAL obrigatório.", "AUTO_INCREMENT.", "SEQUENCE NEXT.", "IDENTITY(1,1).", "ROWNUM."], 1, "No PostgreSQL usa-se SERIAL ou IDENTITY."],
-["A replicação nativa do MySQL baseia-se no:", ["log binário (binlog).", "redo log do Oracle.", "arquivo .htaccess.", "journal do ext4.", "registro do Windows."], 0, "Topologia origem-réplica."],
-];
-
-QUESTOES["ifg_analista:13.9"] = [
-["A sigla ETL refere-se a:", ["Extrair, Transformar e Carregar.", "Executar, Testar e Liberar.", "Entrada, Tratamento e Leitura.", "Esquema, Tabela e Linha.", "Evento, Tópico e Log."], 0, "Processo que alimenta o data warehouse."],
-["No modelo dimensional, a tabela que guarda as medidas numéricas do negócio é a tabela:", ["dimensão.", "fato.", "staging.", "de log.", "de auditoria."], 1, "As dimensões dão o contexto (tempo, produto, local)."],
-["A operação OLAP que passa de um nível agregado para um mais detalhado (ano → mês) é o:", ["roll-up.", "drill-down.", "slice.", "pivot.", "dice."], 1, "Roll-up faz o inverso."],
-["No esquema estrela:", ["as dimensões são normalizadas em várias subtabelas.", "a tabela fato liga-se diretamente a dimensões desnormalizadas.", "não existe tabela fato.", "só há uma tabela.", "as dimensões não têm chave."], 1, "No floco de neve as dimensões são normalizadas."],
-["Comparando OLTP e OLAP, é correto afirmar:", ["OLAP é voltado a transações curtas do dia a dia.", "OLTP é transacional e normalizado; OLAP é analítico, histórico e com consultas agregadas.", "ambos são iguais.", "OLTP não usa banco de dados.", "OLAP não guarda histórico."], 1, "OLAP apoia a tomada de decisão."],
-];
-
-QUESTOES["ifg_analista:14.6"] = [
-["No Active Directory, o limite de segurança é a:", ["unidade organizacional.", "floresta.", "pasta compartilhada.", "GPO.", "conta de usuário."], 1, "O domínio é limite de replicação e administração."],
-["A ordem de aplicação das Diretivas de Grupo (GPO) é:", ["OU, domínio, site, local.", "local, site, domínio e unidade organizacional (LSDOU).", "domínio, local, OU, site.", "site, OU, local, domínio.", "aleatória."], 1, "A última aplicada (OU) prevalece em caso de conflito."],
-["O objeto do AD usado para organizar contas e delegar administração, ao qual se vinculam GPOs, é a:", ["floresta.", "unidade organizacional (OU).", "árvore.", "relação de confiança.", "partição."], 1, "OUs organizam objetos dentro de um domínio."],
-["No Active Directory, os sites representam:", ["domínios diferentes.", "locais físicos de rede bem conectados, usados para controlar replicação e autenticação.", "páginas web.", "grupos de distribuição.", "servidores DHCP."], 1, "Estrutura física do AD."],
-["O protocolo de autenticação padrão em domínios Active Directory é o:", ["NTLMv1.", "Kerberos.", "RADIUS.", "TACACS+.", "PAP."], 1, "NTLM é mantido por compatibilidade."],
-];
-
-QUESTOES["ifg_analista:14.9"] = [
-["O comando chmod 750 arquivo concede:", ["rwx ao dono, r-x ao grupo e nenhuma permissão aos outros.", "rwx a todos.", "r-x ao dono e rwx ao grupo.", "somente leitura a todos.", "rw- ao dono e r-- aos outros."], 0, "7 = rwx, 5 = r-x, 0 = ---."],
-["Em distribuições da família Debian, o gerenciador de pacotes que resolve dependências é o:", ["rpm", "apt", "yum", "dnf", "zypper"], 1, "dpkg é o de baixo nível; pacotes .deb."],
-["As senhas dos usuários (em hash) ficam armazenadas, no Linux, em:", ["/etc/passwd", "/etc/shadow", "/etc/group", "/home/senhas", "/var/log/auth"], 1, "/etc/passwd guarda dados da conta, sem a senha."],
-["O arquivo que define os sistemas de arquivos montados automaticamente na inicialização é o:", ["/etc/hosts", "/etc/fstab", "/etc/mtab apenas", "/boot/grub", "/etc/resolv.conf"], 1, "Cada linha: dispositivo, ponto de montagem, tipo e opções."],
-["O comando para verificar o status de um serviço gerenciado pelo systemd é:", ["service --all", "systemctl status nome", "ps -status nome", "init status nome", "chkconfig nome"], 1, "Logs com journalctl."],
-];
-
-QUESTOES["ifg_analista:15.1"] = [
-["No cluster ativo-passivo:", ["todos os nós atendem simultaneamente.", "um nó fica de reserva e assume em caso de falha (failover).", "não há redundância.", "a carga é dividida em partes iguais sempre.", "não existe ponto de falha."], 1, "No ativo-ativo, todos atendem."],
-["O algoritmo de balanceamento que envia a requisição ao servidor com menos conexões ativas é o:", ["round robin.", "least connections.", "ip hash.", "random puro.", "FIFO."], 1, "Round robin distribui em rodízio."],
-["Uma disponibilidade de 99,99% ao ano corresponde a aproximadamente:", ["8,8 horas de indisponibilidade.", "53 minutos de indisponibilidade.", "5 minutos de indisponibilidade.", "3 dias de indisponibilidade.", "nenhuma indisponibilidade."], 1, "99,9% ≈ 8,8 h; 99,999% ≈ 5 min."],
-["Ponto único de falha (SPOF) é:", ["um componente cuja falha derruba todo o sistema.", "um servidor redundante.", "um balanceador em cluster.", "uma cópia de backup.", "um tipo de RAID."], 0, "A redundância elimina SPOFs."],
-["O health check em um balanceador de carga serve para:", ["criptografar o tráfego.", "verificar os servidores e retirar do pool os que não respondem.", "compactar respostas.", "registrar domínios.", "fazer backup."], 1, "Evita enviar requisições a servidores falhos."],
-];
-
-QUESTOES["ifg_analista:15.2"] = [
-["Uma característica do Ansible é:", ["exigir agente instalado em todos os servidores gerenciados.", "ser agentless, conectando-se por SSH (ou WinRM).", "usar apenas linguagem C.", "funcionar só em Windows.", "não ser idempotente."], 1, "Puppet e Chef tradicionalmente usam agentes."],
-["Os playbooks do Ansible são escritos em:", ["XML.", "YAML.", "JSON obrigatório.", "Java.", "Batch."], 1, "Com templates Jinja2."],
-["A propriedade que garante que executar o mesmo playbook várias vezes leva ao mesmo estado, sem mudanças desnecessárias, é a:", ["concorrência.", "idempotência.", "redundância.", "atomicidade.", "elasticidade."], 1, "Os módulos verificam o estado antes de alterar."],
-["No Ansible, as tarefas executadas somente quando notificadas por uma mudança, como reiniciar um serviço, são os:", ["roles.", "handlers.", "facts.", "inventários.", "vaults."], 1, "Disparados por notify."],
-["O recurso do Ansible para criptografar variáveis e arquivos com segredos é o:", ["Ansible Galaxy.", "Ansible Vault.", "Ansible Tower.", "Inventory.", "Jinja2."], 1, "Galaxy é o repositório de roles."],
-];
-
-QUESTOES["ifg_analista:16.1"] = [
-["No Apache HTTP Server, o recurso que permite hospedar vários sites no mesmo servidor é o:", ["MPM.", "Virtual Host.", "DocumentRoot.", ".htaccess.", "mod_ssl."], 1, "Por nome (ServerName) ou IP/porta."],
-["O módulo do Apache responsável pelo suporte a HTTPS é o:", ["mod_rewrite.", "mod_ssl.", "mod_proxy.", "mod_headers.", "mod_status."], 1, "mod_proxy faz proxy reverso; mod_rewrite reescreve URLs."],
-["O arquivo .htaccess no Apache:", ["só funciona no NGINX.", "permite configurações por diretório, se AllowOverride permitir.", "substitui o httpd.conf.", "melhora o desempenho.", "é obrigatório."], 1, "Tem custo de desempenho."],
-["O MPM padrão nas versões atuais do Apache, mais eficiente com conexões keep-alive, é o:", ["prefork.", "worker.", "event.", "winnt.", "fork."], 2, "Prefork usa um processo por conexão."],
-["Para testar a sintaxe da configuração do Apache antes de recarregá-lo, usa-se:", ["apachectl configtest", "nginx -t", "systemctl status", "httpd --delete", "a2dissite all"], 0, "Evita derrubar o servidor com erro de configuração."],
-];
-
-QUESTOES["ifg_analista:16.2"] = [
-["A arquitetura do NGINX é:", ["um processo por conexão.", "orientada a eventos, com poucos workers atendendo muitas conexões de forma não bloqueante.", "baseada em threads por requisição obrigatoriamente.", "monousuário.", "baseada em CGI."], 1, "Por isso é eficiente com muitas conexões."],
-["No NGINX, a diretiva usada para repassar requisições a um servidor de aplicação (proxy reverso) é:", ["proxy_pass", "DocumentRoot", "ProxyPassReverse", "AllowOverride", "Listen"], 0, "Ex.: proxy_pass http://127.0.0.1:8080;"],
-["Para balancear carga entre vários servidores no NGINX, define-se um bloco:", ["upstream", "location", "events", "mime", "map"], 0, "Métodos: round robin, least_conn, ip_hash."],
-["O NGINX executa PHP:", ["diretamente com mod_php.", "por meio do PHP-FPM, via FastCGI.", "não é possível usar PHP com NGINX.", "via .htaccess.", "via SMTP."], 1, "fastcgi_pass aponta para o PHP-FPM."],
-["O comando que testa a configuração do NGINX é:", ["nginx -t", "nginx --check-all", "apachectl configtest", "nginx -s stop", "systemctl reboot"], 0, "nginx -s reload recarrega sem derrubar conexões."],
-];
-
-QUESTOES["ifg_analista:17.2"] = [
-["A nuvem compartilhada por organizações com interesses comuns, como órgãos de governo, é a nuvem:", ["pública.", "privada.", "comunitária.", "híbrida.", "local."], 2, "Modelo de implantação do NIST."],
-["A nuvem híbrida é:", ["uma nuvem pública com dois provedores.", "a composição de duas ou mais nuvens distintas ligadas por tecnologia que permite portar dados e aplicações.", "uma rede local sem Internet.", "um data center sem virtualização.", "um tipo de SaaS."], 1, "Ex.: picos de demanda enviados à nuvem pública."],
-["É característica essencial da computação em nuvem segundo o NIST:", ["contrato de 10 anos.", "elasticidade rápida.", "hardware exclusivo sempre.", "instalação manual de servidores.", "ausência de medição."], 1, "As outras: autoatendimento, amplo acesso à rede, agrupamento de recursos e serviço medido."],
-["No modelo de responsabilidade compartilhada, é responsabilidade do cliente:", ["a segurança física do data center do provedor.", "a configuração de acessos e a proteção dos dados que coloca na nuvem.", "a manutenção do hardware do provedor.", "a refrigeração dos servidores.", "a energia elétrica do provedor."], 1, "O provedor cuida da segurança DA nuvem; o cliente, NA nuvem."],
-["O uso de mais de um provedor de nuvem pública para evitar dependência de um único fornecedor chama-se:", ["multinuvem.", "nuvem privada.", "bare metal.", "colocation.", "intranet."], 0, "Reduz o lock-in."],
-];
-
-QUESTOES["ifg_analista:18.1"] = [
-["O armazenamento que compartilha ARQUIVOS pela rede usando NFS ou SMB é o:", ["DAS.", "NAS.", "SAN.", "RAID 0.", "SSD local."], 1, "NAS trabalha em nível de arquivo."],
-["A SAN (Storage Area Network) entrega aos servidores:", ["arquivos via SMB.", "blocos, vistos como discos locais, por Fibre Channel ou iSCSI.", "páginas web.", "objetos via HTTP apenas.", "mensagens de e-mail."], 1, "LUNs são os volumes apresentados."],
-["O disco ligado diretamente ao servidor, sem rede, caracteriza o:", ["DAS.", "NAS.", "SAN.", "SDS.", "CDN."], 0, "Direct Attached Storage."],
-["O RAID 5 tolera a falha de:", ["nenhum disco.", "um disco.", "dois discos.", "metade dos discos.", "todos os discos."], 1, "RAID 6 tolera dois; RAID 0 não tem redundância."],
-["Software Defined Storage (SDS) caracteriza-se por:", ["exigir hardware proprietário específico.", "abstrair e gerenciar o armazenamento por software sobre hardware comum.", "ser apenas um disco USB.", "não permitir replicação.", "funcionar só com fitas."], 1, "Ex.: Ceph, VMware vSAN."],
-];
-
-QUESTOES["ifg_analista:18.4"] = [
-["O hipervisor do VMware vSphere, instalado diretamente no hardware, é o:", ["vCenter.", "ESXi.", "Workstation.", "Hyper-V.", "VirtualBox."], 1, "É um hipervisor tipo 1 (bare metal)."],
-["O recurso que migra uma VM ligada de um host para outro, sem interrupção, é o:", ["vSphere HA.", "vMotion.", "snapshot.", "Fault Tolerance.", "template."], 1, "Storage vMotion move os discos entre datastores."],
-["Se um host falha, o recurso que reinicia as VMs em outros hosts do cluster, com breve interrupção, é o:", ["vSphere HA.", "DRS.", "vMotion.", "VMware Tools.", "clone."], 0, "Fault Tolerance evita até a interrupção."],
-["O recurso que mantém uma cópia secundária sincronizada da VM, sem perda de dados nem parada na falha do host, é o:", ["DRS.", "Fault Tolerance.", "snapshot.", "HA.", "Storage vMotion."], 1, "Exige mais recursos."],
-["Sobre snapshots no VMware, é correto afirmar:", ["substituem o backup.", "registram o estado da VM em um momento e não devem ser mantidos por longo tempo.", "não ocupam espaço.", "só existem em hosts sem vCenter.", "apagam a VM original."], 1, "Snapshot não é backup."],
-];
-
-QUESTOES["ifg_analista:18.5"] = [
-["A porta padrão do protocolo RDP é a:", ["22", "443", "3389", "5900", "8080"], 2, "5900 é do VNC; 22, do SSH."],
-["O componente do RDS que permite acesso pela Internet encapsulando o RDP em HTTPS é o:", ["Session Host.", "Connection Broker.", "RD Gateway.", "Licensing.", "Web Access."], 2, "Evita expor a porta 3389."],
-["O componente do RDS que distribui os usuários entre os servidores e os reconecta a sessões existentes é o:", ["Connection Broker.", "Gateway.", "Licensing.", "Virtualization Host.", "Active Directory."], 0, "Balanceia as sessões."],
-["O RemoteApp permite:", ["publicar apenas um aplicativo, que aparece na máquina do usuário como se fosse local.", "formatar o servidor remotamente.", "substituir o antivírus.", "criar contas no AD.", "configurar o DHCP."], 0, "Em vez de uma área de trabalho completa."],
-["É boa prática de segurança para o RDS:", ["expor a porta 3389 diretamente na Internet.", "usar autenticação no nível da rede (NLA), MFA e acesso pelo RD Gateway.", "desativar senhas.", "compartilhar uma única conta entre todos.", "dispensar licenças."], 1, "RDP exposto é alvo frequente de ataques."],
-];
-
-// Questões originais (5 alternativas, A–E), escritas para a plataforma, no estilo da banca Instituto AOCP.
 // Concurso IFG 2026 · Conhecimentos Gerais — tópicos que só aparecem no edital do IFG (os demais reaproveitam as questões da UFMS).
 // Formato: [enunciado, [A, B, C, D, E], índice da correta (0 = A), comentário da resolução]
 
@@ -16872,7 +16297,8 @@ const CURSOS = [
     descricao: "Hardware, sistemas operacionais, redes, serviços, programação, bancos de dados, segurança e suporte.",
     apostila: { titulo: "Apostila UFMS 2026 — Técnico em TI", arquivo: "Apostila_UFMS_2026_Tecnico_em_TI.pdf", paginas: 246 },
     modulos: TI },
-  { id: "analista", titulo: "Analista de TI — Conhecimentos Específicos de Desenvolvimento", curto: "Analista de TI — Específicos", categoria: "Cargo 506 · nível superior", horas: 80,
+  // Analista de TI (UFMS): fora do menu e das Matérias; fica só como base das aulas do Técnico do IFG que reaproveitam o assunto
+  { id: "analista", oculto: true, titulo: "Analista de TI — Conhecimentos Específicos de Desenvolvimento", curto: "Analista de TI — Específicos", categoria: "Cargo 506 · nível superior", horas: 80,
     descricao: "Requisitos, ágil, testes, arquitetura, desenvolvimento seguro, Java/Spring, PHP, Vue, Flutter, DevOps, bancos de dados, PostgreSQL, segurança, LGPD e IA, na ordem do Anexo V.",
     // Sem apostila cadastrada: as aulas citam o bloco do Anexo V e as telas escondem o leitor de PDF
     apostila: null, fonte: "Edital PROGEP/UFMS 152/2026, Anexo V — cargo 506",
@@ -16881,9 +16307,6 @@ const CURSOS = [
   { id: "ifg_gerais", titulo: "Conhecimentos Gerais — IFG", curto: "Conhecimentos Gerais", categoria: "Todos os cargos", horas: 60,
     descricao: "Língua Portuguesa, Legislação, Raciocínio Lógico e Matemática e Informática, na ordem do Anexo III do Edital IFG 001/2026.",
     apostila: null, fonte: "Edital IFG nº 001/2026, Anexo III", semPdfBloco: true, modulos: IFG_GERAIS },
-  { id: "ifg_analista", titulo: "Analista de TI — Conhecimentos Específicos (IFG)", curto: "Analista de TI — IFG", categoria: "Cargo 401 · nível E", horas: 80,
-    descricao: "Hardware, engenharia de software, padrões, requisitos, testes, mensageria, Git, contêineres, web e mobile, PHP/Java/Python, XML/JSON, IA, bancos de dados, sistemas operacionais, clusters, servidores de aplicação, nuvem, armazenamento e virtualização.",
-    apostila: null, fonte: "Edital IFG nº 001/2026, Anexo III — cargo 401", semPdfBloco: true, modulos: IFG_ANALISTA },
   { id: "ifg_ti", titulo: "Técnico de TI — Conhecimentos Específicos (IFG)", curto: "Técnico de TI — IFG", categoria: "Cargo 310 · nível D", horas: 70,
     descricao: "Organização de computadores, programação, HTML e CSS, desenvolvimento web, bancos de dados, redes e servidores, segurança, administração de sistemas e IA generativa.",
     apostila: null, fonte: "Edital IFG nº 001/2026, Anexo III — cargo 310", semPdfBloco: true, modulos: IFG_TI },
@@ -16904,7 +16327,7 @@ CURSOS.forEach(c => {
 /* Simulados por conteúdo (estilo Fapec, conteudo/simulados_fapec.js): as questões entram no banco do tópico do concurso UFMS
    (índices a partir do fim do banco, sem mexer nas 20 de cada tópico; o IFG mantém o seu array) e cada simulado aponta para elas.
    Assim os erros vão para o Caderno de erros e para as revisões, e as questões entram também no simulado da prova completa. */
-const SIMS_CONT = (typeof SIM_CONTEUDO !== "undefined" ? SIM_CONTEUDO : []).map(sc => ({
+const SIMS_CONT = (typeof SIM_CONTEUDO !== "undefined" ? SIM_CONTEUDO : []).filter(sc => curso(sc.curso) && !curso(sc.curso).oculto).map(sc => ({
   id: sc.id, m: sc.m, curso: sc.curso, titulo: sc.titulo, aviso: sc.aviso || "", topicos: sc.topicos,
   itens: sc.q.map(([e, alts, certa, expl, fixo, , top]) => {
     const aid = sc.curso + ":" + top; if (!aulaPorId(aid)) throw new Error(`Simulado ${sc.id}: tópico inexistente (${aid})`);
@@ -16919,24 +16342,22 @@ const UFMS_MATERIAS = { ti: "Específicas de TI", rl: "Raciocínio Lógico", leg
 const IFG_MATERIAS = { ti: "Específicas de TI", pt: "Português", leg: "Legislação", rl: "Raciocínio Lógico", inf: "Informática" };
 const CONCURSOS = [
   { id: "ufms2026", nome: "Concurso UFMS 2026", sigla: "UFMS", orgao: "Universidade Federal de Mato Grosso do Sul",
-    edital: "Edital PROGEP/UFMS nº 152/2026 · banca Fapec", cursos: ["gerais", "analista", "ti"], gerais: "gerais",
+    edital: "Edital PROGEP/UFMS nº 152/2026 · banca Fapec", cursos: ["gerais", "ti"], gerais: "gerais",
     kick: "UFMS · Técnico-administrativo · Edital PROGEP nº 152/2026",
-    fonte: "Fonte: Edital PROGEP/UFMS nº 152, de 29/10/2026, Anexo V (cargos 506 e 319).", anexo: "Anexo V",
+    fonte: "Fonte: Edital PROGEP/UFMS nº 152, de 29/10/2026, Anexo V (cargos 319, 320 e 321).", anexo: "Anexo V",
     prova: new Date(2027, 0, 17), vespera: new Date(2027, 0, 16),
-    grade: { g: GRADE_GERAIS, a: GRADE_A, t: GRADE_T }, iguais: GRADE_IGUAIS_UFMS, icones: { pt: "Aa", en: "En", leg: "§", rl: "∑" },
-    notaGerais: "40 questões · 60 pontos · idêntico nos dois cargos", notaEsp: "20 questões · 40 pontos",
-    cargos: { a: { nome: "Analista de TI", curto: "Analista", curso: "analista", sub: "Desenvolvimento de Software · cargo 506 · prova de manhã", cod: "cargo 506" },
-              t: { nome: "Técnico em TI", curto: "Técnico", curso: "ti", sub: "cargos 319 · 320 · 321 · prova à tarde (portões 14h)", cod: "cargos 319, 320 e 321" } },
+    grade: { g: GRADE_GERAIS, t: GRADE_T }, iguais: [], icones: { pt: "Aa", en: "En", leg: "§", rl: "∑" },
+    notaGerais: "40 questões · 60 pontos", notaEsp: "20 questões · 40 pontos",
+    cargos: { t: { nome: "Técnico em TI", curto: "Técnico", curso: "ti", sub: "cargos 319 · 320 · 321 · prova à tarde (portões 14h)", cod: "cargos 319, 320 e 321" } },
     materias: UFMS_MATERIAS, semana: { 1: [], 2: ["ti", "rl"], 3: ["leg", "ti"], 4: ["ti", "pt"], 5: ["rl", "leg"], 6: ["ti", "en"], 0: ["ti", "pt"] } }, // 0 = domingo
   { id: "ifg2026", nome: "Concurso IFG 2026", sigla: "IFG", orgao: "Instituto Federal de Educação, Ciência e Tecnologia de Goiás",
-    edital: "Edital de Abertura nº 001/2026 · banca Instituto AOCP", cursos: ["ifg_gerais", "ifg_analista", "ifg_ti"], gerais: "ifg_gerais",
+    edital: "Edital de Abertura nº 001/2026 · banca Instituto AOCP", cursos: ["ifg_gerais", "ifg_ti"], gerais: "ifg_gerais",
     kick: "IFG · Técnico-Administrativo em Educação · Edital nº 001/2026",
-    fonte: "Fonte: Edital de Abertura IFG nº 001/2026, de 16/11/2026, Anexo III (cargos 401 e 310). Para não ser eliminado: 60 pontos no total e o mínimo de cada disciplina.", anexo: "Anexo III",
+    fonte: "Fonte: Edital de Abertura IFG nº 001/2026, de 16/11/2026, Anexo III (cargo 310). Para não ser eliminado: 60 pontos no total e o mínimo de cada disciplina.", anexo: "Anexo III",
     prova: new Date(2027, 1, 14), vespera: new Date(2027, 1, 13),
-    grade: { g: IFG_GRADE_GERAIS, a: IFG_GRADE_A, t: IFG_GRADE_T }, iguais: IFG_GRADE_IGUAIS, icones: { pt: "Aa", leg: "§", rl: "∑", inf: "PC" },
-    notaGerais: "30 questões · 40 pontos · igual nos dois cargos", notaEsp: "20 questões · peso 3 · 60 pontos (mínimo 39)",
-    cargos: { a: { nome: "Analista de TI", curto: "Analista", curso: "ifg_analista", sub: "cargo 401 · nível E · Goiânia (Reitoria)", cod: "cargo 401" },
-              t: { nome: "Técnico de TI", curto: "Técnico", curso: "ifg_ti", sub: "cargo 310 · nível D · Goiânia, Luziânia e Reitoria", cod: "cargo 310" } },
+    grade: { g: IFG_GRADE_GERAIS, t: IFG_GRADE_T }, iguais: [], icones: { pt: "Aa", leg: "§", rl: "∑", inf: "PC" },
+    notaGerais: "30 questões · 40 pontos", notaEsp: "20 questões · peso 3 · 60 pontos (mínimo 39)",
+    cargos: { t: { nome: "Técnico de TI", curto: "Técnico", curso: "ifg_ti", sub: "cargo 310 · nível D · Goiânia, Luziânia e Reitoria", cod: "cargo 310" } },
     materias: IFG_MATERIAS, semana: { 1: [], 2: ["ti", "pt"], 3: ["leg", "ti"], 4: ["ti", "rl"], 5: ["pt", "inf"], 6: ["ti", "leg"], 0: ["ti", "pt"] } },
 ];
 const concursoAtual = () => CONCURSOS.find(k => k.id === (st.usuario?.concurso || "ufms2026")) || CONCURSOS[0];
@@ -16982,8 +16403,8 @@ try { ["trilha-ufms-v1", "trilha-persona"].forEach(k => localStorage.removeItem(
 // Contas: { email: { nome, email, papel, salt, hash, versao, criadoEm, reset: {hash, expira, usado, criado} } }
 let CONTAS = ler("trilha-contas", {});
 const salvarContas = () => gravar("trilha-contas", CONTAS);
-let FORUM = ler("trilha-forum", { gerais: [], ti: [], analista: [] });
-let MATERIAIS = ler("trilha-materiais", { gerais: [], ti: [], analista: [] });
+let FORUM = ler("trilha-forum", { gerais: [], ti: [] });
+let MATERIAIS = ler("trilha-materiais", { gerais: [], ti: [] });
 const salvarForum = () => gravar("trilha-forum", FORUM);
 const salvarMateriais = () => gravar("trilha-materiais", MATERIAIS);
 
@@ -17296,7 +16717,7 @@ V.inicio = () => {
   const iguais = new Set(GRADE_IGUAIS.flatMap(([a, ts]) => [a, ...ts]));
   const especificos = (c, nome, sub) => { const areas = gradeAreas(c), ks = gradeChaves(c), n = conta(ks);
     return `<section class="pl-card g-k-${c}"><div class="vg-cab"><div class="g-ring" style="--p:${pct(n, ks.length)}"><span>${pct(n, ks.length)}%</span></div>
-      <div><h3>Específicos · ${nome}</h3><small>${sub} · ${n} de ${ks.length} tópicos · ${ks.filter(k => iguais.has(k)).length} em comum com o outro cargo</small></div></div>
+      <div><h3>Específicos · ${nome}</h3><small>${sub} · ${n} de ${ks.length} tópicos</small></div></div>
       <div class="vg-areas">${areas.map(a => { const ka = chavesDe(a), f = conta(ka), p = pct(f, ka.length);
         return `<div class="vg-area"><span class="vg-nome"><i>${a.n}</i>${esc(a.t)}</span><div class="hr-trilho"><i style="width:${p}%"></i></div><b>${p}%</b><em>${f}/${ka.length}</em></div>`; }).join("")}</div></section>`; };
   const h = horasDados(), porM = Object.fromEntries(Object.keys(MATERIAS).map(m => [m, Object.values(h).reduce((s, d) => s + (d[m] || 0), 0)]));
@@ -17311,11 +16732,11 @@ V.inicio = () => {
     </div>
   </header>
   ${cartaoHoje()}
-  <div class="g-cargos">${["a", "t"].map(c => anel(c, K.cargos[c].nome, "Gerais + Específicos do " + K.cargos[c].cod)).join("")}</div>
-  <div class="g-sec g-k-g" style="margin-top:6px"><h3>Conhecimentos Gerais</h3><span class="g-pill">${dg} de ${KG.length} tópicos · ${pct(dg, KG.length)}%</span><span class="g-note">valem para os dois cargos</span></div>
+  <div class="g-cargos">${Object.keys(K.cargos).map(c => anel(c, K.cargos[c].nome, "Gerais + Específicos do " + K.cargos[c].cod)).join("")}</div>
+  <div class="g-sec g-k-g" style="margin-top:6px"><h3>Conhecimentos Gerais</h3><span class="g-pill">${dg} de ${KG.length} tópicos · ${pct(dg, KG.length)}%</span><span class="g-note">${esc(K.notaGerais)}</span></div>
   <div class="vg-mats-g">${gerais}</div>
-  <div class="g-sec g-k-a"><h3>Conhecimentos Específicos</h3><span class="g-note" style="margin-left:0">um gráfico por cargo, área por área · tópico igual nos dois cargos conta nos dois</span></div>
-  <div class="vg-esp">${["a", "t"].map(c => especificos(c, K.cargos[c].nome, K.cargos[c].cod)).join("")}</div>
+  <div class="g-sec g-k-a"><h3>Conhecimentos Específicos</h3><span class="g-note" style="margin-left:0">área por área · ${esc(K.notaEsp)}</span></div>
+  <div class="vg-esp">${Object.keys(K.cargos).map(c => especificos(c, K.cargos[c].nome, K.cargos[c].cod)).join("")}</div>
   <section class="pl-card"><h3>Horas líquidas por matéria</h3>
     <div class="hr-pizza">${pizzaMaterias(porM, total)}
       <div class="hr-mats">${Object.entries(MATERIAS).map(([m, n]) => `<div class="hr-row m-${m}"><span class="hr-nome"><i></i>${n}</span>
@@ -17339,7 +16760,7 @@ V.catalogo = () => {
   <header class="g-hero h-cursos">
     <div class="g-kick">${esc(k.orgao)} · ${esc(k.edital)}</div>
     <h1>${esc(k.nome)}</h1>
-    <p>Conhecimentos Gerais para todos os cargos e os Conhecimentos Específicos de ${esc(k.cargos.t.nome)} (${esc(k.cargos.t.cod)}) e de ${esc(k.cargos.a.nome)} (${esc(k.cargos.a.cod)}).</p>
+    <p>Conhecimentos Gerais para todos os cargos e os Conhecimentos Específicos de ${esc(k.cargos.t.nome)} (${esc(k.cargos.t.cod)}).</p>
     <div class="g-hero-row">
       <div class="g-count"><b>${total}</b><span>aulas em<br>3 partes do edital</span></div>
       <div class="g-save"><i></i><span>${feitasTot} de ${total} aulas concluídas</span></div>
@@ -17354,7 +16775,7 @@ function conteudoAbas(cs) {
   if (cs.some(c => !matriculado(c.id))) { cs.forEach(c => { if (!matriculado(c.id)) P.matriculas[c.id] = []; }); salvar(); }
   const esp = st.catAba === "esp";
   const K = concursoAtual(), cargosK = Object.values(K.cargos);
-  if (!cargosK.some(x => x.curso === st.catCargo)) st.catCargo = K.cargos[gradeDados().cargo === "t" ? "t" : "a"].curso;
+  if (!cargosK.some(x => x.curso === st.catCargo)) st.catCargo = K.cargos.t.curso;
   const c = curso(esp ? st.catCargo : K.gerais), fs = feitas(c.id), cor = COR_CURSO[c.id] || "a";
   const m = c.mods.find(x => x.cod === st.catMod[c.id]) || c.mods[0], p = progresso(c.id);
   const termo = st.busca.trim().toLowerCase(), lista = termo ? c.aulas.filter(a => a.busca.includes(termo)) : m.aulas;
@@ -17460,7 +16881,8 @@ const gradeUI = { filtro: "all", termo: "", fechadas: new Set() }; // estado só
 const gradeIso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 let gradeConferida = null;
 const gradeDados = () => {
-  const g = (P.grade ||= { cargo: "a", done: {} });
+  const g = (P.grade ||= { cargo: "t", done: {} });
+  if (g.cargo !== "t") g.cargo = "t"; // só o cargo de Técnico
   if (gradeConferida !== g) { // uma vez por conta: alinha marcações antigas, feitas quando os cargos eram independentes
     gradeConferida = g; let mudou = false;
     GRADE_IGUAIS.forEach(([a, ts]) => {
@@ -17493,17 +16915,13 @@ V.grade = () => `<div class="grade" id="grade">
   <header class="g-hero">
     <div class="g-kick">${esc(concursoAtual().kick)}</div>
     <h1>Conteúdo Programático</h1>
-    <p>Todos os tópicos do ${concursoAtual().anexo}, na ordem do edital. Marque o que você já estudou e acompanhe quanto falta para cada cargo.</p>
+    <p>Todos os tópicos do ${concursoAtual().anexo}, na ordem do edital. Marque o que você já estudou e acompanhe quanto falta para o cargo de ${esc(concursoAtual().cargos.t.nome)}.</p>
     <div class="g-hero-row">
       <div class="g-count"><b id="g-days">–</b><span id="g-days-txt"></span></div>
       <div class="g-save" role="status"><i></i><span>Salvo nesta conta, neste navegador</span></div>
     </div>
   </header>
   <div class="g-cargos" role="tablist" aria-label="Cargo">
-    <button class="g-cargo" data-c="a" role="tab" id="g-tab-a">
-      <div class="g-ring" id="g-ring-a"><span id="g-rp-a">0%</span></div>
-      <div><h2>${esc(concursoAtual().cargos.a.nome)}</h2><small>${esc(concursoAtual().cargos.a.sub)}</small><div class="g-n" id="g-rn-a"></div></div>
-    </button>
     <button class="g-cargo" data-c="t" role="tab" id="g-tab-t">
       <div class="g-ring" id="g-ring-t"><span id="g-rp-t">0%</span></div>
       <div><h2>${esc(concursoAtual().cargos.t.nome)}</h2><small>${esc(concursoAtual().cargos.t.sub)}</small><div class="g-n" id="g-rn-t"></div></div>
@@ -17520,14 +16938,15 @@ V.grade = () => `<div class="grade" id="grade">
       <input id="g-q" type="search" placeholder="Buscar tópico (ex.: SQL, crase, LGPD)" autocomplete="off" aria-label="Buscar tópico" value="${esc(gradeUI.termo)}"></label>
     <div class="g-seg" role="group" aria-label="Filtrar">${[["all", "Todos"], ["pend", "Pendentes"], ["done", "Estudados"]].map(([f, l]) =>
       `<button type="button" data-f="${f}" aria-pressed="${gradeUI.filtro === f}">${l}</button>`).join("")}</div>
+    ${incAtiva() ? `<div class="g-seg" role="group" aria-label="Ordem">${[["edital", "Ordem do edital"], ["fapec", "Prioridade Fapec"]].map(([o, l]) => `<button type="button" data-ord="${o}" aria-pressed="${(gradeUI.ordem || "edital") === o}">${l}</button>`).join("")}</div>` : ""}
     <button class="g-ghost" id="g-fold" type="button">Recolher áreas</button>
   </div>
   <div id="g-main"></div>
-  <p class="g-foot">${esc(concursoAtual().fonte)} O selo «também no…» indica tópico que aparece nos dois cargos, em geral com profundidade diferente. Marcar um tópico com esse selo marca também o tópico igual do outro cargo, e os Conhecimentos Gerais valem para os dois.</p>
+  <p class="g-foot">${esc(concursoAtual().fonte)}</p>
 </div>`;
 
 function gradeSecao(tipo, titulo, selo, nota) {
-  const cargo = gradeDados().cargo, tambem = cargo === "a" ? "também no Técnico" : "também no Analista";
+  const tambem = "";
   return `<div class="g-sec g-k-${tipo}"><h3>${esc(titulo)}</h3><span class="g-pill">${esc(selo)}</span><span class="g-note">${esc(nota)}</span></div>
     <div class="g-areas">${gradeAreas(tipo).map((a, i) => `<section class="g-area g-k-${tipo}${gradeUI.fechadas.has(a.key) ? " g-shut" : ""}" data-area="${a.key}">
       <div class="g-ahead"><button type="button" class="g-collapse" aria-expanded="${!gradeUI.fechadas.has(a.key)}"><span class="g-num">${tipo === "g" ? concursoAtual().icones[a.key.split(".")[1]] || "•" : a.n}</span>
@@ -17535,13 +16954,16 @@ function gradeSecao(tipo, titulo, selo, nota) {
         <svg class="g-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <span class="g-acount"></span></div>
       <div class="g-abar"><i></i></div>
-      <div class="g-items"><button type="button" class="g-all"></button>${a.items.map(([txt, nosDois], j) => `<label class="g-item" data-k="${a.key}.${j + 1}"><input type="checkbox"><span class="g-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-        <span class="g-txt"><span class="g-main">${esc(txt)}</span>${nosDois ? `<span class="g-tags"><span class="g-also">${tambem}</span></span>` : ""}</span><span class="g-when"></span></label>`).join("")}</div>
+      <div class="g-items"><button type="button" class="g-all"></button>${ordemItens(a).map(([[txt, nosDois], j]) => `<label class="g-item" data-k="${a.key}.${j + 1}"><input type="checkbox"><span class="g-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <span class="g-txt"><span class="g-main">${esc(txt)}</span>${chipInc(a.key + "." + (j + 1))}${tambem && nosDois ? `<span class="g-tags"><span class="g-also">${tambem}</span></span>` : ""}</span><span class="g-when"></span></label>`).join("")}</div>
     </section>`).join("")}</div>`;
 }
+// Na ordem "Prioridade Fapec", os tópicos de cada área vêm da maior para a menor incidência (o número do tópico não muda)
+const ordemItens = a => { const l = a.items.map((it, j) => [it, j]); if (gradeUI.ordem !== "fapec" || !incAtiva()) return l;
+  const sc = j => incDe(a.key + "." + (j + 1))?.[1] ?? -1; return l.sort((x, y) => sc(y[1]) - sc(x[1]) || x[1] - y[1]); };
 function gradeDesenhar() {
   const cargo = gradeDados().cargo;
-  ["a", "t"].forEach(x => $("#g-tab-" + x).setAttribute("aria-selected", String(x === cargo)));
+  $("#g-tab-t")?.setAttribute("aria-selected", "true");
   $("#g-main").innerHTML =
     gradeSecao("g", "Conhecimentos Gerais", gradeChaves("g").length + " tópicos", concursoAtual().notaGerais) +
     gradeSecao(cargo, "Específicos do " + concursoAtual().cargos[cargo].curto, gradeChaves(cargo).length + " tópicos", concursoAtual().notaEsp) +
@@ -17586,7 +17008,7 @@ function gradeResumo() {
   $("#g-s-w").innerHTML = `${todas.filter(k => done[k] && done[k] >= desde).length}<small> tópicos</small>`;
   const dias = gradeDias(), faltam = todas.length - dg - de, semanas = Math.max(1, (dias - 1) / 7);
   $("#g-s-r").innerHTML = faltam === 0 ? `<small>tudo estudado</small>` : dias <= 1 ? `${faltam}<small> pendentes</small>` : `${Math.ceil(faltam / semanas)}<small> por semana</small>`;
-  ["a", "t"].forEach(c => {
+  Object.keys(concursoAtual().cargos).forEach(c => {
     const ke = gradeChaves(c), n = dg + conta(ke), t = KG.length + ke.length, p = Math.round(n / t * 100);
     $("#g-ring-" + c).style.setProperty("--p", p); $("#g-rp-" + c).textContent = p + "%"; $("#g-rn-" + c).textContent = n + " de " + t + " tópicos";
   });
@@ -17608,8 +17030,10 @@ function montarGrade() {
   raiz.addEventListener("click", e => {
     const cargo = e.target.closest(".g-cargo");
     if (cargo) { gradeDados().cargo = cargo.dataset.c; salvar(); gradeDesenhar(); return rotuloDobra(); }
-    const filtro = e.target.closest(".g-seg button");
-    if (filtro) { gradeUI.filtro = filtro.dataset.f; raiz.querySelectorAll(".g-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === filtro))); return gradeFiltrar(); }
+    const ord = e.target.closest("[data-ord]");
+    if (ord) { gradeUI.ordem = ord.dataset.ord; raiz.querySelectorAll("[data-ord]").forEach(x => x.setAttribute("aria-pressed", String(x === ord))); return gradeDesenhar(); }
+    const filtro = e.target.closest(".g-seg [data-f]");
+    if (filtro) { gradeUI.filtro = filtro.dataset.f; raiz.querySelectorAll(".g-seg [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === filtro))); return gradeFiltrar(); }
     const dobra = e.target.closest(".g-collapse");
     if (dobra) { const ar = dobra.closest(".g-area"), fechou = ar.classList.toggle("g-shut"); dobra.setAttribute("aria-expanded", String(!fechou));
       fechou ? gradeUI.fechadas.add(ar.dataset.area) : gradeUI.fechadas.delete(ar.dataset.area); return rotuloDobra(); }
@@ -17693,12 +17117,12 @@ V.plano = () => { const p = planoDados(), cargo = gradeDados().cargo; return `<d
     <div class="g-hero-row">
       <div class="g-count"><b id="pl-sem-n">–</b><span id="pl-sem-txt"></span></div>
       <div class="g-hero-ctl">
-        <div class="g-seg" role="group" aria-label="Cargo">${[["a", "Analista"], ["t", "Técnico"]].map(([c, l]) => `<button type="button" data-cargo="${c}" aria-pressed="${cargo === c}">${l}</button>`).join("")}</div>
         <div class="g-seg" role="group" aria-label="Ordem dos tópicos">${[["pareto", "Ordem 80/20"], ["edital", "Ordem do edital"]].map(([o, l]) => `<button type="button" data-ordem="${o}" aria-pressed="${(p.ordem || "pareto") === o}">${l}</button>`).join("")}</div>
         <label>Começo <input type="date" id="pl-inicio" value="${p.inicio}" max="${gradeIso(VESPERA)}"></label>
       </div>
     </div>
   </header>
+  <div id="pl-reta"></div>
   ${legendaMaterias()}
   <div id="pl-main"></div>
   <p class="g-foot">O cronograma começa numa terça-feira e cada semana vai de terça a segunda (a segunda é a folga). Na ordem 80/20, os tópicos de maior rendimento (veja Prioridades 80/20) vêm primeiro em cada matéria; na ordem do edital, seguem o Anexo. Cada bloco de 2 h se divide em 30% teoria, 50% questões e 20% revisão; os últimos blocos ficam para revisão e questões. Marcar um tópico aqui também marca no Conteúdo programático. Marcar um bloco como feito registra 2 h em Horas de estudo. Mudar a data de começo redistribui os tópicos.</p>
@@ -17717,6 +17141,7 @@ const planoDia = (d, hoje) => `<div class="pl-dia${d.iso === hoje ? " pl-e-hoje"
   ${d.blocos.length ? `<div class="pl-blocos">${d.blocos.map(planoBloco).join("")}</div>` : `<div class="pl-folga">Folga do plano: dia de trabalho, sem concurso.</div>`}</div>`;
 
 function planoDesenhar() {
+  const rfEl = $("#pl-reta"); if (rfEl) { const ab = rfEl.querySelector(".rf-dias") ? new Set([...rfEl.querySelectorAll(".rf-dia[open]")].map(d => d.dataset.d)) : null; rfEl.innerHTML = retaFinalHtml(ab); }
   const dias = planoDias(), hoje = hojeIso(), done = gradeDados().done, feitos = planoDados().blocos;
   const semanas = []; dias.forEach(d => { const s = tercaDe(d.iso); (semanas.at(-1)?.s === s ? semanas.at(-1) : semanas[semanas.push({ s, dias: [] }) - 1]).dias.push(d); });
   const atual = Math.max(0, semanas.findIndex(s => s.dias.some(d => d.iso >= hoje)));
@@ -17751,6 +17176,9 @@ function montarPlano() {
     const el = e.target;
     if (el.id === "pl-inicio") { if (!el.value || dataIso(el.value) > VESPERA) return (el.value = planoDados().inicio); planoDados().inicio = el.value; planoUI.abertas = null; }
     else if (el.dataset.k) marcarTopicos([el.dataset.k], el.checked);
+    else if (el.dataset.reta) { const ks = el.dataset.reta.split(","), rf = (P.reta ||= {});
+      marcarTopicos(ks.filter(k => /^[gt]\./.test(k)), el.checked);
+      ks.filter(k => !/^[gt]\./.test(k)).forEach(k => { if (el.checked) rf[k] = hojeIso(); else delete rf[k]; }); }
     else if (el.dataset.b) { // bloco feito: registra (ou devolve) as 2 h daquele dia
       const bl = planoDados().blocos, dia = el.dataset.b.split("#")[0];
       if (el.checked) { bl[el.dataset.b] = PLANO_BLOCO_MIN; registrarHoras(dia, el.dataset.m, PLANO_BLOCO_MIN); }
@@ -18233,10 +17661,15 @@ function paretoDados(cargo) {
   const ger = curso(K.gerais).aulas, esp = curso(K.cargos[cargo].curso).aulas, sinais = SINAIS_BANCA[K.id] || [];
   const porArea = Object.fromEntries(Object.keys(prova.areas).map(m => [m, m === "ti" ? esp : ger.filter(a => materiaDaAula(a.id) === m)]));
   const tops = [];
+  const inc = incAtiva();
   for (const m in porArea) {
     const ar = prova.areas[m], lista = porArea[m];
-    lista.forEach(a => { const s = sinais.find(([re, ms]) => ms.includes(m) && re.test(a.titulo)), custo = custoAula(a), pts = ar.q * ar.v / lista.length;
-      tops.push({ a, m, pts, custo, sinal: s ? s[2] : "", rend: pts * (s ? 1.5 : 1) / custo }); });
+    // Com a incidência Fapec, os pontos da disciplina se dividem pelos tópicos na proporção (questões já cobradas + 1);
+    // aula sem tópico do edital correspondente recebe a média da disciplina. Sem incidência, a divisão é igual.
+    const ks = lista.map(a => inc ? chaveDaAula(a) : null), ws = ks.map(k => k && FAPEC_INC.topicos[k] ? FAPEC_INC.topicos[k][0] + 1 : null);
+    const conh = ws.filter(w => w !== null), media = conh.length ? conh.reduce((s, w) => s + w, 0) / conh.length : 1, wf = ws.map(w => w ?? media), soma = wf.reduce((s, w) => s + w, 0);
+    lista.forEach((a, i) => { const s = inc ? null : sinais.find(([re, ms]) => ms.includes(m) && re.test(a.titulo)), custo = custoAula(a), pts = ar.q * ar.v * wf[i] / soma;
+      tops.push({ a, m, pts, custo, k: ks[i], inc: ks[i] && FAPEC_INC.topicos[ks[i]], sinal: s ? s[2] : "", rend: pts * (s ? 1.5 : 1) / custo }); });
   }
   tops.sort((x, y) => y.rend - x.rend || x.custo - y.custo);
   const total = tops.reduce((s, t) => s + t.pts, 0); let acc = 0;
@@ -18263,7 +17696,7 @@ function rankingReforco(cargo) {
     com.push({ ...t, d, lac: 1 - d.ok / d.n, ref: prova.areas[t.m].v * (1 - d.ok / d.n) * 100 / t.custo }); });
   return { lista: com.filter(x => x.lac > 0).sort((x, y) => y.ref - x.ref), dominados: com.filter(x => !x.lac).length, sem: sem.length };
 }
-const segCargo = (act, cargo) => `<div class="g-seg" role="group" aria-label="Cargo">${[["a", "Analista"], ["t", "Técnico"]].map(([c, l]) => `<button type="button" data-act="${act}" data-v="${c}" aria-pressed="${cargo === c}">${l}</button>`).join("")}</div>`;
+const segCargo = (act, cargo) => Object.keys(concursoAtual().cargos).length < 2 ? "" : `<div class="g-seg" role="group" aria-label="Cargo">${[["a", "Analista"], ["t", "Técnico"]].map(([c, l]) => `<button type="button" data-act="${act}" data-v="${c}" aria-pressed="${cargo === c}">${l}</button>`).join("")}</div>`;
 
 V.pareto = () => {
   const cargo = gradeDados().cargo, K = concursoAtual(), prova = provaAtual(), D = paretoDados(cargo), done = feitasConcurso();
@@ -18275,10 +17708,10 @@ V.pareto = () => {
   const rk = rankingReforco(cargo);
   const filtro = st.mtFiltro || "todos", aberta = st.mtArea || D.areas[0].m;
   const linhaTopico = t => { const d = desempenhoAula(t.a.id);
-    return `<details class="mt-top m-${t.m}"><summary><span class="mt-ord">${t.ordem}</span>${chipTemp(t.temp)}<span class="mt-tt">${esc(t.a.codigo)} · ${esc(t.a.titulo)}${done.has(t.a.id) ? ` <span class="chip ok">concluída</span>` : ""}</span>
+    return `<details class="mt-top m-${t.m}"><summary><span class="mt-ord">${t.ordem}</span>${chipTemp(t.temp)}<span class="mt-tt">${esc(t.a.codigo)} · ${esc(t.a.titulo)}${done.has(t.a.id) ? ` <span class="chip ok">concluída</span>` : ""}${t.k ? chipInc(t.k) : ""}</span>
       <span class="mt-num" title="pontos esperados na prova">${num(t.pts, 2)} pt</span><span class="mt-num" title="horas estimadas">${num(t.custo, 2)} h</span></summary>
       <div class="mt-micro">
-        <div class="mt-ev"><span><b>Rendimento:</b> ${num(t.rend, 2)} pt/h</span><span><b>Frequência em prova:</b> [VERIFICAR]</span>${t.sinal ? `<span><b>Padrão da banca:</b> ${esc(t.sinal)} (confiança baixa)</span>` : ""}<span><b>Seu desempenho:</b> ${d.n ? `${d.ok}/${d.n} acertos` : "sem diagnóstico"}</span></div>
+        <div class="mt-ev"><span><b>Rendimento:</b> ${num(t.rend, 2)} pt/h</span><span><b>Frequência em prova:</b> ${t.inc ? `${qtdQ(t.inc[0])} de ${FAPEC_INC.stats.nq} analisadas · ${INC_ROT[t.inc[2]]}` : incAtiva() ? "aula sem tópico do edital correspondente (média da disciplina)" : "[VERIFICAR]"}</span>${t.inc?.[3].length ? `<span><b>Onde caiu:</b> ${esc(t.inc[3].join("; "))}</span>` : ""}${t.sinal ? `<span><b>Padrão da banca:</b> ${esc(t.sinal)} (confiança baixa)</span>` : ""}<span><b>Seu desempenho:</b> ${d.n ? `${d.ok}/${d.n} acertos` : "sem diagnóstico"}</span></div>
         <span class="label">Camada micro · regras de alto rendimento</span>
         <ul>${t.a.k.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         <div class="tip"><b>Na prova:</b> ${esc(t.a.d)}</div>
@@ -18325,12 +17758,13 @@ V.pareto = () => {
     <p class="mt-nota">${rk.sem} tópicos sem diagnóstico · ${rk.dominados} sem erros nas últimas tentativas. O ranking mostra onde a sua lacuna custa mais pontos; não é a probabilidade de o tema cair.</p>
   </section>
 
+  ${oQueAFapecCobra()}
   <section class="pl-card"><h3>Camadas meso e micro · tópicos<small>toque no tópico para ver as regras de alto rendimento</small></h3>
     <div class="mt-ctl"><div class="tabs mt-areas" role="tablist">${D.areas.map(a => `<button role="tab" class="m-${a.m}" data-act="mt-area" data-v="${a.m}" aria-selected="${a.m === areaAtual.m}">${esc(nomeArea(a.m))}</button>`).join("")}</div>
       <div class="g-seg" role="group" aria-label="Temperatura">${[["todos", "Todos"], ["quente", "Quentes"], ["morno", "Mornos"], ["frio", "Frios"]].map(([f, l]) => `<button type="button" data-act="mt-filtro" data-v="${f}" aria-pressed="${filtro === f}">${l}</button>`).join("")}</div></div>
     <div class="mt-lista">${doArea.map(linhaTopico).join("") || `<p class="mt-nota">Nenhum tópico com esse filtro nesta disciplina.</p>`}</div>
   </section>
-  <p class="g-foot">Como é calculado (${METODO_V}, ${hojeTxt}): pontos esperados do tópico = pontos da disciplina ÷ número de tópicos; custo = horas estimadas de leitura do material, questões e revisão; rendimento = pontos × 1,5 quando há padrão observado da banca ÷ custo. Os tópicos são ordenados pelo rendimento e os pontos acumulados definem a temperatura (até 50% quente, até 80% morno, o resto frio). Não há corpus de provas oficiais auditado aqui, por isso a frequência aparece como [VERIFICAR]; os padrões da banca vêm do Raio-X Fapec (provas UFMS 2018 e 2020 e UFGD 2025) e têm confiança baixa. Confira pesos e mínimos no edital.</p>
+  <p class="g-foot">${incAtiva() ? `Como é calculado (${METODO_V}, ${hojeTxt}): os pontos da disciplina se dividem pelos tópicos na proporção das questões que a Fapec já cobrou de cada um (mais 1, para nenhum tópico ficar com zero), a partir de ${FAPEC_INC.stats.nq} questões das provas UFMS 2022 e UFGD 2025; custo = horas estimadas de leitura do material, questões e revisão; rendimento = pontos ÷ custo. Os tópicos são ordenados pelo rendimento e os pontos acumulados definem a temperatura (até 50% quente, até 80% morno, o resto frio). A ligação de cada aula com o tópico do edital é feita pelo título. Confira pesos e mínimos no edital.</p><p class="g-foot" hidden>` : ""}Como é calculado (${METODO_V}, ${hojeTxt}): pontos esperados do tópico = pontos da disciplina ÷ número de tópicos; custo = horas estimadas de leitura do material, questões e revisão; rendimento = pontos × 1,5 quando há padrão observado da banca ÷ custo. Os tópicos são ordenados pelo rendimento e os pontos acumulados definem a temperatura (até 50% quente, até 80% morno, o resto frio). Não há corpus de provas oficiais auditado aqui, por isso a frequência aparece como [VERIFICAR]; os padrões da banca vêm do Raio-X Fapec (provas UFMS 2018 e 2020 e UFGD 2025) e têm confiança baixa. Confira pesos e mínimos no edital.</p>
 </div>`;
 };
 // Aulas concluídas nas Matérias, juntando os cursos do concurso
@@ -18599,7 +18033,7 @@ function simProva(s) {
       <div class="alts">${ord.map((orig, pos) => `<label class="alt"><input type="radio" name="sim-${n}" data-sim="${n}" value="${orig}" ${resp[n] === orig ? "checked" : ""}><span class="letra">${LETRAS[pos]}</span><span>${esc(q[1][orig])}</span></label>`).join("")}</div>
       <label class="sim-flag"><input type="checkbox" data-simflag="${n}" ${flags[n] ? "checked" : ""}> Revisar depois</label></fieldset>`; }).join("");
   return `<div class="grade" id="simulado">
-  <div class="sim-topo"><div><b>${esc(sim ? nomeArea(sim.m) + " · " + sim.titulo : K.cargos[s.cargo].nome)}</b><small>${s.modo === "prova" ? "Modo prova" : "Modo estudo"} · <span id="sim-n">${nResp}</span> de ${s.itens.length} respondidas</small></div>
+  <div class="sim-topo"><div><b>${esc(sim ? nomeArea(sim.m) + " · " + sim.titulo : (K.cargos[s.cargo] || K.cargos.t).nome)}</b><small>${s.modo === "prova" ? "Modo prova" : "Modo estudo"} · <span id="sim-n">${nResp}</span> de ${s.itens.length} respondidas</small></div>
     ${s.fim ? `<span class="timer" id="sim-timer">--:--:--</span>` : ""}</div>
   <section class="pl-card"><h3>Cartão-resposta<small>toque no número para ir até a questão</small></h3>
     <div class="sim-folha">${s.itens.map((_, n) => `<button type="button" data-act="sim-ir" data-v="${n}" class="${resp[n] !== undefined ? "ok" : ""} ${flags[n] ? "flag" : ""}" id="sf-${n}">${n + 1}</button>`).join("")}</div></section>
@@ -18735,6 +18169,64 @@ function abaTreino(c, a, qs) {
     ${r === undefined ? `<div class="row"><button class="btn primary" data-act="lac-resp" data-v="${a.id}">Responder</button></div>`
       : `<div class="tip"><b>${r === q[2] ? "Correto." : "Incorreto."}</b> <b>Fundamento:</b> ${esc(q[3])}</div><div class="row"><button class="btn primary" data-act="lac-prox" data-v="${a.id}">${t.pos + 1 < t.fila.length ? "Próxima" : "Ver diagnóstico"} <span class="seta" aria-hidden="true">→</span></button></div>`}
   </div>`;
+}
+
+/* ---------- Incidência Fapec e cronograma da reta final (UFMS; vindos do plano-estudos-tecnico-ti) ----------
+   FAPEC_INC e RETA_FINAL ficam em conteudo/fapec_incidencia.js. O IFG não tem esses dados. */
+const incAtiva = () => concursoAtual().id === "ufms2026" && typeof FAPEC_INC !== "undefined";
+const INC_ROT = { a: "alta", m: "média", b: "baixa", z: "sem registro" };
+const incDe = k => incAtiva() ? FAPEC_INC.topicos[k] || null : null;
+const qtdQ = n => n + (n === 1 ? " questão" : " questões");
+const chipInc = k => { const x = incDe(k); if (!x) return "";
+  return `<span class="inc inc-${x[2]}" title="${esc(x[3].length ? "Provas Fapec: " + x[3].join("; ") : "Nenhuma questão nas provas analisadas")}">Fapec ${INC_ROT[x[2]]}${x[0] ? " · " + qtdQ(x[0]) : ""}</span>`; };
+const textoTopico = k => { const p = k.split("."), tipo = p[0], area = gradeAreas(tipo).find(a => a.key === p.slice(0, -1).join(".")); return area?.items[Number(p.at(-1)) - 1]?.[0] || k; };
+// Aula → tópico do edital mais parecido, na mesma matéria (Gerais) ou na mesma área (Específicas); null se a semelhança for fraca
+const chaveAulaCache = {};
+function chaveDaAula(a) {
+  const ch = concursoAtual().id + a.id; if (ch in chaveAulaCache) return chaveAulaCache[ch];
+  const m = materiaDaAula(a.id), pref = m === "ti" ? "t." + a.codigo.split(".")[0] + "." : "g." + m + ".";
+  const tipo = m === "ti" ? "t" : "g", pa = palavras(a.titulo); let best = null, nota = 0;
+  gradeAreas(tipo).forEach(ar => ar.items.forEach(([txt], j) => { const k = ar.key + "." + (j + 1); if (!k.startsWith(pref)) return;
+    const pk = palavras(txt); let c = 0; pa.forEach(w => { if (pk.has(w)) c++; }); const s = c / Math.min(pa.size || 1, pk.size || 1); if (s > nota) { nota = s; best = k; } }));
+  return (chaveAulaCache[ch] = nota >= .2 ? best : null);
+}
+function oQueAFapecCobra() {
+  if (!incAtiva()) return "";
+  const S = FAPEC_INC.stats, T = FAPEC_INC.topicos, todos = Object.entries(T);
+  const top = todos.filter(([, x]) => x[0]).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0]).slice(0, 12);
+  const nunca = todos.filter(([, x]) => x[2] === "z");
+  const areas = [...Object.entries(S.ger).map(([m, n]) => [nomeArea(m), n, "g"]), ...S.areaT.map(a => [a.t, a.n, "ti"])].sort((a, b) => b[1] - a[1]);
+  const maxA = Math.max(...areas.map(a => a[1]));
+  return `<section class="pl-card fc-card"><h3>O que a Fapec cobra<small>${S.nq} questões de provas anteriores ligadas aos tópicos do edital</small></h3>
+    <div class="fc-grid">
+      <div><span class="label">Por área</span><div class="fc-barras">${areas.map(([t, n, g]) => `<div class="fc-b ${g === "g" ? "fc-g" : ""}"><span>${esc(t)}</span><i style="width:${Math.round(n * 100 / maxA)}%"></i><b>${n}</b></div>`).join("")}</div></div>
+      <div><span class="label">Tópicos mais cobrados</span><ol class="fc-top">${top.map(([k, x]) => `<li><span>${esc(textoTopico(k))}</span>${chipInc(k)}</li>`).join("")}</ol></div>
+    </div>
+    <details class="fc-mais"><summary>${nunca.length} tópicos do edital sem registro nas provas analisadas</summary><ul>${nunca.map(([k]) => `<li>${esc(textoTopico(k))}</li>`).join("")}</ul>
+      <p class="mt-nota" style="padding:6px 0 0">“Sem registro” quer dizer que não há histórico, não que o tópico não caia: o edital de 2026 trouxe temas novos.</p></details>
+    <details class="fc-mais"><summary>${S.nfora} questões das provas antigas sobre assuntos fora do edital 2026</summary><ul>${S.FORA.map(f => `<li>${esc(f.x)}: ${qtdQ(f.n)}</li>`).join("")}</ul></details>
+    <p class="mt-nota">Provas analisadas: UFMS 2022 (${S.nq22} questões: Infra e Redes, Segurança, Analista Dev e prova geral) e UFGD 2025 (${S.nq25} questões). A ligação de cada questão com o tópico do edital é uma classificação aproximada, feita a partir dos enunciados.</p>
+  </section>`;
+}
+function retaFinalHtml(abertos) {
+  if (!incAtiva() || typeof RETA_FINAL === "undefined") return "";
+  const hoje = hojeIso(), dias = RETA_FINAL.dias, done = gradeDados().done, rf = (P.reta ||= {});
+  if (hoje > dias.at(-1).d) return "";
+  const feito = k => /^[gt]\./.test(k) ? !!done[k] : !!rf[k], tkFeito = tk => tk.k.every(feito);
+  const alvo = (dias.find(d => d.d >= hoje && d.blocks.length) || dias[0]).d;
+  const ROT_S = { esp: "Específicas", pt: "Português", leg: "Legislação", rl: "Raciocínio Lógico", en: "Inglês", sim: "Simulado", rev: "Revisão" };
+  const totalTk = dias.reduce((s, d) => s + d.blocks.reduce((t, b) => t + b.tk.length, 0), 0), feitosTk = dias.reduce((s, d) => s + d.blocks.reduce((t, b) => t + b.tk.filter(tkFeito).length, 0), 0);
+  return `<section class="pl-card rf"><h3>Reta final Fapec · ${ddmm(dias[0].d)} a ${ddmm(dias.at(-1).d)}<small>${feitosTk} de ${totalTk} tarefas feitas · simulados em 19/12 e 09/01</small></h3>
+    <p class="mt-nota" style="padding-top:2px">Cronograma dia a dia para o Técnico em TI, montado sobre a rotina semanal e a incidência da Fapec. Marcar uma tarefa de tópico marca o tópico no Conteúdo programático.</p>
+    <div class="rf-dias">${dias.map(d => { const tks = d.blocks.flatMap(b => b.tk), n = tks.filter(tkFeito).length, aberto = abertos ? abertos.has(d.d) : d.d === alvo;
+      return `<details class="rf-dia${d.d === hoje ? " rf-hoje" : ""}${d.d < hoje ? " rf-passado" : ""}${tks.length && n === tks.length ? " rf-ok" : ""}" data-d="${d.d}" ${aberto ? "open" : ""}>
+        <summary><b>${esc(d.w)} ${ddmm(d.d)}</b><span class="rf-tt">${d.d === hoje ? `<span class="chip ok">hoje</span> ` : ""}${esc(d.ti || [...new Set(d.blocks.map(b => b.ti))].join(" · ") || d.note || "")}</span>${tks.length ? `<span class="rf-n">${n}/${tks.length}</span>` : `<span class="rf-n">folga</span>`}</summary>
+        ${d.note && d.blocks.length ? `<p class="rf-nota">${esc(d.note)}</p>` : ""}
+        ${d.blocks.map(b => `<div class="rf-bloco rf-${b.s}"><div class="rf-bh"><span class="rf-mat">${ROT_S[b.s] || esc(b.s)}</span><b>${esc(b.tm)}</b> ${esc(b.ti)} <small>${b.min} min</small></div>
+          ${b.tk.map(tk => `<label class="g-item${tkFeito(tk) ? " g-done" : ""}"><input type="checkbox" data-reta="${esc(tk.k.join(","))}" ${tkFeito(tk) ? "checked" : ""}>${selo}
+            <span class="g-txt"><span class="g-main">${esc(tk.x)}</span><span class="rf-meta">${tk.m ? tk.m + " min" : ""}${tk.k.filter(k => /^[gt]\./.test(k)).map(chipInc).join("")}</span>${tk.note ? `<small class="rf-nota">${esc(tk.note)}</small>` : ""}</span></label>`).join("")}</div>`).join("")}
+      </details>`; }).join("")}</div>
+  </section>`;
 }
 
 /* =================== Telas do professor =================== */
