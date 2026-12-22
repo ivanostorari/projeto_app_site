@@ -871,6 +871,17 @@ b.mt-num { font-size: 15px; color: var(--ink); }
 .rf-meta { display: block; font-size: 11.5px; color: var(--mute); margin-top: 2px; }
 .rf-meta .inc:first-child { margin-left: 6px; }
 .rf-nota { display: block; font-size: 12px; color: var(--mute); padding: 2px 12px 6px; }
+/* Videoaulas e PDFs */
+.va-mat { margin-top: 10px; padding: 0; overflow: hidden; }
+.va-mat > summary { display: flex; justify-content: space-between; gap: 10px; padding: 14px 18px; cursor: pointer; list-style: none; }
+.va-mat > summary::-webkit-details-marker { display: none; }
+.va-mat[open] > summary { border-bottom: 1px solid var(--line); }
+.va-mat .file { margin: 8px 14px; }
+.va-row { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.va-row:last-child { border-bottom: 0; }
+.va-tit { min-width: 0; }
+.va-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.va-link { flex: 1 1 220px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
 </style>
 
 <div class="app">
@@ -16549,7 +16560,7 @@ setInterval(() => {
    Estado da tela em "st" (view, curso aberto, aba...). Qualquer ação muda "st" e chama render(). */
 const NAV = {
   // Fórum ("Dúvidas") e certificados ("Verificar certificado") estão fora desta versão; as telas continuam no código
-  aluno: [["inicio", "Visão geral"], ["grade", "Conteúdo programático"], ["pareto", "Prioridades 80/20"], ["estudos", "Plano de estudos"], ["catalogo", "Matérias"], ["revisoes", "Revisões"], ["erros", "Caderno de erros"], ["simulado", "Simulados"], ["conta", "Minha conta"]],
+  aluno: [["inicio", "Visão geral"], ["grade", "Conteúdo programático"], ["estudos", "Plano de estudos"], ["catalogo", "Matérias"], ["videoaulas", "Videoaulas"], ["pdfs", "PDFs"], ["revisoes", "Revisões"], ["erros", "Caderno de erros"], ["simulado", "Simulados"], ["pareto", "Prioridades 80/20"], ["conta", "Minha conta"]],
   prof: [["painel", "Painel da turma"], ["materiais", "Materiais"], ["conta", "Minha conta"]],
 };
 const FORA_DO_CONCURSO = ["conta", "privacidade"]; // telas que não dependem do concurso (ficam fora dos grupos do menu)
@@ -17706,6 +17717,53 @@ function rankingReforco(cargo) {
 }
 const segCargo = (act, cargo) => Object.keys(concursoAtual().cargos).length < 2 ? "" : `<div class="g-seg" role="group" aria-label="Cargo">${[["a", "Analista"], ["t", "Técnico"]].map(([c, l]) => `<button type="button" data-act="${act}" data-v="${c}" aria-pressed="${cargo === c}">${l}</button>`).join("")}</div>`;
 
+
+/* =================== Videoaulas e PDFs ===================
+   Videoaulas: para cada tópico, o aluno cola o link da videoaula que escolheu (fica salvo no navegador, por concurso)
+   e tem um atalho de busca no YouTube. PDFs: todos os PDFs do concurso num só lugar, por matéria. */
+const linkValido = u => /^https:\/\/[^\s"'<>]+$/i.test(u.trim());
+const buscaYoutube = (a, k) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${a.titulo} ${k.banca || "concurso"}`.replace(/\s+/g, " "));
+function seletorCursoMat(chave) {
+  const K = concursoAtual(), cs = cursosDoConcurso();
+  const c = cs.find(x => x.id === st[chave]) || cs[0]; st[chave] = c.id;
+  return { c, K, cs, html: `<div class="g-seg" role="group" aria-label="Parte da prova" style="margin:16px 0 6px">${cs.map(x =>
+    `<button type="button" data-act="sel-curso" data-v="${chave}|${x.id}" aria-pressed="${x === c}">${x.id === K.gerais ? "Conhecimentos Gerais" : "Específicos · " + esc(x.curto)}</button>`).join("")}</div>` };
+}
+V.videoaulas = () => {
+  const { c, K, html } = seletorCursoMat("vaCurso"), vs = P.videos ||= {};
+  const tot = c.aulas.length, com = c.aulas.filter(a => vs[a.id]).length;
+  const linha = a => { const u = vs[a.id];
+    return `<div class="va-row"><span class="ct-cod">${esc(a.codigo)}</span><span class="va-tit">${esc(a.titulo)}</span>
+      <span class="va-acoes">${u ? `<a class="btn sm primary" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Assistir</a><button class="btn sm" data-act="video-tirar" data-v="${a.id}">Trocar</button>`
+        : `<input class="va-link" type="url" inputmode="url" placeholder="Cole o link da videoaula" aria-label="Link da videoaula de ${esc(a.titulo)}" data-video="${a.id}">`}
+      <a class="btn sm" href="${buscaYoutube(a, K)}" target="_blank" rel="noopener noreferrer">Buscar no YouTube</a></span></div>`; };
+  return `<div class="grade" id="videoaulas">
+  <header class="g-hero h-cursos"><div class="g-kick">${esc(K.nome)} · videoaulas</div><h1>Videoaulas</h1>
+    <p>Para cada tópico do edital, busque a videoaula no YouTube e cole aqui o link da que você escolheu. O link fica salvo neste navegador e o botão Assistir abre a aula.</p>
+    <div class="g-hero-row"><div class="g-count"><b>${com}</b><span>de ${tot} tópicos<br>com videoaula</span></div></div></header>
+  ${html}
+  ${c.mods.map(m => { const n = m.aulas.filter(a => vs[a.id]).length;
+    return `<details class="g-area va-mat" ${st.vaAberta === m.cod ? "open" : ""} data-mat="${esc(m.cod)}"><summary><b>${esc(m.titulo)}</b><span class="muted small">${n}/${m.aulas.length} com videoaula</span></summary>
+      ${m.aulas.map(linha).join("")}</details>`; }).join("")}
+  </div>`;
+};
+V.pdfs = () => {
+  const { c, K, html } = seletorCursoMat("pdfCurso"), gerais = listaMateriais(c).filter(m => !/^Bloco /.test(m.titulo));
+  const completas = [...new Map(c.aulas.map(a => secaoApostila(c, a)).filter(x => x && x.completa).map(x => [x.completa, x.titulo])).entries()];
+  const item = (t, href, info) => `<div class="file"><span class="fico">PDF</span><div style="min-width:0"><b>${esc(t)}</b>${info ? `<div class="muted small">${esc(info)}</div>` : ""}</div><a class="btn sm" href="${esc(href)}" target="_blank" rel="noopener">Abrir PDF</a></div>`;
+  const mats = c.mods.map(m => { const ts = APOSTILA_NO_SITE ? m.aulas.map(a => [a, secaoApostila(c, a)]).filter(([, s]) => s) : [];
+    const n = ts.length + (c.semPdfBloco ? 0 : 1);
+    return n ? `<details class="g-area va-mat"><summary><b>${esc(m.titulo)}</b><span class="muted small">${n} PDF${n > 1 ? "s" : ""}</span></summary>
+      ${c.semPdfBloco ? "" : item(`Bloco ${m.cod} completo`, pdfDoBloco(c, m), "resumos, flashcards, questões e gabarito comentado")}
+      ${ts.map(([a, s]) => item(`${a.codigo} ${a.titulo}`, s.arquivo, s.nova ? "aula da apostila" : "seção da apostila")).join("")}</details>` : ""; }).join("");
+  return `<div class="grade" id="pdfs">
+  <header class="g-hero h-cursos"><div class="g-kick">${esc(K.nome)} · PDFs</div><h1>PDFs</h1>
+    <p>Todos os PDFs do concurso num só lugar: apostilas completas, o PDF de cada bloco e a aula de cada tópico.</p></header>
+  ${html}
+  ${completas.length || gerais.length ? `<section class="card"><h2>Apostilas completas</h2>${completas.map(([u, t]) => item(t + " (completa)", u, "apostila nova")).join("")}${gerais.map(m => item(m.titulo, m.arquivo, m.info)).join("")}</section>` : ""}
+  ${mats || `<section class="card"><p class="muted">Ainda não há PDFs para esta parte do edital. Quando forem publicados, aparecem aqui.</p></section>`}
+  </div>`;
+};
 V.pareto = () => {
   const cargo = gradeDados().cargo, K = concursoAtual(), prova = provaAtual(), D = paretoDados(cargo), done = feitasConcurso();
   const porTemp = t => D.tops.filter(x => x.temp === t), hojeTxt = dataBr(new Date());
@@ -18750,6 +18808,8 @@ document.addEventListener("click", e => {
     case "cat-aba": st.catAba = v; st.busca = ""; break;
     case "cat-cargo": st.catCargo = v; st.busca = ""; break;
     case "cat-mod": { const [cid, cod] = v.split("|"); st.catMod[cid] = cod; st.busca = ""; break; }
+    case "sel-curso": { const [k, id] = v.split("|"); st[k] = id; break; }
+    case "video-tirar": delete (P.videos ||= {})[v]; salvar(); st.vaAberta = aulaPorId(v) && curso(v.split(":")[0]).mods.find(m => m.aulas.some(a => a.id === v))?.cod; break;
     case "aba-aula": st.abaAula = v; st.recemAbaAula = true; break;
     case "flash-virar": st.flash[v].virado = !st.flash[v].virado; { const el = b; el.classList.toggle("virado"); el.setAttribute("aria-label", el.classList.contains("virado") ? "Mostrar a pergunta" : "Mostrar a resposta"); } return; // gira sem redesenhar
     case "flash-ir": { const [id, d] = v.split("|"), f = st.flash[id]; f.i = Math.max(0, f.i + Number(d)); f.virado = false; st.recemAbaAula = true; break; }
@@ -18858,6 +18918,9 @@ document.addEventListener("change", e => {
   if (e.target.id === "er-mat") { st.erMat = e.target.value; return render(); }
   if (e.target.dataset.sim !== undefined && simDe()) { simDe().resp[e.target.dataset.sim] = Number(e.target.value); salvar(); $("#sf-" + e.target.dataset.sim)?.classList.add("ok"); const n = $("#sim-n"); if (n) n.textContent = Object.keys(simDe().resp).length; return; }
   if (e.target.dataset.simflag !== undefined && simDe()) { const k = e.target.dataset.simflag; (simDe().flags ||= {})[k] = e.target.checked; salvar(); $("#sf-" + k)?.classList.toggle("flag", e.target.checked); return; }
+  if (e.target.dataset.video) { const id = e.target.dataset.video, u = e.target.value.trim(); if (!u) return;
+    if (!linkValido(u)) { toast("Cole um link que comece com https://"); return; }
+    (P.videos ||= {})[id] = u; salvar(); st.vaAberta = e.target.closest(".va-mat")?.dataset.mat; toast("Videoaula salva."); return render(); }
   if (e.target.dataset.pdf && e.target.files[0]) { guardarApostila(e.target.dataset.pdf, e.target.files[0]); return; }
   if (e.target.id === "painel-curso") { st.painelCurso = e.target.value; return render(); }
   if (e.target.id === "acelerar") {
