@@ -632,13 +632,11 @@ body.modo-impressao { background: #fff; color: #11191D; font: 10.5pt/1.55 "Plus 
 .stats .stat:nth-child(1) { --sc: #0d7a6f; } .stats .stat:nth-child(2) { --sc: #2f7fb5; } .stats .stat:nth-child(3) { --sc: #e4572e; }
 
 /* Matérias do plano e das horas: uma cor fixa para cada (a mesma no plano, no gráfico e na legenda) */
-.grade { --m-ti: #2a78d6; --m-rl: #eb6834; --m-leg: #1baf7a; --m-pt: #eda100; --m-en: #e87ba4; --m-inf: #8b5cf6; --m-hg: #6b8e23; --m-crim: #b4235a; --m-dir: #4b5563; }
+.grade { --m-ti: #2a78d6; --m-rl: #eb6834; --m-leg: #1baf7a; --m-pt: #eda100; --m-en: #e87ba4; --m-inf: #8b5cf6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grade { --m-ti: #3987e5; --m-rl: #d95926; --m-leg: #199e70; --m-pt: #c98500; --m-en: #d55181; --m-inf: #9a6cf8; } }
 :root[data-theme="dark"] .grade { --m-ti: #3987e5; --m-rl: #d95926; --m-leg: #199e70; --m-pt: #c98500; --m-en: #d55181; --m-inf: #9a6cf8; }
 .m-ti { --k: var(--m-ti); } .m-rl { --k: var(--m-rl); } .m-leg { --k: var(--m-leg); } .m-pt { --k: var(--m-pt); } .m-en { --k: var(--m-en); } .m-inf { --k: var(--m-inf); }
-.m-hg { --k: var(--m-hg); } .m-crim { --k: var(--m-crim); } .m-dir { --k: var(--m-dir); }
-:root[data-theme="dark"] .grade { --m-hg: #9bc34a; --m-crim: #e0517f; --m-dir: #9aa4b2; }
-.m-ti, .m-rl, .m-leg, .m-pt, .m-en, .m-inf, .m-hg, .m-crim, .m-dir { --k-soft: color-mix(in srgb, var(--k) 15%, var(--surface)); --k-ink: color-mix(in srgb, var(--k) 55%, var(--fg)); }
+.m-ti, .m-rl, .m-leg, .m-pt, .m-en, .m-inf { --k-soft: color-mix(in srgb, var(--k) 15%, var(--surface)); --k-ink: color-mix(in srgb, var(--k) 55%, var(--fg)); }
 .m-pt .g-box svg { stroke: #0b0b0b; }
 .g-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 2px 0; font-size: 12.5px; color: var(--mute); }
 .g-leg span { display: inline-flex; align-items: center; gap: 6px; }
@@ -873,8 +871,6 @@ b.mt-num { font-size: 15px; color: var(--ink); }
 .rf-meta { display: block; font-size: 11.5px; color: var(--mute); margin-top: 2px; }
 .rf-meta .inc:first-child { margin-left: 6px; }
 .rf-nota { display: block; font-size: 12px; color: var(--mute); padding: 2px 12px 6px; }
-.vazio-aula { padding: 16px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: var(--sunk); display: grid; gap: 6px; }
-.vazio-aula p { color: var(--muted); font-size: 14px; }
 </style>
 
 <div class="app">
@@ -936,8 +932,6 @@ const TI = [];
 const ANALISTA = [];
 const IFG_GERAIS = [];
 const IFG_TI = [];
-const PCTO_GERAIS = [];
-const PCTO_TI = [];
 const QUESTOES = {};
 const MATERIAL = {};
 // Língua Portuguesa — resumos de estudo escritos para a plataforma, organizados pelos tópicos da apostila.
@@ -4160,446 +4154,6 @@ REF("9.4", "analista:10.4", "Riscos e boas práticas no uso de IA generativa"),
   "Cuidados: informar ao cidadão que ele fala com uma máquina, oferecer canal humano, não inserir dados pessoais ou sigilosos em ferramentas sem contrato e registrar as interações.",
   "Avaliação contínua: medir acertos, revisar respostas sensíveis e atualizar a base de conhecimento."],
  "Para respostas confiáveis em órgão público, a técnica citada é a RAG: o chatbot responde a partir dos documentos oficiais, e não só do que o modelo “lembra”."],
-]]);
-
-// Conteúdo programático do Concurso PC-TO 2027 — Perito Oficial de Polícia Civil, Área 3 (Ciências da Computação,
-// Engenharia da Computação, Sistemas de Informação). Edital nº 1 – PCTO – Perito Oficial, de 17/12/2026, banca Cebraspe,
-// item 19 (objetos de avaliação). Prova objetiva P1 (conhecimentos gerais, 30 questões) e P2 (específicos, 50 questões),
-// 1 ponto cada, mínimo de 40 de 80 pontos; P3 discursiva com 2 questões de 15 pontos.
-// Não mude a ordem dos itens: a marcação do aluno é guardada pela posição (ex.: "t.3.2" = área 3, item 2).
-const PCTO_GRADE_GERAIS = [
-{
-"id": "hg",
-"t": "História e Geografia do Tocantins",
-"sub": "3 questões · 1 ponto cada",
-"items": [
-"Movimento separatista",
-"O processo de criação do Estado de Tocantins",
-"Organização política e territorial (Divisão política e regiões administrativas)",
-"Patrimônio histórico e cultural",
-"Símbolos do Tocantins",
-"Clima, vegetação, hidrografia e relevo",
-"Dinâmica populacional (Migração e estrutura etária)",
-"Povos indígenas e comunidades quilombolas",
-"Matriz produtiva (Atividades extrativas; Agricultura empresarial; Atividades industriais)",
-"Matriz energética",
-"A questão ambiental",
-"Unidades de conservação",
-"Atualidades: economia, política e desenvolvimento"
-]
-},
-{
-"id": "leg",
-"t": "Legislação Especial",
-"sub": "4 questões · 1 ponto cada",
-"items": [
-"Lei nº 3.461/2019 (Dispõe sobre o Estatuto dos Servidores da Polícia Civil do Estado do Tocantins)",
-"Lei nº 2.887/2014 (Dispõe sobre o Plano de Cargos, Carreira e Subsídios dos Peritos Oficiais da Polícia Civil do Estado do Tocantins)"
-]
-},
-{
-"id": "pt",
-"t": "Língua Portuguesa",
-"sub": "8 questões · 1 ponto cada",
-"items": [
-"Compreensão e interpretação de textos de gêneros variados",
-"Reconhecimento de tipos e gêneros textuais",
-"Domínio da ortografia oficial",
-"Domínio dos mecanismos de coesão textual (Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual; Emprego de tempos e modos verbais)",
-"Domínio da estrutura morfossintática do período (Emprego das classes de palavras; Relações de coordenação entre orações e entre termos da oração; Relações de subordinação entre orações e entre termos da oração; Emprego dos sinais de pontuação; Concordância verbal e nominal; Regência verbal e nominal; Emprego do sinal indicativo de crase; Colocação dos pronomes átonos)",
-"Reescrita de frases e parágrafos do texto (Significação das palavras; Substituição de palavras ou de trechos de texto; Reorganização da estrutura de orações e de períodos do texto; Reescrita de textos de diferentes gêneros e níveis de formalidade)",
-"Correspondência oficial (conforme Manual de Redação da Presidência da República) (Aspectos gerais da redação oficial; Finalidade dos expedientes oficiais; Adequação da linguagem ao tipo de documento; Adequação do formato do texto ao gênero)"
-]
-},
-{
-"id": "crim",
-"t": "Noções de Criminalística e Medicina Legal",
-"sub": "3 questões · 1 ponto cada",
-"items": [
-"Conceitos básicos em Criminalística (Inter-relação entre os Conceitos de Ciências Forenses, Criminalística e Perícia; Perícia criminal e civil; Vestígio, Evidência e Indício; Teoria dos vestígios (Princípio de Locard); Classificação dos vestígios quanto a sua natureza; Vestígios Biológicos 1.5.2 Vestígios Físicos 1.5.3 Vestígios Químicos 1.5.4 Vestígios Morfológicos 1.5.5 Microvestígios; Relação dos vestígios com os fatos e com o autor; Fotografia Pericial; Legislação aplicada às fotografias periciais oficiais; Princípios e técnicas de fotografia na Criminalística)",
-"Noções sobre as principais áreas da Criminalística Moderna e exames realizados",
-"Locais de crime (Definição de Local de crime; O local como fonte de informação; Isolamento e preservação de locais de crime; Processamento pericial de locais de crime 3.4.1 Busca de vestígios; Documentação do local (Fixação); Coleta de vestígios; Acondicionamento e transporte de vestígios; Liberação do local; Locais de crime contra a vida; O exame perinecriscópico; Tanatologia forense; Sinais de morte; Cronotanatognose e alterações cadavéricas; Traumatologia Forense aplicada à locais de crime; Lesões produzidas por agentes mecânicos, físicos e físico-químicos)",
-"Balística Forense (Conceito de arma de fogo; Calibre real e nominal das armas de fogo; Identificação das armas de fogo; O cartucho de munição e seus elementos; Resíduos do tiro; Efeitos do tiro e distância do tiro)",
-"Princípios e elementos de um Laudo Pericial (Objetivos principais a buscar)",
-"Avanços e perspectivas de futuro em Ciências Forenses (Rastreabilidade de metais preciosos; Análise de isótopos como ferramenta para resposta a questões forenses; Banco de dados em Criminalística; Banco de Perfis Genéticos 6.3.2 Banco de Perfis Balísticos)"
-]
-},
-{
-"id": "dir",
-"t": "Noções de Direito Penal e Processual Penal",
-"sub": "8 questões · 1 ponto cada",
-"items": [
-"Princípios básicos",
-"Aplicação da lei penal (A lei penal no tempo e no espaço; Tempo e lugar do crime; Territorialidade e extraterritorialidade da lei penal)",
-"O fato típico e seus elementos (Crime consumado e tentado; Ilicitude e causas de exclusão; Excesso punível)",
-"Crimes contra a pessoa",
-"Crimes contra o patrimônio",
-"Crimes contra a fé pública",
-"Crimes contra a Administração Pública",
-"Inquérito policial (Histórico, natureza, conceito, finalidade, características, fundamento, titularidade, grau de cognição, valor probatório, formas de instauração, notitia criminis, delatio criminis, procedimentos investigativos, indiciamento, garantias do investigado; conclusão)",
-"Prova (Exame do corpo de delito e perícias em geral; Perícias regulamentadas no CPP; Requisição de perícia; Formalidades e obrigações impostas ao perito; Nova perícia e atuação do Assistente técnico; Cadeia de custódia da prova; Conceito de cadeia de custódia; Importância da cadeia de custódia; Etapas da cadeia de custódia; Atores envolvidos com a cadeia de custódia; Efeitos jurídicos da inobservância da cadeia de custódia da prova pericial; Requisitos e ônus da prova; Nulidade da prova; Documentos de prova; Reconhecimento de pessoas e coisas; Acareação; Indícios; Busca e apreensão)",
-"Restrição de liberdade (Prisão em flagrante)",
-"Função pericial do Estado e a perícia no contexto processual brasileiro (Polícias Científicas Estaduais)",
-"Lei nº 12.030, de 17 de setembro de 2009 e suas alterações"
-]
-},
-{
-"id": "rl",
-"t": "Raciocínio Lógico e Científico",
-"sub": "4 questões · 1 ponto cada",
-"items": [
-"Estruturas lógicas; lógica de argumentação; lógica sentencial ou proposicional",
-"Princípios de contagem e probabilidade; raciocínio dedutivo, indutivo e abdutivo",
-"Método científico; conhecimento científico; pensamento crítico, lateral e vertical",
-"Fatos, leis e teorias científicas; formulação, teste e validação de hipóteses; observação científica",
-"Análise e interpretação de dados e evidências; análise de causalidade; correlação; falácias argumentativas; heurísticas; vieses cognitivos e de pesquisa; objetividade, verificabilidade, reprodutibilidade e falseabilidade científica"
-]
-}
-];
-const PCTO_GRADE_T = [
-{
-"t": "Fundamentos da computação",
-"items": [
-"Organização e arquitetura de computadores",
-"Sistemas operacionais: arquiteturas e componentes (Kernel; Gerenciador de memória; Gerenciador de arquivos; Gerenciador de E/S; Middleware)",
-"Processadores (Arquiteturas paralelas: Multiprocessamento e Multicore; Hyper-Threading; GPUs: arquitetura CUDA e aplicações em processamento vetorial)",
-"Sistemas Distribuídos (Modelos de memória compartilhada)",
-"Tecnologias de virtualização: emuladores, máquinas virtuais, contêineres",
-"RAID: tipos, características e aplicações",
-"Sistemas de arquivos NTFS, FAT32, exFAT, EXT3, EXT4, XFS: características, organização e metadados",
-"Computação quântica: conceitos envolvidos"
-]
-},
-{
-"t": "Bancos de dados",
-"items": [
-"Arquitetura, modelos lógicos e representação física",
-"Bancos de dados multidimensionais: conceitos envolvidos",
-"SGBDs relacionais (SQLite)",
-"Linguagem de consulta estruturada (SQL)",
-"Transações: características e análise de logs",
-"NOSQL"
-]
-},
-{
-"t": "Engenharia reversa de software",
-"items": [
-"Técnicas e ferramentas de descompilação de programas",
-"Debuggers",
-"Análise de código malicioso: vírus, backdoors, keyloggers, worms e outros",
-"Ofuscação de código",
-"Compactadores de código executável",
-"Malware polimórfico",
-"Técnicas de sandboxing",
-"Linguagem Assembly"
-]
-},
-{
-"t": "Linguagens de programação",
-"items": [
-"Noções de linguagens de programação orientadas a objetos: objetos, classes, herança, polimorfismo, sobrecarga de métodos",
-"Noções de linguagens procedurais: tipos de dados elementares e estruturados, funções e procedimentos",
-"Estruturas de controle de fluxo de execução",
-"Montadores, compiladores, ligadores e interpretadores",
-"Linguagens C, Java, Javascript e Python",
-"Desenvolvimento Web: HTML, XML, JSON, APIs REST/GraphQL",
-"Análise estática de código fonte: SonarQube"
-]
-},
-{
-"t": "Estruturas de dados e algoritmos",
-"items": [
-"Estruturas de dados: listas, filas, pilhas e árvores",
-"Métodos de acesso, busca, inserção e ordenação em estruturas de dados",
-"Complexidade de algoritmos",
-"Autômatos determinísticos e não-determinísticos"
-]
-},
-{
-"t": "Redes de computadores",
-"items": [
-"Tipos, tecnologias e topologias de redes de computadores",
-"Técnicas básicas de comunicação",
-"Técnicas de comutação de circuitos, pacotes e células",
-"Elementos de interconexão: gateways, hubs, repetidores, bridges, switches, roteadores",
-"Arquiteturas e protocolos de redes (Modelo OSI e arquitetura TCP/IP; Arquitetura cliente-servidor; Ethernet; Redes peer-to-peer (P2P); Comunicação sem fio: padrões 802.11, Bluetooth; Redes móveis de dados (celular); Protocolos IP, TCP, UDP, SCTP, ARP, TLS, SSL, OSPF, BGP, DNS, DHCP, ICMP, FTP, SFTP, SSH, HTTP, HTTPS, SMTP, IMAP, POP3)",
-"Redes TOR",
-"Computação em nuvem"
-]
-},
-{
-"t": "Segurança da informação",
-"items": [
-"Normas NBR ISO/IEC nº 27001:2022 e nº 27002:2022",
-"Desenvolvimento seguro de aplicações: SDL, CLASP e OWASP Top 10",
-"Segurança de contêineres: Docker, Kubernetes e runtime security",
-"Autenticação e Autorização: características, fundamentos e conceitos envolvidos (Single Sign-On (SSO), SAML, OAuth 2.0, OpenId Connect (OIDC); Biometria comportamental, reconhecimento facial, análise de íris, voz, impressão digital; Protocolos de autenticação sem senha: FIDO2/WebAuthn; Múltiplos Fatores de Autenticação (MFA))",
-"Malware: vírus, keylogger, trojan, spyware, backdoor, worms, rootkit, adware, fileless, ransomware",
-"OSINT",
-"Esteganografia",
-"Recuperação de dados (Principais técnicas de recuperação de arquivos apagados em sistemas de arquivos; Ambientes de nuvem: AWS, Azure e Google Cloud)"
-]
-},
-{
-"t": "Segurança de redes de computadores",
-"items": [
-"Firewall, sistemas de prevenção e detecção de intrusão (IPS e IDS), antivírus, EDR, XDR, SOAR, SIEM, NAT, proxy, VPN",
-"Protocolos IPSEC, DNSSEC, DMARC, DKIM, SPF",
-"Monitoramento e análise de tráfego: sniffers, traffic shaping",
-"Segurança de redes sem fio: EAP, WEP, WPA, WPA2, WPA3, autenticação baseada em contexto, protocolo 802.1X",
-"Ataques a redes de computadores (DoS, DDoS, botnets, phishing, zero-day exploits, ping da morte, UDP Flood, MAC flooding, IP spoofing, ARP spoofing, buffer overflow, SQL injection, Cross-Site Scripting (XSS), DNS Poisoning; MITRE ATT&CK)",
-"Frameworks de segurança da informação e segurança cibernética: CIS Controls e NIST CyberSecurity Framework (CSF)",
-"Ameaças persistentes avançadas (APTs)"
-]
-},
-{
-"t": "Criptografia",
-"items": [
-"Sistemas criptográficos simétricos e assimétricos",
-"Certificação digital",
-"Modos de operação de cifras",
-"Algoritmos RSA, AES, ECC, IDEA, Twofish, Blowfish, 3DES e RC4",
-"Protocolo Diffie–Hellman",
-"Hashes criptográficos: algoritmos MD5, SHA-1, SHA-2, SHA-3, colisões",
-"Técnicas: força bruta, criptoanálise, canal lateral, ataques de texto conhecido/escolhido, Man-in-the-Middle (MITM)",
-"Protocolo Signal",
-"Blockchain",
-"Criptomoedas"
-]
-},
-{
-"t": "Sistema Operacional Windows",
-"items": [
-"Sistemas Windows: 10/11, Server 2019/2022",
-"Gerenciamento de usuários e permissões de acesso",
-"Log de eventos do Windows",
-"Registro do Windows"
-]
-},
-{
-"t": "Sistema Operacional Linux",
-"items": [
-"Características do sistema operacional Linux",
-"Gerenciamento de usuários e permissões de acesso",
-"Configuração, administração e logs de sistema e de serviços: proxy, correio eletrônico, servidor Web, servidor de arquivos",
-"Shell e comandos"
-]
-},
-{
-"t": "Sistemas operacionais móveis: Android e iOS",
-"items": [
-"Arquitetura",
-"Segurança: modelos de permissão, sandboxing, criptografia de dados",
-"Gerenciamento de memória e processos",
-"Sistemas de arquivos"
-]
-},
-{
-"t": "Governança de TI e Legislação aplicada",
-"items": [
-"ITIL 4: características gerais",
-"Contratações de TI: Lei 14.133/2021, Instrução Normativa SGD/ME nº 94/2022",
-"Marco Civil da Internet (Lei nº 12.965/2014): Responsabilidades de provedores e coleta de logs"
-]
-},
-{
-"t": "Inteligência Artificial",
-"items": [
-"Aprendizado de Máquina: supervisionado, não supervisionado, semi-supervisionado, aprendizado por reforço, análise preditiva",
-"Redes Neurais e Deep Learning",
-"LLMs e Processamento de linguagem natural",
-"Inteligência Artificial Generativa",
-"Deepfakes"
-]
-},
-{
-"t": "Princípios da computação forense",
-"items": [
-"Os crimes cibernéticos e seus vestígios",
-"Identificação, isolamento, preservação e coleta de vestígio cibernético",
-"Principais exames realizados em computação forense"
-]
-}
-];
-
-// Concurso PC-TO 2027 — Perito Oficial, Área 3 (TI): estrutura das Matérias, uma aula por tópico do edital.
-// SÓ A ESTRUTURA: as aulas ainda não têm resumo, pontos-chave, material, questões nem apostila. Para preencher uma aula,
-// troque o "" e o [] de cada linha por: [código, título, resumo, ["ponto-chave", ...], "dica de prova"].
-// Questões: QUESTOES["pcto_gerais:LP.1"] = [...] ou QUESTOES["pcto_ti:1.1"] = [...] em um arquivo questoes_pcto_*.js.
-PCTO_GERAIS.push(["HG", "História e Geografia do Tocantins", [
-  ["HG.1", "Movimento separatista", "", [], ""],
-  ["HG.2", "O processo de criação do Estado de Tocantins", "", [], ""],
-  ["HG.3", "Organização política e territorial", "", [], ""],
-  ["HG.4", "Patrimônio histórico e cultural", "", [], ""],
-  ["HG.5", "Símbolos do Tocantins", "", [], ""],
-  ["HG.6", "Clima, vegetação, hidrografia e relevo", "", [], ""],
-  ["HG.7", "Dinâmica populacional", "", [], ""],
-  ["HG.8", "Povos indígenas e comunidades quilombolas", "", [], ""],
-  ["HG.9", "Matriz produtiva", "", [], ""],
-  ["HG.10", "Matriz energética", "", [], ""],
-  ["HG.11", "A questão ambiental", "", [], ""],
-  ["HG.12", "Unidades de conservação", "", [], ""],
-  ["HG.13", "Atualidades: economia, política e desenvolvimento", "", [], ""],
-]]);
-PCTO_GERAIS.push(["LEG", "Legislação Especial", [
-  ["LEG.1", "Lei nº 3.461/2019 (Dispõe sobre o Estatuto dos Servidores da Polícia Civil do Estado do Tocantins)", "", [], ""],
-  ["LEG.2", "Lei nº 2.887/2014 (Dispõe sobre o Plano de Cargos, Carreira e Subsídios dos Peritos Oficiais da Polícia Civil do Estado do Tocantins)", "", [], ""],
-]]);
-PCTO_GERAIS.push(["LP", "Língua Portuguesa", [
-  ["LP.1", "Compreensão e interpretação de textos de gêneros variados", "", [], ""],
-  ["LP.2", "Reconhecimento de tipos e gêneros textuais", "", [], ""],
-  ["LP.3", "Domínio da ortografia oficial", "", [], ""],
-  ["LP.4", "Domínio dos mecanismos de coesão textual", "", [], ""],
-  ["LP.5", "Domínio da estrutura morfossintática do período", "", [], ""],
-  ["LP.6", "Reescrita de frases e parágrafos do texto", "", [], ""],
-  ["LP.7", "Correspondência oficial (conforme Manual de Redação da Presidência da República)", "", [], ""],
-]]);
-PCTO_GERAIS.push(["CRIM", "Noções de Criminalística e Medicina Legal", [
-  ["CRIM.1", "Conceitos básicos em Criminalística", "", [], ""],
-  ["CRIM.2", "Noções sobre as principais áreas da Criminalística Moderna e exames realizados", "", [], ""],
-  ["CRIM.3", "Locais de crime", "", [], ""],
-  ["CRIM.4", "Balística Forense", "", [], ""],
-  ["CRIM.5", "Princípios e elementos de um Laudo Pericial", "", [], ""],
-  ["CRIM.6", "Avanços e perspectivas de futuro em Ciências Forenses", "", [], ""],
-]]);
-PCTO_GERAIS.push(["DIR", "Noções de Direito Penal e Processual Penal", [
-  ["DIR.1", "Princípios básicos", "", [], ""],
-  ["DIR.2", "Aplicação da lei penal", "", [], ""],
-  ["DIR.3", "O fato típico e seus elementos", "", [], ""],
-  ["DIR.4", "Crimes contra a pessoa", "", [], ""],
-  ["DIR.5", "Crimes contra o patrimônio", "", [], ""],
-  ["DIR.6", "Crimes contra a fé pública", "", [], ""],
-  ["DIR.7", "Crimes contra a Administração Pública", "", [], ""],
-  ["DIR.8", "Inquérito policial", "", [], ""],
-  ["DIR.9", "Prova", "", [], ""],
-  ["DIR.10", "Restrição de liberdade", "", [], ""],
-  ["DIR.11", "Função pericial do Estado e a perícia no contexto processual brasileiro", "", [], ""],
-  ["DIR.12", "Lei nº 12.030, de 17 de setembro de 2009 e suas alterações", "", [], ""],
-]]);
-PCTO_GERAIS.push(["RL", "Raciocínio Lógico e Científico", [
-  ["RL.1", "Estruturas lógicas; lógica de argumentação; lógica sentencial ou proposicional", "", [], ""],
-  ["RL.2", "Princípios de contagem e probabilidade; raciocínio dedutivo, indutivo e abdutivo", "", [], ""],
-  ["RL.3", "Método científico; conhecimento científico; pensamento crítico, lateral e vertical", "", [], ""],
-  ["RL.4", "Fatos, leis e teorias científicas; formulação, teste e validação de hipóteses; observação científica", "", [], ""],
-  ["RL.5", "Análise e interpretação de dados e evidências; análise de causalidade; correlação; falácias argumentativas; heurísticas; vieses cognitivos e de pesquisa; objetividade, verificabilidade, reprodutibilidade e falseabilidade científica", "", [], ""],
-]]);
-PCTO_TI.push(["T1", "Fundamentos da computação", [
-  ["1.1", "Organização e arquitetura de computadores", "", [], ""],
-  ["1.2", "Sistemas operacionais: arquiteturas e componentes", "", [], ""],
-  ["1.3", "Processadores", "", [], ""],
-  ["1.4", "Sistemas Distribuídos", "", [], ""],
-  ["1.5", "Tecnologias de virtualização: emuladores, máquinas virtuais, contêineres", "", [], ""],
-  ["1.6", "RAID: tipos, características e aplicações", "", [], ""],
-  ["1.7", "Sistemas de arquivos NTFS, FAT32, exFAT, EXT3, EXT4, XFS: características, organização e metadados", "", [], ""],
-  ["1.8", "Computação quântica: conceitos envolvidos", "", [], ""],
-]]);
-PCTO_TI.push(["T2", "Bancos de dados", [
-  ["2.1", "Arquitetura, modelos lógicos e representação física", "", [], ""],
-  ["2.2", "Bancos de dados multidimensionais: conceitos envolvidos", "", [], ""],
-  ["2.3", "SGBDs relacionais", "", [], ""],
-  ["2.4", "Linguagem de consulta estruturada (SQL)", "", [], ""],
-  ["2.5", "Transações: características e análise de logs", "", [], ""],
-  ["2.6", "NOSQL", "", [], ""],
-]]);
-PCTO_TI.push(["T3", "Engenharia reversa de software", [
-  ["3.1", "Técnicas e ferramentas de descompilação de programas", "", [], ""],
-  ["3.2", "Debuggers", "", [], ""],
-  ["3.3", "Análise de código malicioso: vírus, backdoors, keyloggers, worms e outros", "", [], ""],
-  ["3.4", "Ofuscação de código", "", [], ""],
-  ["3.5", "Compactadores de código executável", "", [], ""],
-  ["3.6", "Malware polimórfico", "", [], ""],
-  ["3.7", "Técnicas de sandboxing", "", [], ""],
-  ["3.8", "Linguagem Assembly", "", [], ""],
-]]);
-PCTO_TI.push(["T4", "Linguagens de programação", [
-  ["4.1", "Noções de linguagens de programação orientadas a objetos: objetos, classes, herança, polimorfismo, sobrecarga de métodos", "", [], ""],
-  ["4.2", "Noções de linguagens procedurais: tipos de dados elementares e estruturados, funções e procedimentos", "", [], ""],
-  ["4.3", "Estruturas de controle de fluxo de execução", "", [], ""],
-  ["4.4", "Montadores, compiladores, ligadores e interpretadores", "", [], ""],
-  ["4.5", "Linguagens C, Java, Javascript e Python", "", [], ""],
-  ["4.6", "Desenvolvimento Web: HTML, XML, JSON, APIs REST/GraphQL", "", [], ""],
-  ["4.7", "Análise estática de código fonte: SonarQube", "", [], ""],
-]]);
-PCTO_TI.push(["T5", "Estruturas de dados e algoritmos", [
-  ["5.1", "Estruturas de dados: listas, filas, pilhas e árvores", "", [], ""],
-  ["5.2", "Métodos de acesso, busca, inserção e ordenação em estruturas de dados", "", [], ""],
-  ["5.3", "Complexidade de algoritmos", "", [], ""],
-  ["5.4", "Autômatos determinísticos e não-determinísticos", "", [], ""],
-]]);
-PCTO_TI.push(["T6", "Redes de computadores", [
-  ["6.1", "Tipos, tecnologias e topologias de redes de computadores", "", [], ""],
-  ["6.2", "Técnicas básicas de comunicação", "", [], ""],
-  ["6.3", "Técnicas de comutação de circuitos, pacotes e células", "", [], ""],
-  ["6.4", "Elementos de interconexão: gateways, hubs, repetidores, bridges, switches, roteadores", "", [], ""],
-  ["6.5", "Arquiteturas e protocolos de redes", "", [], ""],
-  ["6.6", "Redes TOR", "", [], ""],
-  ["6.7", "Computação em nuvem", "", [], ""],
-]]);
-PCTO_TI.push(["T7", "Segurança da informação", [
-  ["7.1", "Normas NBR ISO/IEC nº 27001:2022 e nº 27002:2022", "", [], ""],
-  ["7.2", "Desenvolvimento seguro de aplicações: SDL, CLASP e OWASP Top 10", "", [], ""],
-  ["7.3", "Segurança de contêineres: Docker, Kubernetes e runtime security", "", [], ""],
-  ["7.4", "Autenticação e Autorização: características, fundamentos e conceitos envolvidos", "", [], ""],
-  ["7.5", "Malware: vírus, keylogger, trojan, spyware, backdoor, worms, rootkit, adware, fileless, ransomware", "", [], ""],
-  ["7.6", "OSINT", "", [], ""],
-  ["7.7", "Esteganografia", "", [], ""],
-  ["7.8", "Recuperação de dados", "", [], ""],
-]]);
-PCTO_TI.push(["T8", "Segurança de redes de computadores", [
-  ["8.1", "Firewall, sistemas de prevenção e detecção de intrusão (IPS e IDS), antivírus, EDR, XDR, SOAR, SIEM, NAT, proxy, VPN", "", [], ""],
-  ["8.2", "Protocolos IPSEC, DNSSEC, DMARC, DKIM, SPF", "", [], ""],
-  ["8.3", "Monitoramento e análise de tráfego: sniffers, traffic shaping", "", [], ""],
-  ["8.4", "Segurança de redes sem fio: EAP, WEP, WPA, WPA2, WPA3, autenticação baseada em contexto, protocolo 802.1X", "", [], ""],
-  ["8.5", "Ataques a redes de computadores", "", [], ""],
-  ["8.6", "Frameworks de segurança da informação e segurança cibernética: CIS Controls e NIST CyberSecurity Framework (CSF)", "", [], ""],
-  ["8.7", "Ameaças persistentes avançadas (APTs)", "", [], ""],
-]]);
-PCTO_TI.push(["T9", "Criptografia", [
-  ["9.1", "Sistemas criptográficos simétricos e assimétricos", "", [], ""],
-  ["9.2", "Certificação digital", "", [], ""],
-  ["9.3", "Modos de operação de cifras", "", [], ""],
-  ["9.4", "Algoritmos RSA, AES, ECC, IDEA, Twofish, Blowfish, 3DES e RC4", "", [], ""],
-  ["9.5", "Protocolo Diffie–Hellman", "", [], ""],
-  ["9.6", "Hashes criptográficos: algoritmos MD5, SHA-1, SHA-2, SHA-3, colisões", "", [], ""],
-  ["9.7", "Técnicas: força bruta, criptoanálise, canal lateral, ataques de texto conhecido/escolhido, Man-in-the-Middle (MITM)", "", [], ""],
-  ["9.8", "Protocolo Signal", "", [], ""],
-  ["9.9", "Blockchain", "", [], ""],
-  ["9.10", "Criptomoedas", "", [], ""],
-]]);
-PCTO_TI.push(["T10", "Sistema Operacional Windows", [
-  ["10.1", "Sistemas Windows: 10/11, Server 2019/2022", "", [], ""],
-  ["10.2", "Gerenciamento de usuários e permissões de acesso", "", [], ""],
-  ["10.3", "Log de eventos do Windows", "", [], ""],
-  ["10.4", "Registro do Windows", "", [], ""],
-]]);
-PCTO_TI.push(["T11", "Sistema Operacional Linux", [
-  ["11.1", "Características do sistema operacional Linux", "", [], ""],
-  ["11.2", "Gerenciamento de usuários e permissões de acesso", "", [], ""],
-  ["11.3", "Configuração, administração e logs de sistema e de serviços: proxy, correio eletrônico, servidor Web, servidor de arquivos", "", [], ""],
-  ["11.4", "Shell e comandos", "", [], ""],
-]]);
-PCTO_TI.push(["T12", "Sistemas operacionais móveis: Android e iOS", [
-  ["12.1", "Arquitetura", "", [], ""],
-  ["12.2", "Segurança: modelos de permissão, sandboxing, criptografia de dados", "", [], ""],
-  ["12.3", "Gerenciamento de memória e processos", "", [], ""],
-  ["12.4", "Sistemas de arquivos", "", [], ""],
-]]);
-PCTO_TI.push(["T13", "Governança de TI e Legislação aplicada", [
-  ["13.1", "ITIL 4: características gerais", "", [], ""],
-  ["13.2", "Contratações de TI: Lei 14.133/2021, Instrução Normativa SGD/ME nº 94/2022", "", [], ""],
-  ["13.3", "Marco Civil da Internet (Lei nº 12.965/2014): Responsabilidades de provedores e coleta de logs", "", [], ""],
-]]);
-PCTO_TI.push(["T14", "Inteligência Artificial", [
-  ["14.1", "Aprendizado de Máquina: supervisionado, não supervisionado, semi-supervisionado, aprendizado por reforço, análise preditiva", "", [], ""],
-  ["14.2", "Redes Neurais e Deep Learning", "", [], ""],
-  ["14.3", "LLMs e Processamento de linguagem natural", "", [], ""],
-  ["14.4", "Inteligência Artificial Generativa", "", [], ""],
-  ["14.5", "Deepfakes", "", [], ""],
-]]);
-PCTO_TI.push(["T15", "Princípios da computação forense", [
-  ["15.1", "Os crimes cibernéticos e seus vestígios", "", [], ""],
-  ["15.2", "Identificação, isolamento, preservação e coleta de vestígio cibernético", "", [], ""],
-  ["15.3", "Principais exames realizados em computação forense", "", [], ""],
 ]]);
 
 // Material de estudo completo, escrito para a plataforma. Conhecimentos Gerais — Língua Inglesa (ING.1 a ING.11).
@@ -16764,13 +16318,6 @@ const CURSOS = [
   { id: "ifg_ti", titulo: "Técnico de TI — Conhecimentos Específicos (IFG)", curto: "Técnico de TI — IFG", categoria: "Cargo 310 · nível D", horas: 70,
     descricao: "Organização de computadores, programação, HTML e CSS, desenvolvimento web, bancos de dados, redes e servidores, segurança, administração de sistemas e IA generativa.",
     apostila: null, fonte: "Edital IFG nº 001/2026, Anexo III — cargo 310", semPdfBloco: true, modulos: IFG_TI },
-  // Concurso PC-TO 2027 (Perito Oficial, Área 3): só a estrutura, uma aula por tópico do edital; o conteúdo entra depois (conteudo/pcto.js)
-  { id: "pcto_gerais", titulo: "Conhecimentos Gerais — PC-TO Perito", curto: "Conhecimentos Gerais", categoria: "Todas as áreas de perito", horas: 60, vazio: true,
-    descricao: "História e Geografia do Tocantins, Legislação especial, Língua Portuguesa, Criminalística e Medicina Legal, Direito Penal e Processual Penal e Raciocínio lógico e científico, na ordem do edital.",
-    apostila: null, fonte: "Edital nº 1 – PCTO – Perito Oficial, de 17/12/2026, item 19", semPdfBloco: true, modulos: PCTO_GERAIS },
-  { id: "pcto_ti", titulo: "Perito Oficial — Área 3 (Computação) — Conhecimentos Específicos", curto: "Perito Criminal TI", categoria: "Cargo 3 · Área 3", horas: 90, vazio: true,
-    descricao: "Fundamentos da computação, bancos de dados, engenharia reversa, programação, redes, segurança, criptografia, Windows, Linux, móveis, governança, IA e computação forense.",
-    apostila: null, fonte: "Edital nº 1 – PCTO – Perito Oficial, de 17/12/2026, item 19 — Área 3", semPdfBloco: true, modulos: PCTO_TI },
 ];
 CURSOS.forEach(c => {
   c.mods = c.modulos.map(([cod, titulo, aulas]) => ({ cod, titulo, aulas: aulas.map(([codigo, t, r, k, d, origem]) => {
@@ -16801,7 +16348,6 @@ function curso(id) { return CURSOS.find(c => c.id === id); }
    No menu lateral, cada concurso é um grupo que abre e fecha com as suas telas. Para incluir outro, acrescente um item aqui. */
 const UFMS_MATERIAS = { ti: "Específicas de TI", rl: "Raciocínio Lógico", leg: "Legislação", pt: "Português", en: "Inglês" };
 const IFG_MATERIAS = { ti: "Específicas de TI", pt: "Português", leg: "Legislação", rl: "Raciocínio Lógico", inf: "Informática" };
-const PCTO_MATERIAS = { ti: "Específicas de TI", pt: "Português", dir: "Direito Penal e Processual", crim: "Criminalística e Medicina Legal", rl: "Raciocínio Lógico e Científico", hg: "História e Geografia do TO", leg: "Legislação Especial" };
 const CONCURSOS = [
   { id: "ufms2026", nome: "Concurso UFMS 2026", sigla: "UFMS", orgao: "Universidade Federal de Mato Grosso do Sul",
     edital: "Edital PROGEP/UFMS nº 152/2026 · banca Fapec", cursos: ["gerais", "ti"], gerais: "gerais",
@@ -16821,15 +16367,6 @@ const CONCURSOS = [
     notaGerais: "30 questões · 40 pontos", notaEsp: "20 questões · peso 3 · 60 pontos (mínimo 39)",
     cargos: { t: { nome: "Técnico de TI", curto: "Técnico", curso: "ifg_ti", sub: "cargo 310 · nível D · Goiânia, Luziânia e Reitoria", cod: "cargo 310" } },
     materias: IFG_MATERIAS, semana: { 1: [], 2: ["ti", "pt"], 3: ["leg", "ti"], 4: ["ti", "rl"], 5: ["pt", "inf"], 6: ["ti", "leg"], 0: ["ti", "pt"] } },
-  { id: "pcto2027", nome: "Concurso PC-TO Perito 2027", sigla: "PC-TO", orgao: "Polícia Civil do Estado do Tocantins",
-    edital: "Edital nº 1 – PCTO – Perito Oficial, de 17/12/2026 · banca Cebraspe", cursos: ["pcto_gerais", "pcto_ti"], gerais: "pcto_gerais",
-    kick: "PC-TO · Perito Oficial de Polícia Civil · Área 3 (Computação)",
-    fonte: "Fonte: Edital nº 1 – PCTO – Perito Oficial, de 17/12/2026, item 19 (Área 3). Provas objetivas: 80 pontos, mínimo de 40; discursiva com 2 questões de 15 pontos.", anexo: "item 19",
-    prova: new Date(2027, 3, 18), vespera: new Date(2027, 3, 17),
-    grade: { g: PCTO_GRADE_GERAIS, t: PCTO_GRADE_T }, iguais: [], icones: { hg: "TO", leg: "§", pt: "Aa", crim: "CR", dir: "DP", rl: "∑" },
-    notaGerais: "P1 · 30 questões · 30 pontos", notaEsp: "P2 · 50 questões · 50 pontos (mínimo de 40 nas duas provas)",
-    cargos: { t: { nome: "Perito Criminal TI", curto: "Perito TI", curso: "pcto_ti", sub: "Perito Oficial · Área 3 (Ciência da Computação, Engenharia da Computação, Sistemas de Informação) · 4 vagas", cod: "cargo 3 · área 3" } },
-    materias: PCTO_MATERIAS, semana: { 1: [], 2: ["ti", "pt"], 3: ["dir", "ti"], 4: ["ti", "crim"], 5: ["pt", "rl"], 6: ["ti", "hg"], 0: ["ti", "leg"] } },
 ];
 const concursoAtual = () => CONCURSOS.find(k => k.id === (st.usuario?.concurso || "ufms2026")) || CONCURSOS[0];
 const concursoDoCurso = cid => CONCURSOS.find(k => k.cursos.includes(cid)) || CONCURSOS[0];
@@ -17221,7 +16758,7 @@ V.estudos = () => {
 };
 
 // Mesmo visual da Grade do edital (classes g-*): faixa em degradê e cada curso na cor do seu grupo
-const COR_CURSO = { gerais: "g", analista: "a", ti: "t", ifg_gerais: "g", ifg_analista: "a", ifg_ti: "t", pcto_gerais: "g", pcto_ti: "t" }; // Gerais (verde), Analista (índigo), Técnico (laranja)
+const COR_CURSO = { gerais: "g", analista: "a", ti: "t", ifg_gerais: "g", ifg_analista: "a", ifg_ti: "t" }; // Gerais (verde), Analista (índigo), Técnico (laranja)
 V.catalogo = () => {
   const k = concursoAtual(), cs = cursosDoConcurso();
   const aberta = st.aberta && aulaPorId(st.aberta);
@@ -17540,7 +17077,7 @@ const planoDados = () => {
   return P.plano;
 };
 const horasDados = () => (P.horas ||= {});
-const materiaDaAula = id => { const [cid, cod] = id.split(":"); return !cid.endsWith("gerais") ? "ti" : { LP: "pt", LEG: "leg", RL: "rl", ING: "en", INF: "inf", HG: "hg", CRIM: "crim", DIR: "dir" }[cod.split(".")[0]] || "pt"; };
+const materiaDaAula = id => { const [cid, cod] = id.split(":"); return !cid.endsWith("gerais") ? "ti" : { LP: "pt", LEG: "leg", RL: "rl", ING: "en", INF: "inf" }[cod.split(".")[0]] || "pt"; };
 function registrarHoras(iso, m, min) {
   const h = horasDados(), d = (h[iso] ||= {});
   d[m] = Math.max(0, (d[m] || 0) + min);
@@ -17814,7 +17351,7 @@ const proxima = (c, a) => c.aulas[c.aulas.indexOf(a) + 1];
 const LETRAS = ["A", "B", "C", "D", "E"];
 const ABAS_AULA = [["aula", "Aula"], ["revisao", "Revisão"], ["resumo", "Resumo"], ["flash", "Flashcards"], ["material", "Material"], ["questoes", "Questões"], ["resolvidas", "Resolvidas"], ["treino", "Treino ativo"]];
 // A aba "Aula" só aparece quando o tópico tem seção na apostila (ver secaoApostila)
-const abasDe = (c, a) => ABAS_AULA.filter(([v]) => (!aulaVazia(a) || v === "resumo") && (v !== "aula" || secaoApostila(c, a)) && (v !== "revisao" || (novaDe(a) && secaoApostilaAnterior(c, a))) && (v !== "material" || MATERIAL[a.id]));
+const abasDe = (c, a) => ABAS_AULA.filter(([v]) => (v !== "aula" || secaoApostila(c, a)) && (v !== "revisao" || (novaDe(a) && secaoApostilaAnterior(c, a))) && (v !== "material" || MATERIAL[a.id]));
 const questoesDe = id => QUESTOES[id] || [];
 function semente(txt) { let h = 2166136261; for (const ch of txt) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
 function alternativas(aid, i, q) {
@@ -17840,7 +17377,7 @@ function flashcards(a, soPontos) {
     if (q[5] || /INCORRETA|EXCETO|NÃO|Est[áa]\(ão\)|Analise/.test(q[0])) return; // q[5]: questão de simulado por conteúdo
     cards.push([q[0], q[1][q[2]]]);
   });
-  if (a.d) cards.push(["Na prova, sobre “" + a.titulo + "”", a.d]);
+  cards.push(["Na prova, sobre “" + a.titulo + "”", a.d]);
   return cards;
 }
 
@@ -17877,10 +17414,7 @@ function abaMaterial(c, a) {
         <div class="row"><button class="btn sm" data-act="aba-aula" data-v="resumo">Resumo</button><button class="btn sm" data-act="aba-aula" data-v="flash">Flashcards</button><button class="btn sm primary" data-act="aba-aula" data-v="questoes">Questões</button></div></div>
     </article>`;
 }
-const aulaVazia = a => !a.r && !a.k.length && !questoesDe(a.id).length && !MATERIAL[a.id];
 function abaResumo(c, a) {
-  if (aulaVazia(a)) return `<div class="content"><div class="vazio-aula"><b>Conteúdo em preparação</b><p>Esta aula já tem o lugar certo na estrutura do edital (${esc(c.fonte)}), mas o resumo, os pontos-chave, as questões e a apostila ainda não foram colocados. Enquanto isso, marque o tópico no Conteúdo programático quando estudar por fora.</p></div>
-      <div class="ref">Referência: ${esc(c.fonte)}, bloco ${esc(a.codigo.split(".")[0])}.</div></div>`;
   return `<div class="content">
       <p class="resumo">${esc(a.r)}</p>
       <div style="display:grid;gap:8px"><span class="label">Pontos-chave</span><ul>${a.k.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -18093,8 +17627,6 @@ const PROVA_DE = {
     corte: 50, duracao: 240, regra: "50 pontos no total; zerar qualquer área elimina.", fonte: "Edital PROGEP/UFMS nº 152/2026", banca: "Fapec" },
   ifg2026: { areas: { pt: { q: 10, v: 2, min: 12 }, leg: { q: 10, v: 1, min: 5 }, rl: { q: 5, v: 1, min: 2 }, inf: { q: 5, v: 1, min: 2 }, ti: { q: 20, v: 3, min: 39 } },
     corte: 60, duracao: null, regra: "60 pontos no total e o mínimo de cada disciplina.", fonte: "Edital IFG nº 001/2026, Anexo III", banca: "Instituto AOCP" },
-  pcto2027: { areas: { hg: { q: 3, v: 1, min: 0 }, leg: { q: 4, v: 1, min: 0 }, pt: { q: 8, v: 1, min: 0 }, crim: { q: 3, v: 1, min: 0 }, dir: { q: 8, v: 1, min: 0 }, rl: { q: 4, v: 1, min: 0 }, ti: { q: 50, v: 1, min: 0 } },
-    corte: 40, duracao: 300, regra: "40 dos 80 pontos das provas objetivas (a discursiva vale mais 30).", fonte: "Edital nº 1 – PCTO – Perito Oficial, de 17/12/2026", banca: "Cebraspe" },
 };
 const provaAtual = () => PROVA_DE[concursoAtual().id] || PROVA_DE.ufms2026;
 // Padrões da banca observados em provas públicas (Raio-X Fapec: UFMS 2018 e 2020, UFGD 2025). Confiança baixa:
@@ -18208,7 +17740,7 @@ V.pareto = () => {
   <section class="pl-card"><h3>Camada macro · disciplinas<small>${esc(K.cargos[cargo].nome)} · ${esc(prova.fonte)}</small></h3>
     <div class="tabela mt-tab"><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Pontos</th><th>% da prova</th><th>Mínimo</th><th>Tópicos</th><th>Horas estimadas</th><th>No seu plano</th><th>Classe</th></tr></thead>
     <tbody>${D.areas.map(a => `<tr class="m-${a.m}"><td><span class="mt-dot"></span>${esc(nomeArea(a.m))}</td><td>${a.q} × ${a.v}</td><td><b>${a.pts}</b></td><td>${Math.round(a.pts * 100 / D.total)}%</td>
-      <td>${a.min <= 0 ? "—" : a.min === 1 ? "não zerar" : a.min + " pts"}</td><td>${a.n}</td><td>${Math.round(a.horas)} h</td><td>${parteDoPlano(a.m)}% dos blocos</td><td><span class="mt-classe mt-c-${a.classe.slice(0, 4)}">${a.classe}</span></td></tr>`).join("")}</tbody></table></div>
+      <td>${a.min <= 1 ? "não zerar" : a.min + " pts"}</td><td>${a.n}</td><td>${Math.round(a.horas)} h</td><td>${parteDoPlano(a.m)}% dos blocos</td><td><span class="mt-classe mt-c-${a.classe.slice(0, 4)}">${a.classe}</span></td></tr>`).join("")}</tbody></table></div>
     <p class="mt-nota">Concentração calculada, não forçada: as ${D.k80} disciplinas de maior peso somam ${Math.round(D.areas.slice(0, D.k80).reduce((s, a) => s + a.pts, 0) * 100 / D.total)}% dos pontos. Compare a coluna “No seu plano” com “% da prova” para ver se a semana está equilibrada.</p>
   </section>
 
@@ -18493,7 +18025,7 @@ V.simulado = () => {
   <section class="pl-card"><h3>Novo simulado<small>${esc(K.cargos[cargo].nome)}</small></h3>
     <div class="sim-modos">${[["prova", "Modo prova", prova.duracao ? `cronômetro contínuo de ${prova.duracao / 60} h; ao acabar o tempo, a prova é entregue` : "cronômetro de 4 h (confira a duração no edital)"], ["estudo", "Modo estudo", "sem cronômetro; a correção vem só no fim"]].map(([v, l, d]) =>
       `<button type="button" class="sim-modo" data-act="sim-modo" data-v="${v}" aria-pressed="${modo === v}"><b>${l}</b><small>${d}</small></button>`).join("")}</div>
-    <div class="tabela mt-tab"><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Pontos</th><th>Mínimo</th></tr></thead><tbody>${Object.entries(prova.areas).map(([m, a]) => `<tr class="m-${m}"><td><span class="mt-dot"></span>${esc(nomeArea(m))}</td><td>${a.q}</td><td>${a.q * a.v}</td><td>${a.min <= 0 ? "—" : a.min === 1 ? "não zerar" : a.min + " pts"}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tabela mt-tab"><table><thead><tr><th>Disciplina</th><th>Questões</th><th>Pontos</th><th>Mínimo</th></tr></thead><tbody>${Object.entries(prova.areas).map(([m, a]) => `<tr class="m-${m}"><td><span class="mt-dot"></span>${esc(nomeArea(m))}</td><td>${a.q}</td><td>${a.q * a.v}</td><td>${a.min <= 1 ? "não zerar" : a.min + " pts"}</td></tr>`).join("")}</tbody></table></div>
     <div class="row mt-pad"><button class="btn primary" data-act="sim-comecar">Começar simulado</button><span class="muted small">Cerca de 80% das questões vêm dos tópicos quentes e mornos. Questões inéditas da plataforma, no formato da banca; não são de provas oficiais.</span></div>
   </section>
   ${hist.length ? `<section class="pl-card"><h3>Histórico</h3><div class="rv-lista">${hist.map(h => `<div class="rv-item"><span class="mt-tt">${dataBr(dataIso(h.data))} · ${esc(K.cargos[h.cargo]?.nome || "")}<small>${h.modo === "prova" ? "modo prova" : "modo estudo"} · ${h.min} min</small></span>
@@ -18543,7 +18075,7 @@ function simResultado(h) {
   </header>
   <section class="pl-card"><h3>Relatório por disciplina</h3>
     <div class="tabela mt-tab"><table><thead><tr><th>Disciplina</th><th>Acertos</th><th>Pontos</th><th>Mínimo</th><th>Situação</th></tr></thead><tbody>${Object.entries(nota.areas).map(([m, a]) =>
-      `<tr class="m-${m}"><td><span class="mt-dot"></span>${esc(nomeArea(m))}</td><td>${a.acertos}/${a.total}</td><td><b>${a.pontos}</b>/${a.max}</td><td>${a.min <= 0 ? "—" : a.min === 1 ? "não zerar" : a.min}</td><td><span class="chip ${a.pontos < a.min ? "bad" : a.pontos >= a.max * .9 ? "ok" : ""}">${a.pontos < a.min ? "eliminatório" : a.pontos >= a.max * .9 ? "na meta" : `${Math.round(a.pontos * 100 / a.max)}%`}</span></td></tr>`).join("")}</tbody></table></div>
+      `<tr class="m-${m}"><td><span class="mt-dot"></span>${esc(nomeArea(m))}</td><td>${a.acertos}/${a.total}</td><td><b>${a.pontos}</b>/${a.max}</td><td>${a.min <= 1 ? "não zerar" : a.min}</td><td><span class="chip ${a.pontos < a.min ? "bad" : a.pontos >= a.max * .9 ? "ok" : ""}">${a.pontos < a.min ? "eliminatório" : a.pontos >= a.max * .9 ? "na meta" : `${Math.round(a.pontos * 100 / a.max)}%`}</span></td></tr>`).join("")}</tbody></table></div>
   </section>
   ${simRevisao(h)}
 </div>`;
