@@ -884,6 +884,22 @@ b.mt-num { font-size: 15px; color: var(--ink); }
 .va-tit { min-width: 0; }
 .va-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .va-link { flex: 1 1 220px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+/* Provas Fapec */
+.pf-filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+.pf-filtros .g-seg { margin: 0; }
+.pf-ano { font-family: var(--f-display); font-size: 1.15rem; margin: 22px 0 8px; }
+.pf-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.pf-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.pf-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+.pf-card p { margin: 0; }
+.pf-futura { border-color: var(--brand); box-shadow: inset 3px 0 0 var(--brand); }
+.pf-top { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-prox { background: var(--brand); color: var(--on-primary); border-color: var(--brand); }
+.pf-mat { display: inline-block; font-size: 12px; padding: 1px 8px; margin: 0 4px 4px 0; border-radius: 99px; background: var(--primary-soft); color: var(--primary-strong); }
+.pf-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.pf-linha:last-child { border-bottom: 0; }
+.pf-nota { margin-top: 18px; }
 </style>
 
 <div class="app">
@@ -4168,6 +4184,127 @@ REF("9.4", "analista:10.4", "Riscos e boas práticas no uso de IA generativa"),
   "Avaliação contínua: medir acertos, revisar respostas sensíveis e atualizar a base de conhecimento."],
  "Para respostas confiáveis em órgão público, a técnica citada é a RAG: o chatbot responde a partir dos documentos oficiais, e não só do que o modelo “lembra”."],
 ]]);
+
+// ===================================================================
+// PROVAS FAPEC — índice das provas de Técnico e Analista de TI (2022–2026)
+// Só o índice: órgão, edital, data, cargo, área, matérias e links para
+// as provas originais. As questões oficiais não são copiadas para o app
+// (são material da banca); o aluno abre o PDF no site de origem.
+// Levantamento de 24/12/2026 em fundacaofapec.org.br, PCI Concursos,
+// Qconcursos e editais da UFMS.
+// ===================================================================
+
+// Matérias da prova objetiva dos concursos UFMS (60 questões, 5 alternativas):
+// Língua Portuguesa, Língua Inglesa, Legislação, Raciocínio Lógico e Conhecimentos Específicos.
+const PF_MATERIAS_UFMS = ["Língua Portuguesa", "Língua Inglesa", "Legislação", "Raciocínio Lógico", "Conhecimentos Específicos"];
+
+// Áreas dos Conhecimentos Específicos (agrupam as provas na visão por matéria)
+const PF_AREAS = {
+  geral: "TI geral (Técnico)",
+  dev: "Desenvolvimento de software",
+  infra: "Infraestrutura, redes e datacenter",
+  seg: "Segurança e operações",
+  gestao: "Gestão de projetos de software",
+  web: "Web design",
+  dados: "Ciência de dados e IA",
+  suporte: "Atendimento e suporte ao usuário",
+};
+
+const PF_PCI = slug => `https://www.pciconcursos.com.br/provas/download/${slug}`;
+const PF_QC = (id, slug) => `https://arquivos.qconcursos.com/prova/arquivo_prova/${id}/${slug}-prova.pdf`;
+
+// situacao: "aplicada" (prova já feita) ou "a-realizar"
+const INDICE_FAPEC = [
+  // ---------- UFMS · Edital nº 152/2026 (prova a realizar) ----------
+  { id: "ufms26-tec", orgao: "UFMS", ano: 2027, edital: "Edital PROGEP/UFMS nº 152/2026", data: "17/01/2027", situacao: "a-realizar",
+    nivel: "Técnico", cargo: "Técnico de Tecnologia da Informação", area: "geral", materias: PF_MATERIAS_UFMS,
+    obs: "Prova que você vai fazer. O caderno sai no site da Fapec depois da aplicação.",
+    links: [["Página do concurso (Fapec)", "https://portal.concurso.fundacaofapec.org.br/"]] },
+  { id: "ufms26-dev", orgao: "UFMS", ano: 2027, edital: "Edital PROGEP/UFMS nº 152/2026", data: "17/01/2027", situacao: "a-realizar",
+    nivel: "Analista", cargo: "Analista de TI · Desenvolvimento de Software", area: "dev", materias: PF_MATERIAS_UFMS,
+    links: [["Página do concurso (Fapec)", "https://portal.concurso.fundacaofapec.org.br/"]] },
+  { id: "ufms26-web", orgao: "UFMS", ano: 2027, edital: "Edital PROGEP/UFMS nº 152/2026", data: "17/01/2027", situacao: "a-realizar",
+    nivel: "Analista", cargo: "Analista de TI · Web Designer", area: "web", materias: PF_MATERIAS_UFMS,
+    links: [["Página do concurso (Fapec)", "https://portal.concurso.fundacaofapec.org.br/"]] },
+  { id: "ufms26-ia", orgao: "UFMS", ano: 2027, edital: "Edital PROGEP/UFMS nº 152/2026", data: "17/01/2027", situacao: "a-realizar",
+    nivel: "Analista", cargo: "Analista de TI · Inteligência Artificial", area: "dados", materias: PF_MATERIAS_UFMS,
+    links: [["Página do concurso (Fapec)", "https://portal.concurso.fundacaofapec.org.br/"]] },
+
+  // ---------- UFMS · Edital nº 39/2025 (prova em 08/06/2025) ----------
+  { id: "ufms25-dev", orgao: "UFMS", ano: 2025, edital: "Edital PROGEP/UFMS nº 39/2025 (cód. 300)", data: "08/06/2025", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Desenvolvimento de Software", area: "dev", materias: PF_MATERIAS_UFMS,
+    obs: "Caderno e gabarito no portal de concursos da Fapec (área do concurso UFMS 2025).",
+    links: [["Edital (UFMS)", "https://www.ufms.br/wp-content/uploads/2025/04/EDITAL-PROGEP_RTR-n-39-de-16-04-2025..pdf"],
+            ["Portal de concursos da Fapec", "https://portal.concurso.fundacaofapec.org.br/"]] },
+  { id: "ufms25-seg", orgao: "UFMS", ano: 2025, edital: "Edital PROGEP/UFMS nº 39/2025 (cód. 301)", data: "08/06/2025", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Segurança, Operações e Infraestrutura de Redes", area: "seg", materias: PF_MATERIAS_UFMS,
+    obs: "Caderno e gabarito no portal de concursos da Fapec (área do concurso UFMS 2025).",
+    links: [["Edital (UFMS)", "https://www.ufms.br/wp-content/uploads/2025/04/EDITAL-PROGEP_RTR-n-39-de-16-04-2025..pdf"],
+            ["Portal de concursos da Fapec", "https://portal.concurso.fundacaofapec.org.br/"]] },
+
+  // ---------- UFGD · concurso de 2024 (prova em 2025) ----------
+  { id: "ufgd25-tec-dev", orgao: "UFGD", ano: 2025, edital: "Concurso TAE UFGD (edital de 2024)", data: "2025", situacao: "aplicada",
+    nivel: "Técnico", cargo: "Técnico em TI · Desenvolvimento e Sustentação de Software", area: "dev", materias: null,
+    links: [["Prova (PDF, Qconcursos)", PF_QC(157831, "fundacao-fapec-2025-ufgd-tecnico-em-tecnologia-da-informacao-area-desenvolvimento-e-sustentacao-de-software")],
+            ["Prova e gabarito (PCI)", PF_PCI("tecnico-em-tecnologia-da-informacao-desenvolvimento-e-sustentacao-de-software-ufgd-fapec-2024")]] },
+  { id: "ufgd25-tec-infra", orgao: "UFGD", ano: 2025, edital: "Concurso TAE UFGD (edital de 2024)", data: "2025", situacao: "aplicada",
+    nivel: "Técnico", cargo: "Técnico em TI · Infraestrutura em Segurança da Informação, Redes e Datacenter", area: "infra", materias: null,
+    links: [["Prova (PDF, Qconcursos)", PF_QC(157832, "fundacao-fapec-2025-ufgd-tecnico-em-tecnologia-da-informacao-area-infraestrutura-em-seguranca-da-informacao-redes-e-data-center")],
+            ["Prova e gabarito (PCI)", PF_PCI("tecnico-em-tecnologia-da-informacao-infraestrutura-em-seguranca-da-informacao-redes-e-datacenter-ufgd-fapec-2024")]] },
+  { id: "ufgd25-tec-sup", orgao: "UFGD", ano: 2025, edital: "Concurso TAE UFGD (edital de 2024)", data: "2025", situacao: "aplicada",
+    nivel: "Técnico", cargo: "Técnico em TI · Atendimento e Suporte ao Usuário", area: "suporte", materias: null,
+    links: [["Prova (PDF, Qconcursos)", PF_QC(157830, "fundacao-fapec-2025-ufgd-tecnico-em-tecnologia-da-informacao-area-atendimento-e-suporte-ao-usuario")],
+            ["Prova e gabarito (PCI)", PF_PCI("tecnico-em-tecnologia-da-informacao-atendimento-e-suporte-ao-usuario-ufgd-fapec-2024")]] },
+  { id: "ufgd25-an-dev", orgao: "UFGD", ano: 2025, edital: "Concurso TAE UFGD (edital de 2024)", data: "2025", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Desenvolvimento e Sustentação de Software", area: "dev", materias: null,
+    links: [["Prova (PDF, Qconcursos)", PF_QC(157834, "fundacao-fapec-2025-ufgd-analista-de-tecnologia-da-informacao-area-desenvolvimento-e-sustentacao-de-software")],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-desenvolvimento-e-sustentacao-de-software-ufgd-fapec-2024")]] },
+  { id: "ufgd25-an-infra", orgao: "UFGD", ano: 2025, edital: "Concurso TAE UFGD (edital de 2024)", data: "2025", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Infraestrutura em Segurança da Informação, Redes e Datacenter", area: "infra", materias: null,
+    links: [["Prova (PDF, Qconcursos)", PF_QC(157835, "fundacao-fapec-2025-ufgd-analista-de-tecnologia-da-informacao-area-infraestrutura-em-seguranca-da-informacao-redes-e-data-center")],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-infraestrutura-em-seguranca-da-informacao-redes-e-datacenter-ufgd-fapec-2024")]] },
+  { id: "ufgd25-an-dados", orgao: "UFGD", ano: 2025, edital: "Concurso TAE UFGD (edital de 2024)", data: "2025", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Ciência de Dados", area: "dados", materias: null,
+    links: [["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-ciencia-de-dados-ufgd-fapec-2024")]] },
+
+  // ---------- UFMS · Edital nº 129/2023 (prova em 24/03/2024) ----------
+  { id: "ufms24-tec", orgao: "UFMS", ano: 2024, edital: "Edital PROGEP/UFMS nº 129/2023", data: "24/03/2024", situacao: "aplicada",
+    nivel: "Técnico", cargo: "Técnico de Tecnologia da Informação", area: "geral", materias: PF_MATERIAS_UFMS,
+    obs: "Mesma estrutura de 60 questões do edital atual. Caderno e gabarito no portal de concursos da Fapec.",
+    links: [["Portal de concursos da Fapec", "https://portal.concurso.fundacaofapec.org.br/"]] },
+
+  // ---------- UFMS · Edital nº 108/2022 (prova em 11/12/2022) ----------
+  { id: "ufms22b-tec", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 108/2022", data: "11/12/2022", situacao: "aplicada",
+    nivel: "Técnico", cargo: "Técnico de Tecnologia da Informação", area: "geral", materias: PF_MATERIAS_UFMS,
+    links: [["Página do concurso (Qconcursos)", "https://www.qconcursos.com/questoes-de-concursos/concursos/ufms-2022-edital-n-108"],
+            ["Edital (UFMS)", "https://cpar.ufms.br/files/2022/10/EDITAL-PROGEP_RTR-n-108-de-10-10-2022.pdf"]] },
+
+  // ---------- UFMS · Edital nº 39/2021 (provas em 2022) ----------
+  { id: "ufms22-tec", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 39/2021", data: "2022", situacao: "aplicada",
+    nivel: "Técnico", cargo: "Técnico de Tecnologia da Informação", area: "geral", materias: PF_MATERIAS_UFMS,
+    links: [["Cadernos de prova (Fapec)", "https://fundacaofapec.org.br/concurso/visualizar/id/1068/"],
+            ["Prova e gabarito (PCI)", PF_PCI("tecnico-de-tecnologia-da-informacao-ufms-fapec-2022")]] },
+  { id: "ufms22-dev", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 39/2021", data: "2022", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Desenvolvimento de Software", area: "dev", materias: PF_MATERIAS_UFMS,
+    links: [["Cadernos de prova (Fapec)", "https://fundacaofapec.org.br/concurso/visualizar/id/1068/"],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-desenvolvimento-de-software-ufms-fapec-2022")]] },
+  { id: "ufms22-redes", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 39/2021", data: "2022", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Infraestrutura de Redes", area: "infra", materias: PF_MATERIAS_UFMS,
+    links: [["Cadernos de prova (Fapec)", "https://fundacaofapec.org.br/concurso/visualizar/id/1068/"],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-infraestrutura-de-redes-ufms-fapec-2022")]] },
+  { id: "ufms22-seg", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 39/2021", data: "2022", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Segurança e Operações", area: "seg", materias: PF_MATERIAS_UFMS,
+    links: [["Cadernos de prova (Fapec)", "https://fundacaofapec.org.br/concurso/visualizar/id/1068/"],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-seguranca-e-operacoes-ufms-fapec-2022")]] },
+  { id: "ufms22-gestao", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 39/2021", data: "2022", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Gestão de Projetos de Software", area: "gestao", materias: PF_MATERIAS_UFMS,
+    links: [["Cadernos de prova (Fapec)", "https://fundacaofapec.org.br/concurso/visualizar/id/1068/"],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-gestao-de-projetos-de-software-ufms-fapec-2022")]] },
+  { id: "ufms22-web", orgao: "UFMS", ano: 2022, edital: "Edital PROGEP/UFMS nº 39/2021", data: "2022", situacao: "aplicada",
+    nivel: "Analista", cargo: "Analista de TI · Web Designer", area: "web", materias: PF_MATERIAS_UFMS,
+    links: [["Cadernos de prova (Fapec)", "https://fundacaofapec.org.br/concurso/visualizar/id/1068/"],
+            ["Prova e gabarito (PCI)", PF_PCI("analista-de-tecnologia-da-informacao-web-designer-ufms-fapec-2022")]] },
+];
 
 // Material de estudo completo, escrito para a plataforma. Conhecimentos Gerais — Língua Inglesa (ING.1 a ING.11).
 // Os trechos em inglês são originais, escritos para a plataforma.
@@ -16562,7 +16699,7 @@ setInterval(() => {
    Estado da tela em "st" (view, curso aberto, aba...). Qualquer ação muda "st" e chama render(). */
 const NAV = {
   // Fórum ("Dúvidas") e certificados ("Verificar certificado") estão fora desta versão; as telas continuam no código
-  aluno: [["inicio", "Visão geral"], ["grade", "Conteúdo programático"], ["estudos", "Plano de estudos"], ["catalogo", "Matérias"], ["videoaulas", "Videoaulas"], ["pdfs", "PDFs"], ["revisoes", "Revisões"], ["erros", "Caderno de erros"], ["simulado", "Simulados"], ["pareto", "Prioridades 80/20"], ["conta", "Minha conta"]],
+  aluno: [["inicio", "Visão geral"], ["grade", "Conteúdo programático"], ["estudos", "Plano de estudos"], ["catalogo", "Matérias"], ["videoaulas", "Videoaulas"], ["pdfs", "PDFs"], ["revisoes", "Revisões"], ["erros", "Caderno de erros"], ["simulado", "Simulados"], ["provasfapec", "Provas Fapec"], ["pareto", "Prioridades 80/20"], ["conta", "Minha conta"]],
   prof: [["painel", "Painel da turma"], ["materiais", "Materiais"], ["conta", "Minha conta"]],
 };
 const FORA_DO_CONCURSO = ["conta", "privacidade"]; // telas que não dependem do concurso (ficam fora dos grupos do menu)
@@ -16574,7 +16711,7 @@ function menuLateral() {
   return CONCURSOS.map(k => { const aberto = st.navAberto === k.id, ativo = k.id === atual;
     return `<div class="nav-grupo${aberto ? " aberto" : ""}${ativo ? " ativo" : ""}">
       <button class="nav-conc" data-act="nav-grupo" data-v="${k.id}" aria-expanded="${aberto}" aria-controls="nav-${k.id}">${seta}<span>${esc(k.nome)}</span>${ativo ? `<i class="nav-dot" title="Concurso em estudo" aria-label="em estudo"></i>` : ""}</button>
-      <div class="nav-itens" id="nav-${k.id}" ${aberto ? "" : "hidden"}>${dentro.map(([v, l]) => `<button data-act="nav-ir" data-v="${k.id}|${v}" ${ativo && st.view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</div></div>`; }).join("")
+      <div class="nav-itens" id="nav-${k.id}" ${aberto ? "" : "hidden"}>${dentro.filter(([v]) => v !== "provasfapec" || PROVA_DE[k.id]?.banca === "Fapec").map(([v, l]) => `<button data-act="nav-ir" data-v="${k.id}|${v}" ${ativo && st.view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</div></div>`; }).join("")
     + fora.map(([v, l]) => `<button data-act="go" data-v="${v}" ${st.view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("");
 }
 // Troca o concurso em estudo: guarda os dados do atual e carrega os do outro (cada concurso tem os seus)
@@ -17766,6 +17903,50 @@ V.pdfs = () => {
   ${mats || `<section class="card"><p class="muted">Ainda não há PDFs para esta parte do edital. Quando forem publicados, aparecem aqui.</p></section>`}
   </div>`;
 };
+
+/* =================== Provas Fapec ===================
+   Índice das provas de Técnico e Analista de TI da banca (2022–2026), por prova ou por matéria.
+   Só o índice: as questões oficiais ficam no site de origem e abrem em nova aba. */
+const pfLinks = p => p.links.map(([t, u]) => `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join("");
+const pfMeta = p => `${esc(p.orgao)} · ${esc(p.edital)} · prova ${esc(p.data)}`;
+function pfCard(p) {
+  return `<article class="pf-card${p.situacao === "a-realizar" ? " pf-futura" : ""}">
+    <div class="pf-top"><span class="chip">${esc(p.nivel)}</span><span class="chip">${esc(PF_AREAS[p.area])}</span>${p.situacao === "a-realizar" ? `<span class="chip pf-prox">a realizar</span>` : ""}</div>
+    <h3>${esc(p.cargo)}</h3><p class="muted small">${pfMeta(p)}</p>
+    <p class="small">${p.materias ? p.materias.map(m => `<span class="pf-mat">${esc(m)}</span>`).join("") : `<span class="muted">Composição da prova: confira no caderno.</span>`}</p>
+    ${p.obs ? `<p class="muted small">${esc(p.obs)}</p>` : ""}
+    <div class="pf-links">${pfLinks(p)}</div></article>`;
+}
+const pfLinha = p => `<div class="pf-linha"><div style="min-width:0"><b>${esc(p.cargo)}</b><div class="muted small">${pfMeta(p)}${p.situacao === "a-realizar" ? " · a realizar" : ""}</div></div><div class="pf-links">${pfLinks(p)}</div></div>`;
+V.provasfapec = () => {
+  const nivel = st.pfNivel || "todos", ver = st.pfVer || "prova";
+  const lista = INDICE_FAPEC.filter(p => nivel === "todos" || p.nivel === nivel);
+  const feitas = INDICE_FAPEC.filter(p => p.situacao === "aplicada").length, orgaos = [...new Set(INDICE_FAPEC.map(p => p.orgao))].join(" e ");
+  const seg = (chave, ops, atual) => `<div class="g-seg" role="group">${ops.map(([v, l]) => `<button type="button" data-act="pf-filtro" data-v="${chave}|${v}" aria-pressed="${v === atual}">${l}</button>`).join("")}</div>`;
+  let corpo;
+  if (ver === "prova") {
+    const anos = [...new Set(lista.map(p => p.ano))].sort((a, b) => b - a);
+    corpo = anos.map(a => `<h2 class="pf-ano">${a === 2027 ? "Próxima prova · 17/01/2027" : a}</h2><div class="pf-grade">${lista.filter(p => p.ano === a).map(pfCard).join("")}</div>`).join("");
+  } else {
+    const gerais = PF_MATERIAS_UFMS.filter(m => m !== "Conhecimentos Específicos").map(m => {
+      const ps = lista.filter(p => p.materias?.includes(m));
+      return ps.length ? `<details class="g-area va-mat"><summary><b>${esc(m)}</b><span class="muted small">${ps.length} prova${ps.length > 1 ? "s" : ""}</span></summary>${ps.map(pfLinha).join("")}</details>` : ""; }).join("");
+    const areas = Object.entries(PF_AREAS).map(([k, nome]) => {
+      const ps = lista.filter(p => p.area === k);
+      return ps.length ? `<details class="g-area va-mat"><summary><b>${esc(nome)}</b><span class="muted small">${ps.length} prova${ps.length > 1 ? "s" : ""}</span></summary>${ps.map(pfLinha).join("")}</details>` : ""; }).join("");
+    corpo = `<h2 class="pf-ano">Conhecimentos gerais</h2><p class="muted small">Provas da UFMS (60 questões). As provas da UFGD têm outra composição: confira no caderno.</p>${gerais}
+      <h2 class="pf-ano">Conhecimentos específicos, por área</h2>${areas}`;
+  }
+  return `<div class="grade" id="provasfapec">
+  <header class="g-hero h-sim"><div class="g-kick">Banca Fapec · Técnico e Analista de TI · 2022 a 2026</div><h1>Provas Fapec</h1>
+    <p>As provas de Técnico e Analista de TI aplicadas pela Fapec de 2022 a 2026 que estão publicadas, organizadas por prova e por matéria. Cada link abre a prova original (caderno e gabarito) no site de origem.</p>
+    <div class="g-hero-row"><div class="g-count"><b>${feitas}</b><span>provas aplicadas<br>${esc(orgaos)}</span></div></div></header>
+  <div class="pf-filtros">${seg("pfNivel", [["todos", "Todos os cargos"], ["Técnico", "Técnico"], ["Analista", "Analista"]], nivel)}${seg("pfVer", [["prova", "Por prova"], ["materia", "Por matéria"]], ver)}</div>
+  ${corpo || `<section class="card"><p class="muted">Nenhuma prova neste filtro.</p></section>`}
+  <section class="card pf-nota"><p class="small"><b>Para treinar no estilo da banca dentro do app:</b> Simulados › Por conteúdo e a aba Questões de cada aula trazem questões inéditas no formato Fapec. As questões oficiais não são copiadas para cá: são material da banca e ficam no site de origem.</p>
+    <p class="muted small">Levantamento de 24/12/2026 no site da Fapec, PCI Concursos, Qconcursos e editais da UFMS.</p></section>
+  </div>`;
+};
 V.pareto = () => {
   const cargo = gradeDados().cargo, K = concursoAtual(), prova = provaAtual(), D = paretoDados(cargo), done = feitasConcurso();
   const porTemp = t => D.tops.filter(x => x.temp === t), hojeTxt = dataBr(new Date());
@@ -18811,6 +18992,7 @@ document.addEventListener("click", e => {
     case "cat-cargo": st.catCargo = v; st.busca = ""; break;
     case "cat-mod": { const [cid, cod] = v.split("|"); st.catMod[cid] = cod; st.busca = ""; break; }
     case "sel-curso": { const [k, id] = v.split("|"); st[k] = id; break; }
+    case "pf-filtro": { const [k, val] = v.split("|"); st[k] = val; break; }
     case "video-tirar": delete (P.videos ||= {})[v]; salvar(); st.vaAberta = aulaPorId(v) && curso(v.split(":")[0]).mods.find(m => m.aulas.some(a => a.id === v))?.cod; break;
     case "aba-aula": st.abaAula = v; st.recemAbaAula = true; break;
     case "flash-virar": st.flash[v].virado = !st.flash[v].virado; { const el = b; el.classList.toggle("virado"); el.setAttribute("aria-label", el.classList.contains("virado") ? "Mostrar a pergunta" : "Mostrar a resposta"); } return; // gira sem redesenhar
