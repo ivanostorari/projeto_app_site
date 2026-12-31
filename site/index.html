@@ -884,6 +884,11 @@ b.mt-num { font-size: 15px; color: var(--ink); }
 .va-tit { min-width: 0; }
 .va-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .va-link { flex: 1 1 220px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+/* Meu material (privado) */
+.priv-top { border-top: 1px solid var(--line); padding: 10px 0 4px; }
+.priv-top h3 { margin: 0 18px; font-size: 14.5px; }
+.priv-aula { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.priv-sep { margin: 28px 0 4px; font-size: 1.15rem; }
 /* Provas Fapec */
 .pf-filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
 .pf-filtros .g-seg { margin: 0; }
@@ -16622,7 +16627,7 @@ function entrarComo(conta) {
   gravar("trilha-sessao", { email: conta.email, versao: conta.versao });
   st.view = conta.papel === "Professor" ? "painel" : "inicio";
   st.aberta = null; st.modsAbertos = new Set(); st.prova = null; st.resultado = null; st.pomo = null;
-  carregarPdfsDisponiveis();
+  carregarPdfsDisponiveis(); privIniciar();
 }
 function sair(msg) {
   if (LOGIN_DESATIVADO) return entrarModoTeste("Aluno"); // sem tela de login nos testes
@@ -16699,7 +16704,7 @@ setInterval(() => {
    Estado da tela em "st" (view, curso aberto, aba...). Qualquer ação muda "st" e chama render(). */
 const NAV = {
   // Fórum ("Dúvidas") e certificados ("Verificar certificado") estão fora desta versão; as telas continuam no código
-  aluno: [["inicio", "Visão geral"], ["grade", "Conteúdo programático"], ["estudos", "Plano de estudos"], ["catalogo", "Matérias"], ["videoaulas", "Videoaulas"], ["pdfs", "PDFs"], ["revisoes", "Revisões"], ["erros", "Caderno de erros"], ["simulado", "Simulados"], ["provasfapec", "Provas Fapec"], ["pareto", "Prioridades 80/20"], ["conta", "Minha conta"]],
+  aluno: [["inicio", "Visão geral"], ["grade", "Conteúdo programático"], ["estudos", "Plano de estudos"], ["catalogo", "Matérias"], ["videoaulas", "Videoaulas"], ["pdfs", "PDFs"], ["mapas", "Mapas mentais"], ["revisoes", "Revisões"], ["erros", "Caderno de erros"], ["simulado", "Simulados"], ["provasfapec", "Provas Fapec"], ["pareto", "Prioridades 80/20"], ["conta", "Minha conta"]],
   prof: [["painel", "Painel da turma"], ["materiais", "Materiais"], ["conta", "Minha conta"]],
 };
 const FORA_DO_CONCURSO = ["conta", "privacidade"]; // telas que não dependem do concurso (ficam fora dos grupos do menu)
@@ -16711,7 +16716,7 @@ function menuLateral() {
   return CONCURSOS.map(k => { const aberto = st.navAberto === k.id, ativo = k.id === atual;
     return `<div class="nav-grupo${aberto ? " aberto" : ""}${ativo ? " ativo" : ""}">
       <button class="nav-conc" data-act="nav-grupo" data-v="${k.id}" aria-expanded="${aberto}" aria-controls="nav-${k.id}">${seta}<span>${esc(k.nome)}</span>${ativo ? `<i class="nav-dot" title="Concurso em estudo" aria-label="em estudo"></i>` : ""}</button>
-      <div class="nav-itens" id="nav-${k.id}" ${aberto ? "" : "hidden"}>${dentro.filter(([v]) => v !== "provasfapec" || PROVA_DE[k.id]?.banca === "Fapec").map(([v, l]) => `<button data-act="nav-ir" data-v="${k.id}|${v}" ${ativo && st.view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</div></div>`; }).join("")
+      <div class="nav-itens" id="nav-${k.id}" ${aberto ? "" : "hidden"}>${dentro.filter(([v]) => (v !== "provasfapec" || PROVA_DE[k.id]?.banca === "Fapec") && (v !== "mapas" || k.id === PRIV_CONCURSO)).map(([v, l]) => `<button data-act="nav-ir" data-v="${k.id}|${v}" ${ativo && st.view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("")}</div></div>`; }).join("")
     + fora.map(([v, l]) => `<button data-act="go" data-v="${v}" ${st.view === v ? 'aria-current="page"' : ""}>${l}</button>`).join("");
 }
 // Troca o concurso em estudo: guarda os dados do atual e carrega os do outro (cada concurso tem os seus)
@@ -17535,7 +17540,7 @@ function abasDaAula(c, a) {
   const abas = abasDe(c, a), qs = questoesDe(a.id), fc = flashcards(a);
   const aba = abas.some(([v]) => v === st.abaAula) ? st.abaAula : abas[0][0]; // padrão: Aula (ou Resumo, se não houver)
   const cont = { flash: fc.length, questoes: qs.length, resolvidas: qs.length };
-  return `<div class="tabs sub" data-k="aula" role="tablist" aria-label="Estudo do tópico">${abas.map(([v, l]) =>
+  return `${privTopico(a)}<div class="tabs sub" data-k="aula" role="tablist" aria-label="Estudo do tópico">${abas.map(([v, l]) =>
       `<button role="tab" aria-selected="${aba === v}" data-act="aba-aula" data-v="${v}">${l}${cont[v] ? ` <span class="cont">${cont[v]}</span>` : ""}</button>`).join("")}<span class="tab-ind" aria-hidden="true"></span></div>
     <div class="painel-aula ${st.recemAbaAula ? "troca" : ""}">${{ aula: abaAula, revisao: abaRevisao, material: abaMaterial, resumo: abaResumo, flash: abaFlash, questoes: abaQuestoes, resolvidas: abaResolvidas, treino: abaTreino }[aba](c, a, qs, fc)}</div>`;
 }
@@ -17899,9 +17904,105 @@ V.pdfs = () => {
   <header class="g-hero h-cursos"><div class="g-kick">${esc(K.nome)} · PDFs</div><h1>PDFs</h1>
     <p>Todos os PDFs do concurso num só lugar: apostilas completas, o PDF de cada bloco e a aula de cada tópico.</p></header>
   ${html}
+  ${privPainel(c, "pdfs")}
   ${completas.length || gerais.length ? `<section class="card"><h2>Apostilas completas</h2>${completas.map(([u, t]) => item(t + " (completa)", u, "apostila nova")).join("")}${gerais.map(m => item(m.titulo, m.arquivo, m.info)).join("")}</section>` : ""}
   ${mats || `<section class="card"><p class="muted">Ainda não há PDFs para esta parte do edital. Quando forem publicados, aparecem aqui.</p></section>`}
   </div>`;
+};
+
+/* =================== Meu material (privado) ===================
+   Lê uma pasta do computador do aluno (a que tem o catalogo.json, montada por montar.py). Nada é enviado: o site guarda só
+   a permissão da pasta neste navegador (IndexedDB) e abre cada PDF direto do disco. O repositório não contém nem os
+   arquivos nem a lista deles. Chrome e Edge lembram a pasta; nos outros navegadores ela é escolhida a cada visita. */
+const PRIV_CONCURSO = "ufms2026";
+const PRIV = { estado: "nada", itens: [], arq: null, dir: null, busca: "", abertas: new Set() }; // estado: nada | permissao | pronto
+const PRIV_TIPOS = { teoria: "Teoria", questoes: "Questões comentadas", treino: "Treino estilo Fapec", mapa: "Mapa mental", banco: "Banco de questões", prova: "Prova anterior" };
+const chavePriv = () => `${st.usuario.email}|pasta-privada`;
+function privCatalogo(txt) {
+  const j = JSON.parse(txt); if (!j || !Array.isArray(j.itens)) throw new Error("catalogo");
+  // o caminho só pode apontar para PDFs dentro da pasta escolhida
+  PRIV.itens = j.itens.filter(i => i && typeof i.arquivo === "string" && /\.pdf$/i.test(i.arquivo) && !i.arquivo.split("/").some(p => !p || p === "." || p === "..") && Array.isArray(i.topicos) && PRIV_TIPOS[i.tipo]);
+  PRIV.estado = "pronto";
+}
+async function privLerPasta(dir) {
+  const f = await (await dir.getFileHandle("catalogo.json")).getFile(); privCatalogo(await f.text()); PRIV.dir = dir; PRIV.arq = null;
+}
+async function privIniciar() { // ao abrir o site: retoma a pasta já escolhida, se o navegador ainda permitir
+  try { const dir = await idbGet(chavePriv()); if (!dir || !dir.queryPermission) return;
+    PRIV.dir = dir; PRIV.estado = "permissao";
+    if (await dir.queryPermission({ mode: "read" }) === "granted") await privLerPasta(dir);
+    if (["pdfs", "mapas", "catalogo", "curso"].includes(st.view)) render();
+  } catch (e) { PRIV.estado = PRIV.dir ? "permissao" : "nada"; }
+}
+async function privConectar(nova) {
+  try {
+    let dir = nova ? null : PRIV.dir;
+    if (dir) { if (await dir.requestPermission({ mode: "read" }) !== "granted") return toast("Sem a permissão, a plataforma não consegue ler a pasta."); }
+    else dir = await showDirectoryPicker({ id: "material-privado", mode: "read" });
+    await privLerPasta(dir); await idbSet(chavePriv(), dir); toast(`Pasta conectada: ${PRIV.itens.length} PDFs.`); render();
+  } catch (e) { if (e.name === "AbortError") return;
+    toast(e.name === "NotFoundError" ? "Não achei o catalogo.json. Escolha a pasta MATERIAL DO EDITAL - PRIVADO." : "Não foi possível ler essa pasta."); }
+}
+async function privArquivos(lista) { // navegadores sem showDirectoryPicker
+  const arq = new Map([...lista].map(f => [f.webkitRelativePath.split("/").slice(1).join("/").normalize("NFC"), f])), c = arq.get("catalogo.json");
+  if (!c) return toast("Não achei o catalogo.json. Escolha a pasta MATERIAL DO EDITAL - PRIVADO.");
+  try { privCatalogo(await c.text()); PRIV.arq = arq; PRIV.dir = null; toast(`Pasta conectada: ${PRIV.itens.length} PDFs.`); render(); } catch (e) { toast("O catalogo.json dessa pasta não pôde ser lido."); }
+}
+async function privAbrir(n) {
+  const i = PRIV.itens[n]; if (!i) return;
+  const aba = window.open("", "_blank"); // aberta já no clique, para o navegador não bloquear
+  try {
+    let f;
+    if (PRIV.arq) f = PRIV.arq.get(i.arquivo.normalize("NFC"));
+    else { let d = PRIV.dir; const ps = i.arquivo.split("/"), nome = ps.pop(); for (const p of ps) d = await d.getDirectoryHandle(p); f = await (await d.getFileHandle(nome)).getFile(); }
+    if (!f) throw new Error("arquivo");
+    const u = URL.createObjectURL(new Blob([f], { type: "application/pdf" }));
+    if (aba) aba.location.href = u; else location.href = u;
+    setTimeout(() => URL.revokeObjectURL(u), 3600000);
+  } catch (e) { aba?.close(); toast("Não achei esse PDF na pasta. Ela foi movida? Conecte de novo."); }
+}
+async function privEsquecer() { await idbDel(chavePriv()); Object.assign(PRIV, { estado: "nada", itens: [], arq: null, dir: null }); toast("Pasta desconectada. Os seus arquivos continuam no computador."); render(); }
+const privItem = (i, comCod) => `<div class="file"><span class="fico">PDF</span><div style="min-width:0"><b>${esc(i.titulo)}</b><div class="muted small">${PRIV_TIPOS[i.tipo]} · ${i.paginas} páginas${comCod && i.topicos.length > 1 ? ` · vale para ${i.topicos.length} tópicos` : ""}</div>
+    ${(i.fontes || []).length ? `<div class="muted small">${esc(i.fontes.join(" · "))}</div>` : ""}</div><button class="btn sm" data-act="priv-abrir" data-v="${PRIV.itens.indexOf(i)}">Abrir PDF</button></div>`;
+function privBotoes() {
+  return window.showDirectoryPicker
+    ? `<div class="row">${PRIV.estado === "permissao" ? `<button class="btn primary" data-act="priv-conectar">Liberar a minha pasta</button>` : ""}<button class="btn ${PRIV.estado === "permissao" ? "" : "primary"}" data-act="priv-conectar" data-v="nova">Escolher a pasta</button></div>`
+    : `<label class="btn primary" style="justify-self:start" for="priv-pasta">Escolher a pasta<input type="file" id="priv-pasta" webkitdirectory multiple hidden></label>`;
+}
+function privPainel(c, tela) {
+  if (concursoAtual().id !== PRIV_CONCURSO) return "";
+  const mapa = tela === "mapas", titulo = mapa ? "Meus mapas mentais" : "Meu material do edital";
+  if (PRIV.estado !== "pronto") return `<section class="card" id="privado"><h2>${titulo} <span class="chip">privado</span></h2>
+    <p class="muted small">${PRIV.estado === "permissao" ? "O navegador pede a sua permissão de novo para ler a pasta." : "Conecte a pasta <b>MATERIAL DO EDITAL - PRIVADO</b> do seu computador."} Os PDFs são lidos direto do disco e não são enviados para a internet. No celular eles não aparecem, porque estão só no computador.</p>${privBotoes()}</section>`;
+  const t = PRIV.busca.trim().toLowerCase(), doCurso = PRIV.itens.filter(i => (i.tipo === "mapa") === mapa && i.tipo !== "prova" && i.topicos.some(x => x.startsWith(c.id + ":")));
+  const casa = i => !t || (i.titulo + " " + i.arquivo + " " + (i.fontes || []).join(" ") + " " + PRIV_TIPOS[i.tipo]).toLowerCase().includes(t);
+  const vis = doCurso.filter(casa), noTopico = a => vis.filter(i => i.topicos[0] === a.id && i.tipo !== "banco" && !(mapa && i.topicos.length > 1));
+  const mods = c.mods.map(m => { const ids = new Set(m.aulas.map(a => a.id)), geral = vis.filter(i => ids.has(i.topicos[0]) && (i.tipo === "banco" ? c.id !== "ti" : mapa && i.topicos.length > 1)), n = geral.length + m.aulas.reduce((s, a) => s + noTopico(a).length, 0);
+    return n ? `<details class="g-area va-mat" data-priv="${tela}|${esc(c.id)}|${esc(m.cod)}" ${t || PRIV.abertas.has(`${tela}|${c.id}|${m.cod}`) ? "open" : ""}><summary><b>${esc(m.titulo)}</b><span class="muted small">${n} PDF${n > 1 ? "s" : ""}</span></summary>
+      ${geral.map(i => privItem(i, true)).join("")}${m.aulas.map(a => { const l = noTopico(a); return l.length ? `<div class="priv-top"><h3><span class="mono small">${esc(a.codigo)}</span> ${esc(a.titulo)}</h3>${l.map(i => privItem(i, true)).join("")}</div>` : ""; }).join("")}</details>` : ""; }).join("");
+  const banco = mapa || c.id !== "ti" ? [] : vis.filter(i => i.tipo === "banco"), provas = mapa ? [] : PRIV.itens.filter(i => i.tipo === "prova" && casa(i));
+  return `<section class="card" id="privado"><h2>${titulo} <span class="chip">privado</span></h2>
+    <p class="muted small">${doCurso.length} PDFs lidos da pasta do seu computador, só com o que está no edital.${mapa ? "" : " Em cada tópico, a apostila que você já usava vem primeiro e os materiais novos entram depois."}</p>
+    <div class="row"><input type="search" id="priv-busca" class="va-link" placeholder="Buscar por assunto, professor ou tipo" aria-label="Buscar no meu material" value="${esc(PRIV.busca)}"><button class="btn sm" data-act="priv-esquecer">Desconectar pasta</button></div>
+    ${banco.map(i => privItem(i, true)).join("")}</section>
+  ${mods || `<section class="card"><p class="muted">${t ? "Nenhum PDF com essa busca." : mapa ? "Não há mapas mentais para esta parte do edital na sua pasta." : "Nada para esta parte do edital."}</p></section>`}
+  ${provas.length ? `<details class="g-area va-mat" data-priv="provas" ${t || PRIV.abertas.has("provas") ? "open" : ""}><summary><b>Provas anteriores da Fapec</b><span class="muted small">${provas.length} PDFs</span></summary>${provas.map(i => privItem(i)).join("")}</details>` : ""}
+  ${mapa ? "" : `<h2 class="priv-sep">PDFs da plataforma</h2>`}`;
+}
+// Na aula: os PDFs privados daquele tópico
+function privTopico(a) {
+  if (PRIV.estado !== "pronto" || concursoAtual().id !== PRIV_CONCURSO) return "";
+  const l = PRIV.itens.filter(i => i.topicos.includes(a.id) && i.tipo !== "banco" && (i.tipo !== "mapa" || i.topicos.length === 1)); if (!l.length) return "";
+  return `<div class="priv-aula"><span class="small"><b>Meu material</b></span>${l.map(i => `<button class="btn sm" data-act="priv-abrir" data-v="${PRIV.itens.indexOf(i)}" title="${esc(i.titulo)}">${PRIV_TIPOS[i.tipo]} · ${i.paginas} p.</button>`).join("")}</div>`;
+}
+V.mapas = () => {
+  st.mapaCurso ||= concursoAtual().cursos[1]; // os mapas são de TI: abre direto nas Específicas
+  const { c, K, html } = seletorCursoMat("mapaCurso");
+  return `<div class="grade" id="mapas">
+  <header class="g-hero h-cursos"><div class="g-kick">${esc(K.nome)} · mapas mentais</div><h1>Mapas mentais</h1>
+    <p>Um mapa por assunto do edital, para revisar antes das questões. Os mapas ficam só no seu computador.</p></header>
+  ${html}
+  ${privPainel(c, "mapas")}</div>`;
 };
 
 /* =================== Provas Fapec ===================
@@ -18765,7 +18866,7 @@ async function apagarMeusDados() {
       for (const c in FORUM) FORUM[c] = FORUM[c].filter(t => t.autor !== u.nome).map(t => ({ ...t, respostas: (t.respostas || []).filter(r => r.autor !== u.nome) }));
       salvarForum();
       EMAILS = EMAILS.filter(e => e.para !== u.email); gravar("trilha-emails", EMAILS);
-      await Promise.all(CURSOS.map(c => idbDel(chavePdf(c.id))));
+      await Promise.all(CURSOS.map(c => idbDel(chavePdf(c.id)))); await idbDel(chavePriv());
     }
   } catch (e) {}
   location.reload();
@@ -19035,6 +19136,9 @@ document.addEventListener("click", e => {
     case "apagar-progresso": {
       if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Toque de novo para confirmar"; setTimeout(() => { b.dataset.confirm = ""; b.textContent = "Apagar meu progresso"; }, 4000); return; }
       P = inicial(); st.pomo = null; salvar(); st.view = "inicio"; toast("Seu progresso foi zerado."); break; }
+    case "priv-conectar": privConectar(v === "nova"); return;
+    case "priv-abrir": privAbrir(Number(v)); return;
+    case "priv-esquecer": privEsquecer(); return;
     case "sair": sair(); break;
     case "exportar-dados": exportarDados(); return;
     case "lgpd-ok": gravar("trilha-aviso-privacidade", PRIVACIDADE_VERSAO); $("#lgpd-aviso").hidden = true; return;
@@ -19105,6 +19209,7 @@ document.addEventListener("change", e => {
   if (e.target.dataset.video) { const id = e.target.dataset.video, u = e.target.value.trim(); if (!u) return;
     if (!linkValido(u)) { toast("Cole um link que comece com https://"); return; }
     (P.videos ||= {})[id] = u; salvar(); st.vaAberta = e.target.closest(".va-mat")?.dataset.mat; toast("Videoaula salva."); return render(); }
+  if (e.target.id === "priv-pasta" && e.target.files.length) { privArquivos(e.target.files); return; }
   if (e.target.dataset.pdf && e.target.files[0]) { guardarApostila(e.target.dataset.pdf, e.target.files[0]); return; }
   if (e.target.id === "painel-curso") { st.painelCurso = e.target.value; return render(); }
   if (e.target.id === "acelerar") {
@@ -19113,7 +19218,9 @@ document.addEventListener("change", e => {
   }
   if (st.prova && e.target.name?.startsWith("q")) st.prova.resp[Number(e.target.name.slice(1))] = Number(e.target.value);
 });
+document.addEventListener("toggle", e => { const k = e.target.dataset?.priv; if (k && !PRIV.busca) PRIV.abertas[e.target.open ? "add" : "delete"](k); }, true);
 document.addEventListener("input", e => {
+  if (e.target.id === "priv-busca") { PRIV.busca = e.target.value; const p = e.target.selectionStart; clearTimeout(PRIV.t); PRIV.t = setTimeout(() => { render(); const b = $("#priv-busca"); if (b) { b.focus(); b.setSelectionRange(p, p); } }, 200); return; }
   if (e.target.id === "c-senha") { const d = $("#c-dica"), er = validarSenha(e.target.value, $("#c-email").value); d.textContent = e.target.value && er ? er + "." : "Mínimo de 8 caracteres, com letras e números."; d.classList.toggle("bad", !!(e.target.value && er)); return; }
   if (e.target.dataset.fey) { (P.feynman ||= {})[e.target.dataset.fey] = e.target.value; salvar(); return; }
   if (e.target.id === "busca") { st.busca = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#busca"); i.focus(); i.setSelectionRange(pos, pos); }
